@@ -1,0 +1,40 @@
+{
+  "baseline_commit": "897d97e",
+  "files": [
+    {
+      "path": "D:\\Workspace\\iso6336_review\\load_factors\\before.json",
+      "bytes": 3806145,
+      "sha256": "5cb7607efce107fc8240d4c85cdae13abafe1f9ba7b8ca9a44c2853968b5fd3e"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\load_factors\\verified.json",
+      "bytes": 2555469,
+      "sha256": "cac9e884e727cd4e66013302c1a16402733bdd653fd5fc41834f6a85e1b9ad39"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\load_factors\\installed.json",
+      "bytes": 2555469,
+      "sha256": "cac9e884e727cd4e66013302c1a16402733bdd653fd5fc41834f6a85e1b9ad39"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\load_factors\\method-b-results.json",
+      "bytes": 2247649,
+      "sha256": "3797d9079ae93d8bc2c0ce23951e4aaafccc3044adae471dbd3d47d29adc20a6"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\load_factors\\shaft-results.json",
+      "bytes": 82355,
+      "sha256": "024170eb76323d954414734218a855ac15b9b5c5e0d3d50aece678b38b0b349f"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\load_factors\\deployment.json",
+      "bytes": 1154,
+      "sha256": "2caf02cc1edab749ee2d406605345ff1d9537cf6255b6db4c625562e9ae179d2"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\load_factors\\LoadDistributionProbe-before.dll",
+      "bytes": 151408128,
+      "sha256": "b334abece676db6e55814d0b8abc17a0a7f0048293f7220b5fc980ea1abf596e"
+    }
+  ]
+}

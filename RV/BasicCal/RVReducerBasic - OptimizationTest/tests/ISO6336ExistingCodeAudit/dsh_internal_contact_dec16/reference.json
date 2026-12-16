@@ -1,0 +1,922 @@
+{
+  "schema": "internal-spur-zb-geometry-reference-v1",
+  "main_review_limitations": [
+    "Nominal pinion tooth-count and positive-roll screens do not prove actual cutter-generated root boundaries or absence of path shortening.",
+    "The standard rack addendum used for the nominal screen is not the product cutter addendum. Do not transfer this screen to the public DLL case.",
+    "All M/ZB differences are conditional on complete active involute flanks; no complete internal product geometry or strength is accepted."
+  ],
+  "purpose": "Independent nominal geometry/curvature arithmetic for ISO 6336-2 clause 6.3 ZB on internal spur gearing; no DLL call or product value is used as a reference input.",
+  "standard_pages_reviewed": {
+    "ISO6336-2_2019_pdf_16_printed_8": "5.3 eq (3)-(5): ZB multiplies pinion sigma_H, ZD multiplies wheel sigma_H",
+    "ISO6336-2_2019_pdf_22_printed_14": "6.3 start: B inner single-pair point of pinion, D of wheel",
+    "ISO6336-2_2019_pdf_23_printed_15": "Figure 3 a/b, explicit internal ZD=1, formula (17)",
+    "ISO6336-2_2019_pdf_24_printed_16": "formula (18), undercut warning, branch a) spur rules"
+  },
+  "cases": [
+    {
+      "id": "z20_-80_primary",
+      "role": "conditional nominal illustration",
+      "input": {
+        "z1": 20,
+        "z2": -80,
+        "mn_mm": 4.0,
+        "alpha_n_deg": 20.0,
+        "beta_deg": 0.0,
+        "x1": 0.0,
+        "x2": 0.0,
+        "h_a_star": 1.0,
+        "c_star": 0.25,
+        "width_mm": 40.0,
+        "standard_center_distance": true
+      },
+      "nominal_geometry_mm_deg": {
+        "d1": 80.0,
+        "d2": 320.0,
+        "db1": 75.17540966287268,
+        "db2": 300.7016386514907,
+        "rb1": 37.58770483143634,
+        "rb2": 150.35081932574536,
+        "ra1_tip": 44.0,
+        "ra2_tip": 156.0,
+        "a_w": 120.0,
+        "alpha_t_deg": 20.0,
+        "alpha_wt_deg": 19.999999999999975,
+        "p_bt": 11.808525736374197,
+        "span_a_w_sin_alpha_wt": 41.04241719908019
+      },
+      "line_of_action": {
+        "coordinate_note": "s measured from pitch C toward pinion tip; rho1=rho_C1+s, rho2=rho_C2+s; rho2-rho1=a_w*sin(alpha_wt)",
+        "rho_C1": 13.680805733026732,
+        "rho_C2": 54.72322293210693,
+        "rho_E1_pinion_tip": 22.87278831941609,
+        "rho_A2_ring_tip": 41.60085489598832,
+        "s_ring_tip": -13.122368036118608,
+        "s_pinion_tip": 9.19198258638936,
+        "g_alpha": 22.314350622507966,
+        "epsilon_alpha": 1.8896813303097038,
+        "pitch_inside_path": true,
+        "single_pair_point_B": {
+          "s": -2.616543149984837,
+          "rho_B1": 11.064262583041895,
+          "rho_B2": 52.10667978212209,
+          "note": "one base pitch from pinion tip E toward root"
+        },
+        "single_pair_point_D": {
+          "s": -1.3138422997444117,
+          "rho_D1": 12.36696343328232,
+          "rho_D2": 53.40938063236251,
+          "note": "one base pitch from ring tip A toward root"
+        },
+        "single_pair_region": {
+          "interval_s": [
+            -2.616543149984837,
+            -1.3138422997444117
+          ],
+          "length_mm": 1.3027008502404254,
+          "expected_length_mm": 1.3027008502404271,
+          "inside_path": true,
+          "all_curvatures_positive": true
+        },
+        "nominal_undercut_screen": {
+          "z_min_no_undercut_full_depth_rack": 17.09726434082606,
+          "pinion_z_above_limit": true,
+          "pinion_roll_at_ring_tip": 0.5584376969081237,
+          "ring_roll_at_pinion_tip": 63.915205518496286,
+          "active_start_above_base": true,
+          "ring_path_rolls_positive": true,
+          "nominal_undercut_screen": true
+        },
+        "in_6_3_range_1_lt_eps_le_2": true
+      },
+      "signed_curvature": {
+        "sign_convention": "external pinion convex positive; internal ring concave negative; 1/rho_red = 1/rho1_signed + 1/rho2_signed",
+        "signed_rho_C1": 13.680805733026732,
+        "signed_rho_C2": -54.72322293210693,
+        "signed_rho_B1": 11.064262583041895,
+        "signed_rho_B2": -52.10667978212209,
+        "signed_rho_D1": 12.36696343328232,
+        "signed_rho_D2": -53.40938063236251,
+        "inv_rho_red_C": 0.05482133250305796,
+        "inv_rho_red_B": 0.0711896824288253,
+        "inv_rho_red_D": 0.06213729056799061,
+        "rho_red_C": 18.24107431070231,
+        "rho_red_B": 14.046979363895739,
+        "rho_red_D": 16.093395622163477
+      },
+      "curvature_ratio_M": {
+        "M1_radius_ratio": 1.1395509147640137,
+        "M2_radius_ratio": 1.0646365270440512,
+        "M1_signed_relative_curvature_ratio": 1.139550914764014,
+        "M2_signed_relative_curvature_ratio": 1.064636527044051
+      },
+      "iso_formula_cross_check": {
+        "z2_signed_for_formula17_18": -80,
+        "M1_formula17_signed_z2": 1.1395509147640137,
+        "M2_formula18_signed_z2": 1.0646365270440508,
+        "M1_abs_diff_vs_radius": 0.0,
+        "M2_abs_diff_vs_radius": 4.440892098500626e-16,
+        "warning_M1_formula17_if_unsigned_abs_z2_inserted": 1.4751457909254044
+      },
+      "contact_factor_comparison": {
+        "branch_note": "spur 1<eps_alpha<=2 branch a: ZB=max(1,M1); standard explicitly sets internal ZD=1 regardless of M2 formula",
+        "ZB_if_formula17_applicable": 1.1395509147640137,
+        "ZD_standard_internal_explicit": 1.0,
+        "ZB_product_current_constant": 1.0,
+        "ZD_product_current_constant": 1.0,
+        "ZB_product_minus_conditional_abs": -0.1395509147640137,
+        "ZB_product_rel_diff_vs_conditional": -0.12246132485700553,
+        "pinion_sigmaH_ratio_product_over_conditional_formula17": 0.8775386751429944,
+        "wheel_ZD_product_matches_explicit_internal_rule": true,
+        "note_M2_formula18_not_applied_for_internal_ZD": "M2_formula18 is reported only as algebra; clause 6.3 explicitly requires ZD=1 for internal gears"
+      }
+    },
+    {
+      "id": "z20_-100_sensitivity",
+      "role": "sensitivity",
+      "input": {
+        "z1": 20,
+        "z2": -100,
+        "mn_mm": 4.0,
+        "alpha_n_deg": 20.0,
+        "beta_deg": 0.0,
+        "x1": 0.0,
+        "x2": 0.0,
+        "h_a_star": 1.0,
+        "c_star": 0.25,
+        "width_mm": 40.0,
+        "standard_center_distance": true
+      },
+      "nominal_geometry_mm_deg": {
+        "d1": 80.0,
+        "d2": 400.0,
+        "db1": 75.17540966287268,
+        "db2": 375.8770483143634,
+        "rb1": 37.58770483143634,
+        "rb2": 187.9385241571817,
+        "ra1_tip": 44.0,
+        "ra2_tip": 196.0,
+        "a_w": 160.0,
+        "alpha_t_deg": 20.0,
+        "alpha_wt_deg": 19.999999999999975,
+        "p_bt": 11.808525736374197,
+        "span_a_w_sin_alpha_wt": 54.72322293210692
+      },
+      "line_of_action": {
+        "coordinate_note": "s measured from pitch C toward pinion tip; rho1=rho_C1+s, rho2=rho_C2+s; rho2-rho1=a_w*sin(alpha_wt)",
+        "rho_C1": 13.680805733026732,
+        "rho_C2": 68.40402866513365,
+        "rho_E1_pinion_tip": 22.87278831941609,
+        "rho_A2_ring_tip": 55.63372302498221,
+        "s_ring_tip": -12.770305640151442,
+        "s_pinion_tip": 9.19198258638936,
+        "g_alpha": 21.9622882265408,
+        "epsilon_alpha": 1.8598670754376754,
+        "pitch_inside_path": true,
+        "single_pair_point_B": {
+          "s": -2.616543149984837,
+          "rho_B1": 11.064262583041895,
+          "rho_B2": 65.78748551514882,
+          "note": "one base pitch from pinion tip E toward root"
+        },
+        "single_pair_point_D": {
+          "s": -0.961779903777245,
+          "rho_D1": 12.719025829249487,
+          "rho_D2": 67.44224876135641,
+          "note": "one base pitch from ring tip A toward root"
+        },
+        "single_pair_region": {
+          "interval_s": [
+            -2.616543149984837,
+            -0.961779903777245
+          ],
+          "length_mm": 1.654763246207592,
+          "expected_length_mm": 1.654763246207594,
+          "inside_path": true,
+          "all_curvatures_positive": true
+        },
+        "nominal_undercut_screen": {
+          "z_min_no_undercut_full_depth_rack": 17.09726434082606,
+          "pinion_z_above_limit": true,
+          "pinion_roll_at_ring_tip": 0.9105000928752904,
+          "ring_roll_at_pinion_tip": 77.59601125152301,
+          "active_start_above_base": true,
+          "ring_path_rolls_positive": true,
+          "nominal_undercut_screen": true
+        },
+        "in_6_3_range_1_lt_eps_le_2": true
+      },
+      "signed_curvature": {
+        "sign_convention": "external pinion convex positive; internal ring concave negative; 1/rho_red = 1/rho1_signed + 1/rho2_signed",
+        "signed_rho_C1": 13.680805733026732,
+        "signed_rho_C2": -68.40402866513365,
+        "signed_rho_B1": 11.064262583041895,
+        "signed_rho_B2": -65.78748551514882,
+        "signed_rho_D1": 12.719025829249487,
+        "signed_rho_D2": -67.44224876135641,
+        "inv_rho_red_C": 0.05847608800326182,
+        "inv_rho_red_B": 0.0751806204896034,
+        "inv_rho_red_D": 0.06379487271714814,
+        "rho_red_C": 17.101007166283416,
+        "rho_red_B": 13.301300168682276,
+        "rho_red_D": 15.675240930940816
+      },
+      "curvature_ratio_M": {
+        "M1_radius_ratio": 1.133871390307711,
+        "M2_radius_ratio": 1.0444886670079714,
+        "M1_signed_relative_curvature_ratio": 1.1338713903077111,
+        "M2_signed_relative_curvature_ratio": 1.0444886670079712
+      },
+      "iso_formula_cross_check": {
+        "z2_signed_for_formula17_18": -100,
+        "M1_formula17_signed_z2": 1.133871390307712,
+        "M2_formula18_signed_z2": 1.044488667007972,
+        "M1_abs_diff_vs_radius": 1.1102230246251565e-15,
+        "M2_abs_diff_vs_radius": 6.661338147750939e-16,
+        "warning_M1_formula17_if_unsigned_abs_z2_inserted": 1.3637206019124661
+      },
+      "contact_factor_comparison": {
+        "branch_note": "spur 1<eps_alpha<=2 branch a: ZB=max(1,M1); standard explicitly sets internal ZD=1 regardless of M2 formula",
+        "ZB_if_formula17_applicable": 1.133871390307712,
+        "ZD_standard_internal_explicit": 1.0,
+        "ZB_product_current_constant": 1.0,
+        "ZD_product_current_constant": 1.0,
+        "ZB_product_minus_conditional_abs": -0.133871390307712,
+        "ZB_product_rel_diff_vs_conditional": -0.1180657625300712,
+        "pinion_sigmaH_ratio_product_over_conditional_formula17": 0.8819342374699288,
+        "wheel_ZD_product_matches_explicit_internal_rule": true,
+        "note_M2_formula18_not_applied_for_internal_ZD": "M2_formula18 is reported only as algebra; clause 6.3 explicitly requires ZD=1 for internal gears"
+      }
+    },
+    {
+      "id": "z25_-100_sensitivity",
+      "role": "sensitivity",
+      "input": {
+        "z1": 25,
+        "z2": -100,
+        "mn_mm": 4.0,
+        "alpha_n_deg": 20.0,
+        "beta_deg": 0.0,
+        "x1": 0.0,
+        "x2": 0.0,
+        "h_a_star": 1.0,
+        "c_star": 0.25,
+        "width_mm": 40.0,
+        "standard_center_distance": true
+      },
+      "nominal_geometry_mm_deg": {
+        "d1": 100.0,
+        "d2": 400.0,
+        "db1": 93.96926207859084,
+        "db2": 375.8770483143634,
+        "rb1": 46.98463103929542,
+        "rb2": 187.9385241571817,
+        "ra1_tip": 54.0,
+        "ra2_tip": 196.0,
+        "a_w": 150.0,
+        "alpha_t_deg": 20.0,
+        "alpha_wt_deg": 20.00000000000001,
+        "p_bt": 11.808525736374197,
+        "span_a_w_sin_alpha_wt": 51.30302149885034
+      },
+      "line_of_action": {
+        "coordinate_note": "s measured from pitch C toward pinion tip; rho1=rho_C1+s, rho2=rho_C2+s; rho2-rho1=a_w*sin(alpha_wt)",
+        "rho_C1": 17.10100716628345,
+        "rho_C2": 68.4040286651338,
+        "rho_E1_pinion_tip": 26.616619734693533,
+        "rho_A2_ring_tip": 55.63372302498221,
+        "s_ring_tip": -12.770305640151584,
+        "s_pinion_tip": 9.515612568410084,
+        "g_alpha": 22.285918208561668,
+        "epsilon_alpha": 1.8872735433783752,
+        "pitch_inside_path": true,
+        "single_pair_point_B": {
+          "s": -2.2929131679641124,
+          "rho_B1": 14.808093998319336,
+          "rho_B2": 66.11111549716968,
+          "note": "one base pitch from pinion tip E toward root"
+        },
+        "single_pair_point_D": {
+          "s": -0.9617799037773871,
+          "rho_D1": 16.13922726250606,
+          "rho_D2": 67.44224876135641,
+          "note": "one base pitch from ring tip A toward root"
+        },
+        "single_pair_region": {
+          "interval_s": [
+            -2.2929131679641124,
+            -0.9617799037773871
+          ],
+          "length_mm": 1.3311332641867253,
+          "expected_length_mm": 1.3311332641867264,
+          "inside_path": true,
+          "all_curvatures_positive": true
+        },
+        "nominal_undercut_screen": {
+          "z_min_no_undercut_full_depth_rack": 17.09726434082606,
+          "pinion_z_above_limit": true,
+          "pinion_roll_at_ring_tip": 4.330701526131865,
+          "ring_roll_at_pinion_tip": 77.91964123354387,
+          "active_start_above_base": true,
+          "ring_path_rolls_positive": true,
+          "nominal_undercut_screen": true
+        },
+        "in_6_3_range_1_lt_eps_le_2": true
+      },
+      "signed_curvature": {
+        "sign_convention": "external pinion convex positive; internal ring concave negative; 1/rho_red = 1/rho1_signed + 1/rho2_signed",
+        "signed_rho_C1": 17.10100716628345,
+        "signed_rho_C2": -68.4040286651338,
+        "signed_rho_B1": 14.808093998319336,
+        "signed_rho_B2": -66.11111549716968,
+        "signed_rho_D1": 16.13922726250606,
+        "signed_rho_D2": -67.44224876135641,
+        "inv_rho_red_C": 0.04385706600244628,
+        "inv_rho_red_B": 0.05240458620151303,
+        "inv_rho_red_D": 0.04713333432102189,
+        "rho_red_C": 22.80134288837793,
+        "rho_red_B": 19.082299326907535,
+        "rho_red_D": 21.216406910427107
+      },
+      "curvature_ratio_M": {
+        "M1_radius_ratio": 1.0931125005708504,
+        "M2_radius_ratio": 1.0366789847036408,
+        "M1_signed_relative_curvature_ratio": 1.0931125005708504,
+        "M2_signed_relative_curvature_ratio": 1.036678984703641
+      },
+      "iso_formula_cross_check": {
+        "z2_signed_for_formula17_18": -100,
+        "M1_formula17_signed_z2": 1.0931125005708513,
+        "M2_formula18_signed_z2": 1.0366789847036417,
+        "M1_abs_diff_vs_radius": 8.881784197001252e-16,
+        "M2_abs_diff_vs_radius": 8.881784197001252e-16,
+        "warning_M1_formula17_if_unsigned_abs_z2_inserted": 1.3226434380097514
+      },
+      "contact_factor_comparison": {
+        "branch_note": "spur 1<eps_alpha<=2 branch a: ZB=max(1,M1); standard explicitly sets internal ZD=1 regardless of M2 formula",
+        "ZB_if_formula17_applicable": 1.0931125005708513,
+        "ZD_standard_internal_explicit": 1.0,
+        "ZB_product_current_constant": 1.0,
+        "ZD_product_current_constant": 1.0,
+        "ZB_product_minus_conditional_abs": -0.0931125005708513,
+        "ZB_product_rel_diff_vs_conditional": -0.08518107744831897,
+        "pinion_sigmaH_ratio_product_over_conditional_formula17": 0.9148189225516811,
+        "wheel_ZD_product_matches_explicit_internal_rule": true,
+        "note_M2_formula18_not_applied_for_internal_ZD": "M2_formula18 is reported only as algebra; clause 6.3 explicitly requires ZD=1 for internal gears"
+      }
+    },
+    {
+      "id": "z30_-120_sensitivity",
+      "role": "sensitivity",
+      "input": {
+        "z1": 30,
+        "z2": -120,
+        "mn_mm": 4.0,
+        "alpha_n_deg": 20.0,
+        "beta_deg": 0.0,
+        "x1": 0.0,
+        "x2": 0.0,
+        "h_a_star": 1.0,
+        "c_star": 0.25,
+        "width_mm": 40.0,
+        "standard_center_distance": true
+      },
+      "nominal_geometry_mm_deg": {
+        "d1": 120.0,
+        "d2": 480.0,
+        "db1": 112.76311449430901,
+        "db2": 451.05245797723603,
+        "rb1": 56.381557247154504,
+        "rb2": 225.52622898861802,
+        "ra1_tip": 64.0,
+        "ra2_tip": 236.0,
+        "a_w": 180.0,
+        "alpha_t_deg": 20.0,
+        "alpha_wt_deg": 19.999999999999993,
+        "p_bt": 11.808525736374197,
+        "span_a_w_sin_alpha_wt": 61.56362579862035
+      },
+      "line_of_action": {
+        "coordinate_note": "s measured from pitch C toward pinion tip; rho1=rho_C1+s, rho2=rho_C2+s; rho2-rho1=a_w*sin(alpha_wt)",
+        "rho_C1": 20.521208599540117,
+        "rho_C2": 82.08483439816047,
+        "rho_E1_pinion_tip": 30.283989208587425,
+        "rho_A2_ring_tip": 69.52639813893305,
+        "s_ring_tip": -12.55843625922742,
+        "s_pinion_tip": 9.762780609047308,
+        "g_alpha": 22.32121686827473,
+        "epsilon_alpha": 1.8902627954239823,
+        "pitch_inside_path": true,
+        "single_pair_point_B": {
+          "s": -2.0457451273268887,
+          "rho_B1": 18.475463472213228,
+          "rho_B2": 80.03908927083359,
+          "note": "one base pitch from pinion tip E toward root"
+        },
+        "single_pair_point_D": {
+          "s": -0.7499105228532237,
+          "rho_D1": 19.771298076686893,
+          "rho_D2": 81.33492387530724,
+          "note": "one base pitch from ring tip A toward root"
+        },
+        "single_pair_region": {
+          "interval_s": [
+            -2.0457451273268887,
+            -0.7499105228532237
+          ],
+          "length_mm": 1.295834604473665,
+          "expected_length_mm": 1.2958346044736648,
+          "inside_path": true,
+          "all_curvatures_positive": true
+        },
+        "nominal_undercut_screen": {
+          "z_min_no_undercut_full_depth_rack": 17.09726434082606,
+          "pinion_z_above_limit": true,
+          "pinion_roll_at_ring_tip": 7.962772340312696,
+          "ring_roll_at_pinion_tip": 91.84761500720778,
+          "active_start_above_base": true,
+          "ring_path_rolls_positive": true,
+          "nominal_undercut_screen": true
+        },
+        "in_6_3_range_1_lt_eps_le_2": true
+      },
+      "signed_curvature": {
+        "sign_convention": "external pinion convex positive; internal ring concave negative; 1/rho_red = 1/rho1_signed + 1/rho2_signed",
+        "signed_rho_C1": 20.521208599540117,
+        "signed_rho_C2": -82.08483439816047,
+        "signed_rho_B1": 18.475463472213228,
+        "signed_rho_B2": -80.03908927083359,
+        "signed_rho_D1": 19.771298076686893,
+        "signed_rho_D2": -81.33492387530724,
+        "inv_rho_red_C": 0.0365475550020386,
+        "inv_rho_red_B": 0.04163194580781148,
+        "inv_rho_red_D": 0.03828352697657767,
+        "rho_red_C": 27.361611466053493,
+        "rho_red_B": 24.020015893957282,
+        "rho_red_D": 26.120895303398044
+      },
+      "curvature_ratio_M": {
+        "M1_radius_ratio": 1.0672943013851108,
+        "M2_radius_ratio": 1.0234739814393408,
+        "M1_signed_relative_curvature_ratio": 1.067294301385111,
+        "M2_signed_relative_curvature_ratio": 1.0234739814393405
+      },
+      "iso_formula_cross_check": {
+        "z2_signed_for_formula17_18": -120,
+        "M1_formula17_signed_z2": 1.0672943013851104,
+        "M2_formula18_signed_z2": 1.02347398143934,
+        "M1_abs_diff_vs_radius": 4.440892098500626e-16,
+        "M2_abs_diff_vs_radius": 6.661338147750939e-16,
+        "warning_M1_formula17_if_unsigned_abs_z2_inserted": 1.2429647480109567
+      },
+      "contact_factor_comparison": {
+        "branch_note": "spur 1<eps_alpha<=2 branch a: ZB=max(1,M1); standard explicitly sets internal ZD=1 regardless of M2 formula",
+        "ZB_if_formula17_applicable": 1.0672943013851104,
+        "ZD_standard_internal_explicit": 1.0,
+        "ZB_product_current_constant": 1.0,
+        "ZD_product_current_constant": 1.0,
+        "ZB_product_minus_conditional_abs": -0.06729430138511039,
+        "ZB_product_rel_diff_vs_conditional": -0.06305130768315484,
+        "pinion_sigmaH_ratio_product_over_conditional_formula17": 0.9369486923168452,
+        "wheel_ZD_product_matches_explicit_internal_rule": true,
+        "note_M2_formula18_not_applied_for_internal_ZD": "M2_formula18 is reported only as algebra; clause 6.3 explicitly requires ZD=1 for internal gears"
+      }
+    }
+  ],
+  "self_checks": [
+    {
+      "name": "z20_-80_primary_z_signs",
+      "ok": true,
+      "detail": [
+        20,
+        -80
+      ]
+    },
+    {
+      "name": "z20_-80_primary_standard_center_pressure_angle",
+      "ok": true,
+      "detail": 19.999999999999975
+    },
+    {
+      "name": "z20_-80_primary_epsilon_range",
+      "ok": true,
+      "detail": 1.8896813303097038
+    },
+    {
+      "name": "z20_-80_primary_pitch_inside_path",
+      "ok": true,
+      "detail": [
+        -13.122368036118608,
+        9.19198258638936
+      ]
+    },
+    {
+      "name": "z20_-80_primary_nominal_undercut_screen",
+      "ok": true,
+      "detail": {
+        "z_min_no_undercut_full_depth_rack": 17.09726434082606,
+        "pinion_z_above_limit": true,
+        "pinion_roll_at_ring_tip": 0.5584376969081237,
+        "ring_roll_at_pinion_tip": 63.915205518496286,
+        "active_start_above_base": true,
+        "ring_path_rolls_positive": true,
+        "nominal_undercut_screen": true
+      }
+    },
+    {
+      "name": "z20_-80_primary_B_D_inside_and_positive_curvatures",
+      "ok": true,
+      "detail": {
+        "interval_s": [
+          -2.616543149984837,
+          -1.3138422997444117
+        ],
+        "length_mm": 1.3027008502404254,
+        "expected_length_mm": 1.3027008502404271,
+        "inside_path": true,
+        "all_curvatures_positive": true
+      }
+    },
+    {
+      "name": "z20_-80_primary_single_pair_length_identity",
+      "ok": true,
+      "detail": 1.3027008502404254
+    },
+    {
+      "name": "z20_-80_primary_M1_formula17_matches_radius_ratio",
+      "ok": true,
+      "detail": [
+        1.1395509147640137,
+        1.1395509147640137
+      ]
+    },
+    {
+      "name": "z20_-80_primary_M2_formula18_matches_radius_ratio",
+      "ok": true,
+      "detail": [
+        1.0646365270440512,
+        1.0646365270440508
+      ]
+    },
+    {
+      "name": "z20_-80_primary_M1_signed_curvature_matches_radius_ratio",
+      "ok": true,
+      "detail": [
+        1.1395509147640137,
+        1.139550914764014
+      ]
+    },
+    {
+      "name": "z20_-80_primary_M2_signed_curvature_matches_radius_ratio",
+      "ok": true,
+      "detail": [
+        1.0646365270440512,
+        1.064636527044051
+      ]
+    },
+    {
+      "name": "z20_-80_primary_M1_gt_1_so_constant1_differs",
+      "ok": true,
+      "detail": [
+        1.1395509147640137,
+        1.1395509147640137
+      ]
+    },
+    {
+      "name": "z20_-80_primary_signed_vs_unsigned_z2_warning_differs",
+      "ok": true,
+      "detail": [
+        1.1395509147640137,
+        1.4751457909254044
+      ]
+    },
+    {
+      "name": "z20_-100_sensitivity_z_signs",
+      "ok": true,
+      "detail": [
+        20,
+        -100
+      ]
+    },
+    {
+      "name": "z20_-100_sensitivity_standard_center_pressure_angle",
+      "ok": true,
+      "detail": 19.999999999999975
+    },
+    {
+      "name": "z20_-100_sensitivity_epsilon_range",
+      "ok": true,
+      "detail": 1.8598670754376754
+    },
+    {
+      "name": "z20_-100_sensitivity_pitch_inside_path",
+      "ok": true,
+      "detail": [
+        -12.770305640151442,
+        9.19198258638936
+      ]
+    },
+    {
+      "name": "z20_-100_sensitivity_nominal_undercut_screen",
+      "ok": true,
+      "detail": {
+        "z_min_no_undercut_full_depth_rack": 17.09726434082606,
+        "pinion_z_above_limit": true,
+        "pinion_roll_at_ring_tip": 0.9105000928752904,
+        "ring_roll_at_pinion_tip": 77.59601125152301,
+        "active_start_above_base": true,
+        "ring_path_rolls_positive": true,
+        "nominal_undercut_screen": true
+      }
+    },
+    {
+      "name": "z20_-100_sensitivity_B_D_inside_and_positive_curvatures",
+      "ok": true,
+      "detail": {
+        "interval_s": [
+          -2.616543149984837,
+          -0.961779903777245
+        ],
+        "length_mm": 1.654763246207592,
+        "expected_length_mm": 1.654763246207594,
+        "inside_path": true,
+        "all_curvatures_positive": true
+      }
+    },
+    {
+      "name": "z20_-100_sensitivity_single_pair_length_identity",
+      "ok": true,
+      "detail": 1.654763246207592
+    },
+    {
+      "name": "z20_-100_sensitivity_M1_formula17_matches_radius_ratio",
+      "ok": true,
+      "detail": [
+        1.133871390307711,
+        1.133871390307712
+      ]
+    },
+    {
+      "name": "z20_-100_sensitivity_M2_formula18_matches_radius_ratio",
+      "ok": true,
+      "detail": [
+        1.0444886670079714,
+        1.044488667007972
+      ]
+    },
+    {
+      "name": "z20_-100_sensitivity_M1_signed_curvature_matches_radius_ratio",
+      "ok": true,
+      "detail": [
+        1.133871390307711,
+        1.1338713903077111
+      ]
+    },
+    {
+      "name": "z20_-100_sensitivity_M2_signed_curvature_matches_radius_ratio",
+      "ok": true,
+      "detail": [
+        1.0444886670079714,
+        1.0444886670079712
+      ]
+    },
+    {
+      "name": "z20_-100_sensitivity_M1_gt_1_so_constant1_differs",
+      "ok": true,
+      "detail": [
+        1.133871390307711,
+        1.133871390307712
+      ]
+    },
+    {
+      "name": "z20_-100_sensitivity_signed_vs_unsigned_z2_warning_differs",
+      "ok": true,
+      "detail": [
+        1.133871390307712,
+        1.3637206019124661
+      ]
+    },
+    {
+      "name": "z25_-100_sensitivity_z_signs",
+      "ok": true,
+      "detail": [
+        25,
+        -100
+      ]
+    },
+    {
+      "name": "z25_-100_sensitivity_standard_center_pressure_angle",
+      "ok": true,
+      "detail": 20.00000000000001
+    },
+    {
+      "name": "z25_-100_sensitivity_epsilon_range",
+      "ok": true,
+      "detail": 1.8872735433783752
+    },
+    {
+      "name": "z25_-100_sensitivity_pitch_inside_path",
+      "ok": true,
+      "detail": [
+        -12.770305640151584,
+        9.515612568410084
+      ]
+    },
+    {
+      "name": "z25_-100_sensitivity_nominal_undercut_screen",
+      "ok": true,
+      "detail": {
+        "z_min_no_undercut_full_depth_rack": 17.09726434082606,
+        "pinion_z_above_limit": true,
+        "pinion_roll_at_ring_tip": 4.330701526131865,
+        "ring_roll_at_pinion_tip": 77.91964123354387,
+        "active_start_above_base": true,
+        "ring_path_rolls_positive": true,
+        "nominal_undercut_screen": true
+      }
+    },
+    {
+      "name": "z25_-100_sensitivity_B_D_inside_and_positive_curvatures",
+      "ok": true,
+      "detail": {
+        "interval_s": [
+          -2.2929131679641124,
+          -0.9617799037773871
+        ],
+        "length_mm": 1.3311332641867253,
+        "expected_length_mm": 1.3311332641867264,
+        "inside_path": true,
+        "all_curvatures_positive": true
+      }
+    },
+    {
+      "name": "z25_-100_sensitivity_single_pair_length_identity",
+      "ok": true,
+      "detail": 1.3311332641867253
+    },
+    {
+      "name": "z25_-100_sensitivity_M1_formula17_matches_radius_ratio",
+      "ok": true,
+      "detail": [
+        1.0931125005708504,
+        1.0931125005708513
+      ]
+    },
+    {
+      "name": "z25_-100_sensitivity_M2_formula18_matches_radius_ratio",
+      "ok": true,
+      "detail": [
+        1.0366789847036408,
+        1.0366789847036417
+      ]
+    },
+    {
+      "name": "z25_-100_sensitivity_M1_signed_curvature_matches_radius_ratio",
+      "ok": true,
+      "detail": [
+        1.0931125005708504,
+        1.0931125005708504
+      ]
+    },
+    {
+      "name": "z25_-100_sensitivity_M2_signed_curvature_matches_radius_ratio",
+      "ok": true,
+      "detail": [
+        1.0366789847036408,
+        1.036678984703641
+      ]
+    },
+    {
+      "name": "z25_-100_sensitivity_M1_gt_1_so_constant1_differs",
+      "ok": true,
+      "detail": [
+        1.0931125005708504,
+        1.0931125005708513
+      ]
+    },
+    {
+      "name": "z25_-100_sensitivity_signed_vs_unsigned_z2_warning_differs",
+      "ok": true,
+      "detail": [
+        1.0931125005708513,
+        1.3226434380097514
+      ]
+    },
+    {
+      "name": "z30_-120_sensitivity_z_signs",
+      "ok": true,
+      "detail": [
+        30,
+        -120
+      ]
+    },
+    {
+      "name": "z30_-120_sensitivity_standard_center_pressure_angle",
+      "ok": true,
+      "detail": 19.999999999999993
+    },
+    {
+      "name": "z30_-120_sensitivity_epsilon_range",
+      "ok": true,
+      "detail": 1.8902627954239823
+    },
+    {
+      "name": "z30_-120_sensitivity_pitch_inside_path",
+      "ok": true,
+      "detail": [
+        -12.55843625922742,
+        9.762780609047308
+      ]
+    },
+    {
+      "name": "z30_-120_sensitivity_nominal_undercut_screen",
+      "ok": true,
+      "detail": {
+        "z_min_no_undercut_full_depth_rack": 17.09726434082606,
+        "pinion_z_above_limit": true,
+        "pinion_roll_at_ring_tip": 7.962772340312696,
+        "ring_roll_at_pinion_tip": 91.84761500720778,
+        "active_start_above_base": true,
+        "ring_path_rolls_positive": true,
+        "nominal_undercut_screen": true
+      }
+    },
+    {
+      "name": "z30_-120_sensitivity_B_D_inside_and_positive_curvatures",
+      "ok": true,
+      "detail": {
+        "interval_s": [
+          -2.0457451273268887,
+          -0.7499105228532237
+        ],
+        "length_mm": 1.295834604473665,
+        "expected_length_mm": 1.2958346044736648,
+        "inside_path": true,
+        "all_curvatures_positive": true
+      }
+    },
+    {
+      "name": "z30_-120_sensitivity_single_pair_length_identity",
+      "ok": true,
+      "detail": 1.295834604473665
+    },
+    {
+      "name": "z30_-120_sensitivity_M1_formula17_matches_radius_ratio",
+      "ok": true,
+      "detail": [
+        1.0672943013851108,
+        1.0672943013851104
+      ]
+    },
+    {
+      "name": "z30_-120_sensitivity_M2_formula18_matches_radius_ratio",
+      "ok": true,
+      "detail": [
+        1.0234739814393408,
+        1.02347398143934
+      ]
+    },
+    {
+      "name": "z30_-120_sensitivity_M1_signed_curvature_matches_radius_ratio",
+      "ok": true,
+      "detail": [
+        1.0672943013851108,
+        1.067294301385111
+      ]
+    },
+    {
+      "name": "z30_-120_sensitivity_M2_signed_curvature_matches_radius_ratio",
+      "ok": true,
+      "detail": [
+        1.0234739814393408,
+        1.0234739814393405
+      ]
+    },
+    {
+      "name": "z30_-120_sensitivity_M1_gt_1_so_constant1_differs",
+      "ok": true,
+      "detail": [
+        1.0672943013851108,
+        1.0672943013851104
+      ]
+    },
+    {
+      "name": "z30_-120_sensitivity_signed_vs_unsigned_z2_warning_differs",
+      "ok": true,
+      "detail": [
+        1.0672943013851104,
+        1.2429647480109567
+      ]
+    }
+  ],
+  "summary": {
+    "case_count": 4,
+    "checks_total": 52,
+    "checks_failed": 0,
+    "primary_case": "z20_-80_primary",
+    "primary_M1_radius_ratio": 1.1395509147640137,
+    "primary_ZB_conditional_formula17": 1.1395509147640137,
+    "primary_product_constant_ZB": 1.0,
+    "primary_pinion_stress_ratio_product_over_conditional": 0.8775386751429944,
+    "classification": "Internal ZD=1 is explicit in standard and matches product. Internal ZB=1 is NOT stated in standard; product lacks a standard basis. Under sign-consistent Figure 3b/formula (17) reading, nominal counterexample gives M1>1 so ZB=1 differs from the conditional formula value. Whether formula (17) is mandated for internal ZB is a standard-interpretation point, so this is a conditional numerical deviation/gap, not an unconditional formula-error declaration."
+  }
+}

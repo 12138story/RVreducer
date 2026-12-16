@@ -1,0 +1,362 @@
+{
+  "date": "2026-12-11",
+  "source_head": "c828e2d8662d1ff023bfb414e7b7742bfede0a85",
+  "status": "installed_and_verified",
+  "files": [
+    {
+      "path": "D:\\Workspace\\iso6336_review\\helical_root_dec11\\deployment.json",
+      "size": 2531,
+      "sha256": "58a2b2cdb485c1e02a2847bc7a1a30065049932d4c4daa80dec8162ada1ec7b1"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\helical_root_dec11\\build-results.json",
+      "size": 116,
+      "sha256": "7d97cda96a2979f349707eb61377c62c003532831268edccd9401cea10878477"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\helical_root_dec11\\guard-build-results.json",
+      "size": 103,
+      "sha256": "bb4de66c55525c5d7f65df27bf1c3325a3293f86a620df536b3022144b3ccb7e"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\helical_root_dec11\\test-results.json",
+      "size": 216,
+      "sha256": "97e956302062f307d4814ff5e99b944b765edb7b3f5b42effa772b3857bc4936"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\helical_root_dec11\\installed-test-results.json",
+      "size": 78,
+      "sha256": "119b9841e68aa15ba287cf14501be1c65620ea9bd231f1ef5f951d7fa2af159c"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\helical_root_dec11\\normal-before.json",
+      "size": 193406,
+      "sha256": "3b799fa1f1d4234b1c1912db812f301f28b880dd94f52d772316882b49246c75"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\helical_root_dec11\\normal-results.json",
+      "size": 119420,
+      "sha256": "90c5866194f1fcbc2d9cebfd5b4f3332ba7ad6d05b3c6bca2b1a8ab105b6668b"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\helical_root_dec11\\corner-results.json",
+      "size": 232010,
+      "sha256": "c5a42ccf6b666bb6a76a5ad6dd8a0d83be4fc30724d718889a7c4c8cf78b94a0"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\helical_root_dec11\\corners-installed.json",
+      "size": 232010,
+      "sha256": "c5a42ccf6b666bb6a76a5ad6dd8a0d83be4fc30724d718889a7c4c8cf78b94a0"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\helical_root_dec11\\undercut-installed.json",
+      "size": 212650,
+      "sha256": "0a052e298acc93b472b5eb12f17729bb042b840022b75078b6916a3381cdef87"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\helical_root_dec11\\root-positive-installed.json",
+      "size": 239043,
+      "sha256": "8e69bcb5813983880aeee607d0a33e04b1c8c854d9d8ebeb2e966e689c14d4f4"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\helical_root_dec11\\contact-installed.json",
+      "size": 1530424,
+      "sha256": "01d76bf6cb67ec1429d74b446252e1a759caeb2a67600ae63d3ff7c94ba9cfe0"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\helical_root_dec11\\applicability-installed.json",
+      "size": 607058,
+      "sha256": "af7d040234cd35f19b921f923ad76fec7adddb38e00b762394a4ae5632733e1e"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\helical_root_dec11\\helical-sweep.json",
+      "size": 4986,
+      "sha256": "c29bcabf08d40552b95f1f754bcc4c4c3a8a6b209a79e251928ccd06852e8a99"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\helical_root_dec11\\swept-circle-check.json",
+      "size": 30569,
+      "sha256": "334a7e169eef397683522661e3b9ff401f847d0de7439702174a90b8592e0756"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\helical_root_dec11\\method-b-results.json",
+      "size": 2247265,
+      "sha256": "d99967f2a89ac24269132613142d16658ec1669aea7a14bb007d8050e139f39c"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\helical_root_dec11\\load-results.json",
+      "size": 2553308,
+      "sha256": "457dbc7884464e447d556621502e3e1095a48832c531fbb3532f904c75492c07"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\helical_root_dec11\\favorable-results.json",
+      "size": 727138,
+      "sha256": "5533dd9e8524ba9abde9378cd7a5f85576ba80c70942cdb06212b12de8105f01"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\helical_root_dec11\\shaft-results.json",
+      "size": 82355,
+      "sha256": "024170eb76323d954414734218a855ac15b9b5c5e0d3d50aece678b38b0b349f"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\helical_root_dec11\\example1-run.log",
+      "size": 81,
+      "sha256": "3794db68cb394c4f9f36a921006407b7e90df1ae86b38ff15fb4f7744ed7a99e"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\helical_root_dec11\\ui-probe-run.log",
+      "size": 25991,
+      "sha256": "14a0bc55eca68f2d4a14a9c86c33f6ee9cde3169ce9e82705807717278881624"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\helical_root_dec11\\ui-installed.log",
+      "size": 26055,
+      "sha256": "d46f743aba9d5937df35043ef91f1330d5696dd565c46e4bc7c7d9be0eeede8c"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\helical_root_dec11\\ui-helical-undercut.png",
+      "size": 24117,
+      "sha256": "0c5dcf6ad081c3be683733f5f0d3dbce7e1f57df9697a3d0dd74a988adb2dc54"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\helical_root_dec11\\ui-manufacturing-corners.png",
+      "size": 17109,
+      "sha256": "97565abb2568a4df634d04290dc8ac0dce6a6f5046640a6ce952e263c7ce7c10"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\helical_root_dec11\\ui-unsupported-relief.png",
+      "size": 21601,
+      "sha256": "2066f7ca46772fa33a8298c4696bcdb6549bd0e9dec61ab511b1592a2904e2f5"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\helical_root_dec11\\normal-section-17.png",
+      "size": 172827,
+      "sha256": "c69834e65796abee6dcdb4811956c21ef92981b3d7d9e4f7e4a9059ace794281"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\helical_root_dec11\\section-comparison.json",
+      "size": 280,
+      "sha256": "c6d2c300a1857c3062a7b1397c27f9a7e02a3f28338793a0f594850f11a7ba3f"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\helical_root_dec11\\deploy.py",
+      "size": 2819,
+      "sha256": "55407f10d9d092b43e34dcf86e454e6d75757e8ecddf0eaf21d59a573671142c"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\helical_root_dec11\\build_all.py",
+      "size": 1836,
+      "sha256": "63bc9b19ea337b592e673b94b5c89b0efdcdec6d6763d1027c5f521e900bf9ca"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\helical_root_dec11\\build_guards.py",
+      "size": 1315,
+      "sha256": "dad1574eb3c2faf53a644147f016b8780c6f4681a3b2b06b4d75d38b5ff6a6f4"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\helical_root_dec11\\test_all.py",
+      "size": 2609,
+      "sha256": "378c6428bc49563efa704279053e27a3792c87e932ba858dea9bd16673a09f20"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\helical_root_dec11\\verify_installed.py",
+      "size": 1588,
+      "sha256": "ce4fbae02728a6f4572ded91ab729e513a513212a7a94bd3db8b92d371e14664"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\helical_root_dec11\\ui-probe\\Program.cs",
+      "size": 5237,
+      "sha256": "2385785282f318518e630749123b51a09f802e68d94cdd36da38e776b378cf3d"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\helical_root_dec11\\ui-probe\\UIProbe.csproj",
+      "size": 366,
+      "sha256": "26237706005a174d91568248f483a75f65e5848be69dd0c0cba393c53a516da0"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\helical_root_dec11\\final-build-contact.log",
+      "size": 9955,
+      "sha256": "a196b09a1ec8e176dca198afd7c02021b667d63fb34111332963feec718807e3"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\helical_root_dec11\\final-build-favorable.log",
+      "size": 10125,
+      "sha256": "d82185812a6647877c03e549303123130c7df51d957029d553a1003974f27ef5"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\helical_root_dec11\\final-build-method-b.log",
+      "size": 9785,
+      "sha256": "ce211e7658ea6a7c66ea6d27b7b1108fbf2cb68889348eac106c0aca0a0b4519"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\helical_root_dec11\\final-build-product.log",
+      "size": 10669,
+      "sha256": "112e6d3c4ef4d3ed737b0134c19b36d0159bb8054cea7eac687135b380966bff"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\helical_root_dec11\\final-build-root.log",
+      "size": 9683,
+      "sha256": "a761989d9be69ed5ae6d303020cdc78711e4c5b97e4a36e8da581f21ec657cf2"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\helical_root_dec11\\final-build-shaft.log",
+      "size": 9905,
+      "sha256": "716dc7eee6dbb224ea2a39eedfef2f8f65a0b3096835e3cedb1d4ee001895783"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\helical_root_dec11\\final-build-wpf.log",
+      "size": 468208,
+      "sha256": "e09c1b6058af6a90576c0be3ba0eda85215decd8c9dea2284d4c31f9a868a1b2"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\helical_root_dec11\\guard-build-contact.log",
+      "size": 592,
+      "sha256": "1a1d04c784899dfb3f31d16a7214db4397441cc4d9358ff41e17a137c8754d52"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\helical_root_dec11\\guard-build-favorable.log",
+      "size": 602,
+      "sha256": "3001216302ae3ef9367e24af6f5e099e15f7a3adaba4d5d398b16646d1bb985f"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\helical_root_dec11\\guard-build-method-b.log",
+      "size": 582,
+      "sha256": "94b935200c84343289bd79fd7ff780b9430aef015b5bb285f989d4b4259d6782"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\helical_root_dec11\\guard-build-product.log",
+      "size": 634,
+      "sha256": "52935cdc7cf63e822b07eafd1acd980d5dc6b0d8c344e1c1f2de45ab82a6ee9d"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\helical_root_dec11\\guard-build-root.log",
+      "size": 576,
+      "sha256": "46dd662ddafc9b13af6fb0f923a77bbddc3de2006ca1828b2a49e47434e735e7"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\helical_root_dec11\\guard-build-shaft.log",
+      "size": 572,
+      "sha256": "c272b87b7049e391639e601c3d4690f6c8a0515e445ab5cd3e1b5cbf0bd57a7e"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\helical_root_dec11\\product\\RVReducerBasic.dll",
+      "size": 151416320,
+      "sha256": "750e51131fc6f4ff10405ed371fe754e612ca8464876ad85bf37311c83641704"
+    },
+    {
+      "path": "D:\\Workspace\\softdevelop\\RV\\BasicCal\\RVReducerBasic - OptimizationTest\\RVReducerDesignApp\\bin\\Debug\\net8.0-windows\\RVReducerBasic.dll",
+      "size": 151416320,
+      "sha256": "750e51131fc6f4ff10405ed371fe754e612ca8464876ad85bf37311c83641704"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\helical_root_dec11\\original-app-backup\\RVReducerBasic.dll",
+      "size": 151412736,
+      "sha256": "96d8ac06fe10e11a5ee2ac03e242621dfc230da4248d7f6148ab35254bd0c3a1"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\helical_root_dec11\\product\\RVReducerBasic.pdb",
+      "size": 17207296,
+      "sha256": "caab1165763835b61815f06407e3e0b2ded8d9104bb9055f96c53c02c115b340"
+    },
+    {
+      "path": "D:\\Workspace\\softdevelop\\RV\\BasicCal\\RVReducerBasic - OptimizationTest\\RVReducerDesignApp\\bin\\Debug\\net8.0-windows\\RVReducerBasic.pdb",
+      "size": 17207296,
+      "sha256": "caab1165763835b61815f06407e3e0b2ded8d9104bb9055f96c53c02c115b340"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\helical_root_dec11\\original-app-backup\\RVReducerBasic.pdb",
+      "size": 17166336,
+      "sha256": "8befc6c233966d3262bfd8c097e46acfa8cf250342f0879c088808b0502d8992"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\helical_root_dec11\\wpf\\RVReducerDesignApp.dll",
+      "size": 5145088,
+      "sha256": "aecfe0c0553e98f3b6ba888e8b08272b297cc9001ea9c3671d8e3c8382006f04"
+    },
+    {
+      "path": "D:\\Workspace\\softdevelop\\RV\\BasicCal\\RVReducerBasic - OptimizationTest\\RVReducerDesignApp\\bin\\Debug\\net8.0-windows\\RVReducerDesignApp.dll",
+      "size": 5145088,
+      "sha256": "aecfe0c0553e98f3b6ba888e8b08272b297cc9001ea9c3671d8e3c8382006f04"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\helical_root_dec11\\original-app-backup\\RVReducerDesignApp.dll",
+      "size": 5143552,
+      "sha256": "5a39fb3200b59a68e3a0f92dd535faad22cb11e8f24abf877ecb7142fb5029ec"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\helical_root_dec11\\wpf\\RVReducerDesignApp.pdb",
+      "size": 223084,
+      "sha256": "5fcdbf8e44701db69611674db69a332ab1dc0f3759e522e8b5f82818b365c8bf"
+    },
+    {
+      "path": "D:\\Workspace\\softdevelop\\RV\\BasicCal\\RVReducerBasic - OptimizationTest\\RVReducerDesignApp\\bin\\Debug\\net8.0-windows\\RVReducerDesignApp.pdb",
+      "size": 223084,
+      "sha256": "5fcdbf8e44701db69611674db69a332ab1dc0f3759e522e8b5f82818b365c8bf"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\helical_root_dec11\\original-app-backup\\RVReducerDesignApp.pdb",
+      "size": 222548,
+      "sha256": "acb9c62a9c81c84384d15091a1ddf3bd836222860ac700463ec30bb3f0c6261a"
+    },
+    {
+      "path": "D:\\Workspace\\softdevelop\\RV\\BasicCal\\RVReducerBasic - OptimizationTest\\RVReducerBasic\\InvoluteSingleGearGeometry.cpp",
+      "size": 20529,
+      "sha256": "ccc8e18d77ba20fba4254070871eb2820106ba5713537187d5ab46e711672f54"
+    },
+    {
+      "path": "D:\\Workspace\\softdevelop\\RV\\BasicCal\\RVReducerBasic - OptimizationTest\\RVReducerBasic\\InterfaceForCSharp.cpp",
+      "size": 89959,
+      "sha256": "292a779918da82ede7a6820c561d5d94a501c78279a365fffb2769501105a1fa"
+    },
+    {
+      "path": "D:\\Workspace\\softdevelop\\RV\\BasicCal\\RVReducerBasic - OptimizationTest\\RVReducerBasic\\InterfaceForCSharp.h",
+      "size": 4224,
+      "sha256": "99b5616d67bdddfd917022d53064dc1e80208c791c5deb4e0251070b3f46bcd0"
+    },
+    {
+      "path": "D:\\Workspace\\softdevelop\\RV\\BasicCal\\RVReducerBasic - OptimizationTest\\RVReducerDesignApp\\CTANInvGearPair.cs",
+      "size": 127890,
+      "sha256": "1ab2edaa11aeb1611b28e01d0bc4cef3ad6b3187de0ea7ddc01107639ffa1387"
+    },
+    {
+      "path": "D:\\Workspace\\softdevelop\\RV\\BasicCal\\RVReducerBasic - OptimizationTest\\tests\\ISO21771HelicalRootRegression\\reference.py",
+      "size": 5573,
+      "sha256": "418a41cccca52bb66a2e3e81c76fbe9e1876c7da4908663ca0e646ceb8040b43"
+    },
+    {
+      "path": "D:\\Workspace\\softdevelop\\RV\\BasicCal\\RVReducerBasic - OptimizationTest\\tests\\ISO21771HelicalRootRegression\\references.json",
+      "size": 137081,
+      "sha256": "cfef393bc0ad84ec62948e967b65f0aa8a3b6a57f512be7c0a013ff957a860fa"
+    },
+    {
+      "path": "D:\\Workspace\\softdevelop\\RV\\BasicCal\\RVReducerBasic - OptimizationTest\\tests\\ISO21771HelicalRootRegression\\corner-references.json",
+      "size": 21244,
+      "sha256": "9d20d2320112d54eccf060c6157442aef6e97d7963479851c581d6021d62a887"
+    },
+    {
+      "path": "D:\\Workspace\\softdevelop\\RV\\BasicCal\\RVReducerBasic - OptimizationTest\\tests\\ISO21771HelicalRootRegression\\run.py",
+      "size": 2462,
+      "sha256": "223a1d2f8db86ebe72cba1c166d8ed1aa1eb2dbb670e434e113a3e9835f9e479"
+    },
+    {
+      "path": "D:\\Workspace\\softdevelop\\RV\\BasicCal\\RVReducerBasic - OptimizationTest\\tests\\ISO21771HelicalRootRegression\\sweep.py",
+      "size": 1738,
+      "sha256": "62649e7d375f58c03db800c439cbd45262c4195d9eb42addf3d4c620fb5ad6b3"
+    },
+    {
+      "path": "D:\\Workspace\\softdevelop\\RV\\BasicCal\\RVReducerBasic - OptimizationTest\\tests\\ISO21771HelicalRootRegression\\corners.py",
+      "size": 4279,
+      "sha256": "78b401c6f6bc249f8f5f8f75e67d1d70005aef03eeee8f6fddfe4b74410772e5"
+    },
+    {
+      "path": "D:\\Workspace\\softdevelop\\RV\\BasicCal\\RVReducerBasic - OptimizationTest\\tests\\ISO6336ApplicabilityAudit\\run.py",
+      "size": 7655,
+      "sha256": "685ccf4f112876334056346f05a3583956c584113f292281b4b97ac4005065c9"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\undercut_dec11\\final-root\\bin\\RootFormProbe.dll",
+      "size": 151414272,
+      "sha256": "1bcb86a2013700f80831d7f280c4d37ab12739ae8bf98b31933fb922ee0d546b"
+    }
+  ]
+}

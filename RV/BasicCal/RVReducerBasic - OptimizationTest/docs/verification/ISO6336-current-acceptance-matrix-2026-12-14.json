@@ -1,0 +1,445 @@
+{
+  "date": "2026-12-15",
+  "baseline": "dc12dc1",
+  "product_source": "77a7057 plus reviewed working-tree changes; uncommitted",
+  "native_sha256": "b206f59473b269ee304da917bff1fc5084686ae4fc89ebabbd8235a84563af5e",
+  "scope": "Q01-Q06 bounded completion retained; input/application/assembly contract, common SHmin UI and existing shaft-stiffening declaration repaired and installed with valid-case verification; overall ISO acceptance remains partial",
+  "modules": [
+    {
+      "id": "I01",
+      "module": "输入与两轮映射",
+      "status": "部分通过",
+      "verified_scope": "两轮材料误传已修，NC-12/13角度/索引契约完成；Q03现有41个命名槽位核对，5项名称/单位更正；EC16工具默认Eh原生编号10修复，显式1–14原样传递；应用/装配布局、planetCount槽污染及Agent默认材料遗漏已修，174/34契约保持",
+      "remaining": "全部未命名数组/枚举及完整GUI一致性仍待核；当前公开原始单轮SHmin不构成独立接触要求模型",
+      "evidence": "ISO6336-existing-code-interface.md",
+      "latest_evidence": "ISO6336-contract-followup-2026-12-15.md"
+    },
+    {
+      "id": "G01",
+      "module": "ZJ单轮及加工几何",
+      "status": "部分通过/追加实现单列",
+      "verified_scope": "公差符号、法向圆角投影、受控齿条刀包络及端点证据",
+      "remaining": "插齿/内齿/挖根/异压力角、实际加工耦合等未验收",
+      "evidence": "ISO21771-helical-root-record.md"
+    },
+    {
+      "id": "G02",
+      "module": "ZJ啮合区间与曲率",
+      "status": "条件通过",
+      "verified_scope": "外齿有向区间及所测端点；几何参考与强度适用性分开",
+      "remaining": "内齿与特殊接触/根部受限强度不能由几何通过推定",
+      "evidence": "ISO6336-contact-factor-change-record.md"
+    },
+    {
+      "id": "G03",
+      "module": "普通旧几何入口",
+      "status": "部分通过",
+      "verified_scope": "EC-12旧外齿108条件区间/端点及40次回调对应",
+      "remaining": "旧成形全域、跨对象重载和完整优化收敛仍待核",
+      "evidence": "ISO6336-existing-code-legacy-fix.md"
+    },
+    {
+      "id": "K01",
+      "module": "力、力矩、载荷与刚度组合",
+      "status": "部分通过",
+      "verified_scope": "径向力、Kγ和低载荷修复；部分载荷向量/轴系模型；Q02派生T/n幅值修复，64受控载荷及16公开输入正负号通过",
+      "remaining": "任意轴系/完整矢量平衡不能由载荷代数推定",
+      "evidence": "../handoffs/2026-12-10.md",
+      "latest_evidence": "ISO6336-q01-q05-execution-2026-12-14.md"
+    },
+    {
+      "id": "K02",
+      "module": "方法B动载与刚度",
+      "status": "部分通过",
+      "verified_scope": "方法B所测分段、限幅/跑合/边界；NC-08内齿刚度局部修复",
+      "remaining": "方法适用提示、柔性轮缘/非钢耦合及KISSsoft自动Kv未验收",
+      "evidence": "ISO6336-existing-code-load-boundaries.md",
+      "applicability_inventory": "ISO6336-model-applicability-q05-2026-12-14.md"
+    },
+    {
+      "id": "K03",
+      "module": "齿向/齿间载荷分配",
+      "status": "部分通过/待依据",
+      "verified_scope": "已有跑合/分支修复，fma平方和开方有式66依据；NC05追加240输入当前约定下的条件复算/48互换对；图13现有无强化声明恢复，51组条件独立复算与产品对应通过",
+      "remaining": "NC-05式58最小项配对未定，不能因偏保守排除",
+      "evidence": "ISO6336-existing-code-load-boundaries.md",
+      "latest_evidence": "ISO6336-part1-focused-review-2026-12-15.md"
+    },
+    {
+      "id": "H01",
+      "module": "接触因子与实际应力",
+      "status": "条件通过/模型缺项",
+      "verified_scope": "已有外齿受控因子与例1、所测应力传递",
+      "remaining": "内齿ZB、高重合度/节点外及根部限制工况未验收",
+      "evidence": "ISO6336-contact-factor-change-record.md",
+      "applicability_inventory": "ISO6336-model-applicability-q05-2026-12-14.md"
+    },
+    {
+      "id": "H02",
+      "module": "接触许用与寿命/硬化",
+      "status": "部分通过/用户暂缓",
+      "verified_scope": "NC-04、NC-02、RC-17局部修复；EC-09完整寿命端点；共用SHmin式6与静态/有限/参考寿命73项独立检查通过，独立SHmin模型未新增",
+      "remaining": "NC-14与NC-15/03联动仍未修，不验收整个ZW链",
+      "evidence": "ISO6336-existing-code-contact-life.md",
+      "latest_evidence": "ISO6336-contract-followup-2026-12-15.md"
+    },
+    {
+      "id": "F01",
+      "module": "齿根形状与应力修正",
+      "status": "部分通过/模型缺项",
+      "verified_scope": "EC-10有效齿顶及EC-11合法YS/数值拒绝控制",
+      "remaining": "内齿/插齿专用齿根、其他齿根适用条件与状态提示未验收",
+      "evidence": "ISO6336-existing-code-ys-range.md"
+    },
+    {
+      "id": "F02",
+      "module": "螺旋角/轮缘/深齿因子",
+      "status": "部分通过/用户保留",
+      "verified_scope": "所测Ybeta/YB合法分段；EC-03a两轮较差精度",
+      "remaining": "YDT实际修形前提未验收，用户保留折减；禁止薄轮缘不验收",
+      "evidence": "ISO6336-existing-code-round1.md"
+    },
+    {
+      "id": "F03",
+      "module": "圆角/表面/尺寸/寿命因子",
+      "status": "部分通过/待依据",
+      "verified_scope": "既有分段修复；EC-13式79证明应力；EC-14表面范围控制；DSH表4/St272条件调用经主审复跑及高精度抽查",
+      "remaining": "表4中间强度/指标、St曲线、齿根Ra/Rz近似和表面缺陷前提",
+      "evidence": "ISO6336-existing-code-notch-proof.md",
+      "latest_evidence": "ISO6336-table4-st-review-2026-12-14.md"
+    },
+    {
+      "id": "F04",
+      "module": "弯曲许用/应力/安全组合",
+      "status": "部分通过",
+      "verified_scope": "EC-07/08静态安全及完整寿命端点；EC-10/13/14相关传播；Q01不等宽24组有效宽度及单位齿宽力/应力传播通过",
+      "remaining": "任意轴向错位/端部载荷分布及剩余组合未验收",
+      "evidence": "ISO6336-existing-code-finite-life.md",
+      "latest_evidence": "ISO6336-q01-q05-execution-2026-12-14.md"
+    },
+    {
+      "id": "M01",
+      "module": "材料数据与标准版次",
+      "status": "待依据/外部契约",
+      "verified_scope": "已确认数值从外部读入，非自动材料库；不混用标准",
+      "remaining": "sigma_lim来源、材料质量/热处理、2003/其他版本差异未闭环",
+      "evidence": "ISO6336-existing-code-recheck.md"
+    },
+    {
+      "id": "O01",
+      "module": "输出、失败状态与产品集成",
+      "status": "部分通过",
+      "verified_scope": "NC-12/13及局部DLL对应，部分真实WPF/持久化测试；Q03导出只读及Q04两轮关键应力NaN/Inf拒绝，安装复验通过；Q06所列真实WPF/冷重开/失败恢复及EC-15区段修复通过；共用SHmin真实TextBox编辑、旧工程太阳值优先/两种页顺序、135项界面与四个有效工程冷重开通过",
+      "remaining": "全字段/所有手工交互与DPI、专用适用性告知未覆盖；O02辅助工程路由未接通",
+      "evidence": "ISO6336-existing-code-interface.md",
+      "latest_evidence": "ISO6336-contract-followup-2026-12-15.md"
+    },
+    {
+      "id": "A01",
+      "module": "优化/轴系/轴承关联",
+      "status": "关联范围单列",
+      "verified_scope": "40次回调对应与16指定轴模型；前期模块整理/保存修复",
+      "remaining": "完整优化、任意轴系/整机及旧轴承L10另列，不计齿轮完成量",
+      "evidence": "../handoffs/2026-12-10-shaft.md"
+    }
+  ],
+  "issues": [
+    {
+      "id": "NC-01",
+      "status": "缺项/适用性未验收",
+      "scope": "内齿ZB专项分析未完成，不自动补算法",
+      "evidence": "ISO6336-existing-code-recheck.md"
+    },
+    {
+      "id": "NC-02",
+      "status": "所测局部已修",
+      "scope": "动态/静态硬化小轮误赋已修；不代表硬度换算通过",
+      "evidence": "ISO6336-existing-code-zw.md"
+    },
+    {
+      "id": "NC-03",
+      "status": "暂缓联动/潜伏错误",
+      "scope": "双调质不可达分支比值/限幅待与NC-14/15一起处理",
+      "evidence": "ISO6336-existing-code-recheck.md"
+    },
+    {
+      "id": "NC-04",
+      "status": "所测局部已修",
+      "scope": "4375勘误与含850/1200边界及Zv依赖已验证",
+      "evidence": "ISO6336-existing-code-nc04.md"
+    },
+    {
+      "id": "NC-05",
+      "status": "待依据",
+      "scope": "式66有条件依据；240输入下限/配对及系数条件复算，104触发、48互换对通过；式58唯一映射仍待依据",
+      "evidence": "ISO6336-existing-code-load-boundaries.md",
+      "latest_evidence": "ISO6336-nc05-pairing-2026-12-14.md",
+      "latest_finding": "TR6336-30:2022 examples7/8 contradict current half-sum floor; general unequal-tolerance replacement still requires evidence; no formula patch"
+    },
+    {
+      "id": "NC-06",
+      "status": "缺项/适用性未验收",
+      "scope": "实体CR=1有据，柔性轮缘/非钢修正与最终应力方向需耦合复算",
+      "evidence": "ISO6336-existing-code-recheck.md",
+      "latest_finding": "Steel/GG0.74 and GG/GG0.59 local repair installed and verified; remaining material/blank scenarios unclosed",
+      "latest_evidence": "ISO6336-material-stiffness-fixed-ratios-2026-12-15.md"
+    },
+    {
+      "id": "NC-07",
+      "status": "可选方法未提供",
+      "scope": "Annex A缺少本身不直接判错；现用近似法仍需适用性控制",
+      "evidence": "ISO6336-existing-code-recheck.md"
+    },
+    {
+      "id": "NC-08",
+      "status": "所测局部已修",
+      "scope": "内齿刚度1/zn2贡献取零，实际几何zn2有限；内齿强度未验收",
+      "evidence": "ISO6336-existing-code-nc08.md"
+    },
+    {
+      "id": "NC-09",
+      "status": "缺项/适用性未验收",
+      "scope": "高重合度专用接触分析/范围控制未完成",
+      "evidence": "ISO6336-existing-code-recheck.md"
+    },
+    {
+      "id": "NC-10",
+      "status": "可选方法未提供",
+      "scope": "Method A未提供不自动判错；不扩开发范围",
+      "evidence": "ISO6336-existing-code-recheck.md"
+    },
+    {
+      "id": "NC-11",
+      "status": "待依据",
+      "scope": "外供材料契约/来源与本地6336-5版次待核",
+      "evidence": "ISO6336-existing-code-recheck.md"
+    },
+    {
+      "id": "NC-12",
+      "status": "所测局部已修",
+      "scope": "强度原始弧度/语义入度、几何入度出弧度已更正",
+      "evidence": "ISO6336-existing-code-interface.md"
+    },
+    {
+      "id": "NC-13",
+      "status": "所测局部已修",
+      "scope": "out9轴向模数mm；out14是两轮变位和，纠正历史单轮x误述",
+      "evidence": "ISO6336-existing-code-interface.md"
+    },
+    {
+      "id": "NC-14",
+      "status": "暂缓联动/潜伏错误",
+      "scope": "换算错误成立，用户明确暂缓，不恢复选表或追问材料资料",
+      "evidence": "ISO6336-hardness-origin.md"
+    },
+    {
+      "id": "NC-15",
+      "status": "暂缓联动/潜伏错误",
+      "scope": "结构互斥成立，依赖错误换算的双调质分支不启用",
+      "evidence": "ISO6336-existing-code-recheck.md"
+    },
+    {
+      "id": "NC-16",
+      "status": "用户保留/前提未验收",
+      "scope": "YDT保留折减、标记未验收；较差精度修复不关闭修形前提",
+      "evidence": "ISO6336-existing-code-round1.md"
+    },
+    {
+      "id": "RC-17",
+      "status": "所测局部已修",
+      "scope": "ZW最终下限1已修，不代表整个强化分支适用性通过",
+      "evidence": "ISO6336-existing-code-zw.md"
+    }
+  ],
+  "next_work": [
+    {
+      "id": "Q01",
+      "module": "F04",
+      "task": "不等齿宽有效宽度与弯曲载荷",
+      "method": "对照标准有效宽度定义，选两轮宽度互换/差值临界的已有输入；独立复算单位齿宽力和sigmaF0/应力比例",
+      "completion_criteria": "各自宽度/有效宽度/力的对应及合法有限结果有依据，列清不支持条件",
+      "execution_status": "所测范围完成",
+      "execution_summary": "24组不等齿宽、2mn阈值两侧及宽度互换通过；有效宽度/单位齿宽力/弯曲传递正确，无产品改动；不验收任意轴向错位。下一项Q02。",
+      "evidence": "ISO6336-q01-q05-execution-2026-12-14.md"
+    },
+    {
+      "id": "Q02",
+      "module": "K01",
+      "task": "已有载荷方向/驱动标志",
+      "method": "追踪不同InTorqueIndex/InRPMIndex/DrivingGear和实际公开可达入口，核单位、绝对值/符号、两轮力矩转速关系",
+      "completion_criteria": "独立运动/力矩参考及向量平衡；不拿任意轴模型当整机验收",
+      "execution_status": "局部修复已安装验证",
+      "execution_summary": "64受控载荷幅值/方向组合通过；修复派生轮T/n带符号问题8c9761f，未新增倒转模型，内齿仅载荷代数。安装待Q03后统一回归部署。 更新：已统一备份安装并复验通过，前述待安装状态已关闭。",
+      "evidence": "ISO6336-q01-q05-execution-2026-12-14.md"
+    },
+    {
+      "id": "Q03",
+      "module": "I01/O01",
+      "task": "剩余公开字段与注册表映射",
+      "method": "按实际源码逐槽梳理仍对外命名的字段、单位和两轮偏移；先处理读错物理量风险",
+      "completion_criteria": "当前命名字段逐项有证据，未涉及字段明确保留未核，不宣称全部284字段独立验证",
+      "execution_status": "局部修复已安装验证",
+      "execution_summary": "41个注册表命名槽位核对，修几何导出对象污染与5个名称/单位；12组231项输出逐项保持，4组状态快照无污染。完整GUI/全部公式不据此验收，安装待Q04后统一。 更新：已统一备份安装并复验通过，前述待安装状态已关闭。",
+      "evidence": "ISO6336-q01-q05-execution-2026-12-14.md"
+    },
+    {
+      "id": "Q04",
+      "module": "O01",
+      "task": "失败状态与现有界面显示",
+      "method": "追踪YS/Rz拒绝后是否显示无效而非通过，检查已有几何告知/工具Ok语义；新输入或新模型另列",
+      "completion_criteria": "复现结果与用户实际可见含义一致，修现有误导或记录明确剩余限制",
+      "execution_status": "局部修复已安装验证",
+      "execution_summary": "两轮关键应力非有限结果统一拒绝，Runner及Agent实际路径4组及36槽位异常检查通过；WPF接入已编译，完整交互留Q06。 更新：已统一备份安装并复验通过，前述待安装状态已关闭。",
+      "evidence": "ISO6336-q01-q05-execution-2026-12-14.md"
+    },
+    {
+      "id": "Q05",
+      "module": "H01/K02",
+      "task": "已有模型的适用范围归档",
+      "method": "对内齿/高重合度/主共振/根部限制和柔性条件梳理现有路径及告知",
+      "completion_criteria": "形成输入触发/当前行为/影响/限制清单；不补专用算法",
+      "execution_status": "适用范围归档完成",
+      "execution_summary": "内齿/高重合度/主共振/薄轮缘/柔性及根部条件已列触发、行为、影响和限制；未新增算法，专用缺项和未验收工况保留。",
+      "evidence": "ISO6336-model-applicability-q05-2026-12-14.md"
+    },
+    {
+      "id": "Q06",
+      "module": "全链（限定范围）",
+      "task": "最终集成回归与交付",
+      "method": "Q01–Q05推进后，按可接受外齿范围选有限输入，核安装版本、保存重载/界面及核心回归",
+      "completion_criteria": "输出已验证/确定错误/待核/未实现清单，公开剩余问题，不以测试总数或例1宣布全面合规",
+      "execution_status": "限定范围完成，已安装复验",
+      "evidence": "ISO6336-q06-integration-2026-12-14.md",
+      "execution_summary": "EC-15修复输出区重叠；真实WPF计算/四组冷重开、两类粗糙度冷重开拒绝及YS界面拒绝通过；整体仍部分验证。"
+    }
+  ],
+  "managed_sha256": "9e4e6b2ff00c52c7caa88d4dd07810a19ea2303e87cbdcdcabda044739b69f89",
+  "registry_sha256": "f02a5248ee63bc56ae0c6bd80136b6bfbe48d8568f107ac2a5e4be802fe22968",
+  "evidence": "D:\\Workspace\\iso6336_review\\q01_q05_dec14\\evidence.json",
+  "latest_evidence": "D:\\Workspace\\iso6336_review\\continuation_dec15\\deployment.json",
+  "follow_up_priority": {
+    "id": "K03 / I01",
+    "task": "核已有两轮螺旋线/齿廓修形字段与仅小轮消费的一致性，先核标准原文；不新增耦合或场景算法",
+    "preserved": "表4混合指标/中间强度、St前提及NC05仍待依据；NC14暂缓，YDT保留；鲁棒性排除"
+  },
+  "latest_investigation": {
+    "id": "input-contract / common-SHmin / shaft-stiffening",
+    "status": "局部源码与受控原位安装有效工况验证通过；两轮独立SHmin及不同修形耦合未新增",
+    "evidence": "ISO6336-contract-followup-2026-12-15.md"
+  },
+  "delegation_policy": {
+    "authorized": true,
+    "provider": "DeepSeek Harness",
+    "date": "2026-12-14",
+    "main_retains": "standard interpretation, review, acceptance and Git commits",
+    "status": "当前MCP dsh_task/dsh_parallel/dsh_job直接调用成功；本次接续7项限定任务完成并经主审；历史4项计数仅为当时快照",
+    "completed_agent_checks": 4,
+    "evidence": "ISO6336-table4-st-review-2026-12-14.md",
+    "completed_jobs": [
+      "dsh-mxn4pnuy-mzc-1",
+      "dsh-mxn4zppf-uc4-1"
+    ],
+    "current_batch": {
+      "date": "2026-12-15",
+      "completed_tasks": 7,
+      "completed_jobs": [
+        "dsh-mxod969k-wbk-6",
+        "dsh-mxodljv0-wbk-7",
+        "dsh-mxodm5lq-wbk-8"
+      ],
+      "evidence": "ISO6336-contract-followup-2026-12-15.md",
+      "build_deployment_commits": "main owner only; no agent builds in this batch; no Git commit"
+    }
+  },
+  "rvcalc_sha256": "6251ca83d709315e1ed0f559f862250045e8e0d709b1cf4beb1f55a5fcbd0d8f",
+  "default_template_sha256": "a14d325a55fbbe47bd56e2b7563c9ab6dc50671d9c401cc7aa53e00fae6a56f4",
+  "component_sources": {
+    "main_app": "77a7057 plus reviewed working tree; exact source SHA256 in continuation_dec15/deployment.json",
+    "RvCalc": "77a7057 plus reviewed working tree; exact source SHA256 in continuation_dec15/deployment.json",
+    "native": "77a7057 plus reviewed working tree; exact source SHA256 in continuation_dec15/deployment.json"
+  },
+  "historical_runtime_baselines": [
+    {
+      "date": "2026-12-14",
+      "product_source": "0655920",
+      "native_sha256": "ab50c4a7c785f5ca95aa9804e3a396bc527463701ca4b5b2377ab88499a496d6",
+      "managed_sha256": "0ba290f125ed58fd30db3c821e622c84fdac9ce8d6bdd22bbb94a396611fe157",
+      "rvcalc_sha256": "34858ce28e3ab94727ea8c5b438505b8d957204634c1c0bee743f478300dd813",
+      "registry_sha256": "7f52334f1da76abd9cac874a802b362fbf4d738a6630f2f278b2563dfcc9dc3b",
+      "default_template_sha256": "2f12701bf821b08900f78670d6a528eac6e68c91eb4484b8d353f4deaf7c68d9",
+      "component_sources": {
+        "main_app": "9281592 unchanged",
+        "RvCalc": "0655920",
+        "native": "unchanged from Q01-Q05 installation"
+      }
+    }
+  ],
+  "current_validation": {
+    "status": "installed_verified_limited",
+    "evidence": "D:\\Workspace\\iso6336_review\\continuation_dec15\\installed-results.json",
+    "installed_jobs": 11,
+    "wpf_checks": 135,
+    "shaft_controlled_cases": 51,
+    "contact_independent_checks": 73,
+    "layout_checks": 14,
+    "native_layout_checks": 12,
+    "independent_example_fixtures": 4,
+    "valid_cold_reopens": 4,
+    "snapshot_files": 11,
+    "changed_runtime_files": 7,
+    "robustness_checked": false,
+    "full_iso_acceptance": false
+  },
+  "part1_focused_review": {
+    "date": "2026-12-15",
+    "evidence": "ISO6336-part1-focused-review-2026-12-15.md",
+    "read_only_job": "dsh-mxoevy3r-wbk-9",
+    "patch_job": "dsh-mxofel31-wbk-10",
+    "status": "shared declaration local repair installed and verified; overall part1 remains partial",
+    "deployment": "D:\\Workspace\\iso6336_review\\part1_dec15\\deployment.json",
+    "validation": "D:\\Workspace\\iso6336_review\\part1_dec15\\installed-results.json",
+    "app_sha256": "d9c3596c1ef1273d9792caf6894557d5e5abadb1d495018c837f954be4e96378",
+    "rvcalc_sha256": "d4a31fc22b04c8ac1cb3ca97d93cf69a1871779a351c3d83db9484e02641bd35",
+    "real_wpf_pass": 230,
+    "real_wpf_fail": 0,
+    "installed_jobs": 7,
+    "baseline_discrepancy": "Turn-start runtime already differs from prior manifest; actual baseline captured, two managed files backed up and replaced; native/RvCalc unchanged this turn",
+    "next_priority": "Existing Method B and Figure13 applicability expression; NC05 skipped, NC06 unimplemented scenarios recorded",
+    "nc06_followup": {
+      "status": "material correction omission confirmed; unimplemented scenario recorded, no product change",
+      "evidence": "tests/ISO6336ExistingCodeAudit/dsh_nc06_next_dec15/report.md",
+      "main_rerun": "D:\\Workspace\\iso6336_review\\part1_dec15\\main-nc06-material-boundary.json",
+      "ESt": "no explicit numeric definition found in local Part1; Part2 Table4 not treated as direct definition",
+      "nc05": "skipped at user request"
+    }
+  },
+  "material_stiffness_literal_ratios": {
+    "date": "2026-12-15",
+    "status": "two explicit material ratios locally repaired, installed and verified; NC06 remains partial",
+    "evidence": "ISO6336-material-stiffness-fixed-ratios-2026-12-15.md",
+    "deployment": "D:\\Workspace\\iso6336_review\\nc06_fixed_ratios_dec15\\deployment.json",
+    "cases": 45,
+    "before_missing_multipliers": 25,
+    "after_formula_errors": 0,
+    "main_propagation_conditions": 12,
+    "wpf_checks": 230,
+    "remaining": "general Ex/ESt, GTS/GGG, rim/web CR, nonsteel full strength applicability"
+  },
+  "current_approximation_applicability": {
+    "date": "2026-12-15",
+    "evidence": "ISO6336-current-approximation-applicability-2026-12-15.md",
+    "status": "bounded audit complete; applicability gaps and unsupported raw scenarios remain",
+    "cases": 9,
+    "checks": 405,
+    "errors": 0,
+    "product_changed": false,
+    "remaining": [
+      "Method B assumptions and recommendation disclosure",
+      "Figure13 support-specific s definition and 7.5.1 f exception",
+      "shaft material/bore/additional-load evidence",
+      "planetary two-frequency model not implemented",
+      "raw double-helical Eq60 factor2 discrepancy, WPF type not enabled"
+    ],
+    "nc05": "skipped at user request"
+  }
+}

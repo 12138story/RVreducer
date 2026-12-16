@@ -1,0 +1,37 @@
+{
+  "baseline_commit": "9bc9e4b",
+  "fix_commit": "3601dce",
+  "description": "Documentation index only; no computation or deployment changes in this recording task.",
+  "files": [
+    {
+      "path": "D:\\Workspace\\iso6336_review\\method_b\\before.json",
+      "bytes": 2683240,
+      "sha256": "502768841123104d6f7a60f50d9b297df8d9168e2665f0046223797e5ebb1fb7"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\method_b\\verified.json",
+      "bytes": 2247649,
+      "sha256": "3797d9079ae93d8bc2c0ce23951e4aaafccc3044adae471dbd3d47d29adc20a6"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\method_b\\installed.json",
+      "bytes": 2247649,
+      "sha256": "3797d9079ae93d8bc2c0ce23951e4aaafccc3044adae471dbd3d47d29adc20a6"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\method_b\\shaft-results.json",
+      "bytes": 82355,
+      "sha256": "024170eb76323d954414734218a855ac15b9b5c5e0d3d50aece678b38b0b349f"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\method_b\\deployment.json",
+      "bytes": 891,
+      "sha256": "bc6199fb26097590c9e51c432df39f2ed74c2dfcc8ba3aaa0a2517625139ebae"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\method_b\\MethodBProbe-before.dll",
+      "bytes": 151407104,
+      "sha256": "c6152dd1ad68caf7c41dddd19234ff4947dea32e62be0280ad0c2bb1f09b80d8"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "factor_cases": 829,
+  "public_cases": 9,
+  "example_cases": 4,
+  "errors": 0,
+  "hardness_conversion": "retained by explicit user instruction; not validated",
+  "files": [
+    {
+      "path": "D:\\Workspace\\iso6336_review\\zw_fix_dec16\\factors.json",
+      "sha256": "d4e08de0de8da017745bc4d64516c331db23e21818800f91d22c5256e77da1da"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\zw_fix_dec16\\public.json",
+      "sha256": "d445947226998e01cba6a3207bb2602c2e62b3f825325d3fc431ca4ebe694a9b"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\zw_fix_dec16\\product\\RVReducerBasic.dll",
+      "sha256": "4230d9d9f624646c7f421d362ca99f49fb244a33a57f729faf3599abb6d007a8"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\zw_fix_dec16\\probe\\bin\\ExistingCodeProbe.dll",
+      "sha256": "c74ce080785111bcdace324d0b6a5d1e75d5751790b6cda18ec75131cd7ef8ad"
+    },
+    {
+      "path": "D:\\Workspace\\softdevelop\\RV\\BasicCal\\RVReducerBasic - OptimizationTest\\RVReducerBasic\\InvoluteContactFactors.cpp",
+      "sha256": "4e4572dd3791834ebfd52bc10ff84b48d926d27fe723b1051869800c981d0567"
+    }
+  ]
+}

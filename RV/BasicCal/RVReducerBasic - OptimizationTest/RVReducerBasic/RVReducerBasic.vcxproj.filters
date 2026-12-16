@@ -1,263 +1,309 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
-<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+<?xml version="1.0" encoding="utf-8"?>
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003" ToolsVersion="4.0">
   <ItemGroup>
-    <Filter Include="源文件">
-      <UniqueIdentifier>{4FC737F1-C7A5-4376-A066-2A32D752A2FF}</UniqueIdentifier>
-      <Extensions>cpp;c;cc;cxx;def;odl;idl;hpj;bat;asm;asmx</Extensions>
+    <Filter Include="01_接口与整机">
+      <UniqueIdentifier>{AD6F615F-8492-5441-940F-D5DDD8C9DA6E}</UniqueIdentifier>
     </Filter>
-    <Filter Include="头文件">
-      <UniqueIdentifier>{93995380-89BD-4b04-88EB-625FBE52EBFB}</UniqueIdentifier>
-      <Extensions>h;hh;hpp;hxx;hm;inl;inc;ipp;xsd</Extensions>
+    <Filter Include="01_接口与整机\DLL接口">
+      <UniqueIdentifier>{18D3830B-11D5-51A3-AF37-EE060A6F2DE1}</UniqueIdentifier>
     </Filter>
-    <Filter Include="资源文件">
-      <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
-      <Extensions>rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe;resx;tiff;tif;png;wav;mfcribbon-ms</Extensions>
+    <Filter Include="01_接口与整机\整机计算">
+      <UniqueIdentifier>{D173DF69-C8CF-5390-9044-AD1311C3FDCE}</UniqueIdentifier>
     </Filter>
-    <Filter Include="头文件\FEM">
-      <UniqueIdentifier>{68ebf5c3-2684-4c41-a220-0d66a6d02d36}</UniqueIdentifier>
+    <Filter Include="02_渐开线齿轮_ISO6336">
+      <UniqueIdentifier>{FB6A58A3-0770-58DF-A88E-21E9B72B6E38}</UniqueIdentifier>
     </Filter>
-    <Filter Include="源文件\FEM">
-      <UniqueIdentifier>{7f71e766-3910-4a3f-afcf-c085ce2a3aae}</UniqueIdentifier>
+    <Filter Include="02_渐开线齿轮_ISO6336\几何计算">
+      <UniqueIdentifier>{0057373E-3609-51AE-AF83-FA7599D301BE}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02_渐开线齿轮_ISO6336\参数推荐">
+      <UniqueIdentifier>{3C7510A2-18F9-5F24-A085-9DC8F5C5CFFF}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02_渐开线齿轮_ISO6336\强度与载荷系数">
+      <UniqueIdentifier>{EB6A60B3-14C7-5856-8A4F-6C817E19BE87}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02_渐开线齿轮_ISO6336\计算编排与参数">
+      <UniqueIdentifier>{F8DD1E4B-FE22-5C6C-BC7E-795008A023C8}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="03_摆线针轮">
+      <UniqueIdentifier>{07648193-281D-55F1-AE12-8B5C61EB3C0F}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="03_摆线针轮\公差数据">
+      <UniqueIdentifier>{4491C30E-1906-5454-8668-81F24478D8B3}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="03_摆线针轮\计算与测量">
+      <UniqueIdentifier>{905E5689-E3BE-5666-88D6-2F2DCB389DAF}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="04_轴承">
+      <UniqueIdentifier>{B2400AD4-1E4E-5DB4-8A4E-4BD2B91EE541}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="04_轴承\寿命与承载能力">
+      <UniqueIdentifier>{F8AF3E4F-EB0F-5270-AA1E-599E938C66E9}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="04_轴承\目录与数据查询">
+      <UniqueIdentifier>{C4BBCCE7-42F5-50E6-AE8D-21C28830FD9A}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="05_轴与轴系">
+      <UniqueIdentifier>{C7C8519A-277E-5EC3-AC6B-0B35C48C5F7D}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="06_通用数学与机械计算">
+      <UniqueIdentifier>{38E443FB-7ECC-5AA7-810F-B35E509D08DD}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="07_有限元与数值库">
+      <UniqueIdentifier>{76DBC91E-2E46-5C65-B778-9594FA86B4D9}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="07_有限元与数值库\基础与输入输出">
+      <UniqueIdentifier>{440E50B7-24CD-5E5B-AC19-E3207C067698}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="07_有限元与数值库\模型与求解">
+      <UniqueIdentifier>{1B293D83-91C5-5064-AA51-3ADC98DC6539}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="07_有限元与数值库\矩阵与向量">
+      <UniqueIdentifier>{5BBE643A-C20F-5223-8CD7-835F3885712A}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="08_调试与优化入口">
+      <UniqueIdentifier>{32F0268E-0A73-580C-9344-B087C8D36826}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="Main_TAN.cpp">
-      <Filter>源文件</Filter>
-    </ClCompile>
-    <ClCompile Include="TANBearing.cpp">
-      <Filter>源文件</Filter>
-    </ClCompile>
-    <ClCompile Include="BearingCatalogRepository.cpp">
-      <Filter>源文件</Filter>
-    </ClCompile>
-    <ClCompile Include="BearingLegacyLookup.cpp">
-      <Filter>源文件</Filter>
-    </ClCompile>
-    <ClCompile Include="CycloidToleranceRepository.cpp">
-      <Filter>源文件</Filter>
-    </ClCompile>
-    <ClCompile Include="CycloidContactStress.cpp">
-      <Filter>源文件</Filter>
-    </ClCompile>
-    <ClCompile Include="CycloidMeasurement.cpp">
-      <Filter>源文件</Filter>
-    </ClCompile>
-    <ClCompile Include="CycloidBearingLoad.cpp">
-      <Filter>源文件</Filter>
-    </ClCompile>
-    <ClCompile Include="CycloidGeometryRecommendation.cpp">
-      <Filter>源文件</Filter>
-    </ClCompile>
-    <ClCompile Include="TANCubicSpline.cpp">
-      <Filter>源文件</Filter>
-    </ClCompile>
-    <ClCompile Include="TANInvoluteGear.cpp">
-      <Filter>源文件</Filter>
-    </ClCompile>
-    <ClCompile Include="InvoluteGeometryRecommendation.cpp">
-      <Filter>源文件</Filter>
-    </ClCompile>
-    <ClCompile Include="InvoluteLoadFactors.cpp">
-      <Filter>源文件</Filter>
-    </ClCompile>
-    <ClCompile Include="InvoluteContactFactors.cpp">
-      <Filter>源文件</Filter>
-    </ClCompile>
-    <ClCompile Include="InvoluteSingleGearGeometry.cpp">
-      <Filter>源文件</Filter>
-    </ClCompile>
-    <ClCompile Include="InvoluteSingleGearProperties.cpp">
-      <Filter>源文件</Filter>
-    </ClCompile>
-    <ClCompile Include="InvoluteSingleGearStrength.cpp">
-      <Filter>源文件</Filter>
-    </ClCompile>
-    <ClCompile Include="InvoluteGearPairGeometry.cpp">
-      <Filter>源文件</Filter>
-    </ClCompile>
-    <ClCompile Include="InvoluteGearPairGeometryZJ.cpp">
-      <Filter>源文件</Filter>
-    </ClCompile>
-    <ClCompile Include="TANPinionCycloidGear.cpp">
-      <Filter>源文件</Filter>
-    </ClCompile>
-    <ClCompile Include="PreDefine.cpp">
-      <Filter>源文件</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\..\..\CAE\DYNAMICS\dynamic\Fortran0.02\Dynamics\SparseMatrix\CBoundaryCondition.cpp">
-      <Filter>源文件\FEM</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\..\..\CAE\DYNAMICS\dynamic\Fortran0.02\Dynamics\SparseMatrix\CDenseMatrix.cpp">
-      <Filter>源文件\FEM</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\..\..\CAE\DYNAMICS\dynamic\Fortran0.02\Dynamics\SparseMatrix\CElem.cpp">
-      <Filter>源文件\FEM</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\..\..\CAE\DYNAMICS\dynamic\Fortran0.02\Dynamics\SparseMatrix\CElemType.cpp">
-      <Filter>源文件\FEM</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\..\..\CAE\DYNAMICS\dynamic\Fortran0.02\Dynamics\SparseMatrix\CFEMPreprocessor.cpp">
-      <Filter>源文件\FEM</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\..\..\CAE\DYNAMICS\dynamic\Fortran0.02\Dynamics\SparseMatrix\CFEMSolver.cpp">
-      <Filter>源文件\FEM</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\..\..\CAE\DYNAMICS\dynamic\Fortran0.02\Dynamics\SparseMatrix\CInnerElemTypeList.cpp">
-      <Filter>源文件\FEM</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\..\..\CAE\DYNAMICS\dynamic\Fortran0.02\Dynamics\SparseMatrix\CMaterials.cpp">
-      <Filter>源文件\FEM</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\..\..\CAE\DYNAMICS\dynamic\Fortran0.02\Dynamics\SparseMatrix\CMeshElem.cpp">
-      <Filter>源文件\FEM</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\..\..\CAE\DYNAMICS\dynamic\Fortran0.02\Dynamics\SparseMatrix\CNode.cpp">
-      <Filter>源文件\FEM</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\..\..\CAE\DYNAMICS\dynamic\Fortran0.02\Dynamics\SparseMatrix\CRealConstant.cpp">
-      <Filter>源文件\FEM</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\..\..\CAE\DYNAMICS\dynamic\Fortran0.02\Dynamics\SparseMatrix\CSparseMatrix.cpp">
-      <Filter>源文件\FEM</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\..\..\CAE\DYNAMICS\dynamic\Fortran0.02\Dynamics\SparseMatrix\CSparseMatrixCSR.cpp">
-      <Filter>源文件\FEM</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\..\..\CAE\DYNAMICS\dynamic\Fortran0.02\Dynamics\SparseMatrix\CSparseMatrixDiscreteCSR.cpp">
-      <Filter>源文件\FEM</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\..\..\CAE\DYNAMICS\dynamic\Fortran0.02\Dynamics\SparseMatrix\CSparseMatrixMKL.cpp">
-      <Filter>源文件\FEM</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\..\..\CAE\DYNAMICS\dynamic\Fortran0.02\Dynamics\SparseMatrix\CTanVector.cpp">
-      <Filter>源文件\FEM</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\..\..\CAE\DYNAMICS\dynamic\Fortran0.02\Dynamics\SparseMatrix\NSTanBasicObjOpt.cpp">
-      <Filter>源文件\FEM</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\..\..\CAE\DYNAMICS\dynamic\Fortran0.02\Dynamics\SparseMatrix\NSTanIOStream.cpp">
-      <Filter>源文件\FEM</Filter>
-    </ClCompile>
-    <ClCompile Include="TANShaft.cpp">
-      <Filter>源文件</Filter>
+    <ClCompile Include="InterfaceForCSharp.cpp">
+      <Filter>01_接口与整机\DLL接口</Filter>
     </ClCompile>
     <ClCompile Include="TANRVReducer.cpp">
-      <Filter>源文件</Filter>
+      <Filter>01_接口与整机\整机计算</Filter>
+    </ClCompile>
+    <ClCompile Include="InvoluteGearPairGeometry.cpp">
+      <Filter>02_渐开线齿轮_ISO6336\几何计算</Filter>
+    </ClCompile>
+    <ClCompile Include="InvoluteGearPairGeometryZJ.cpp">
+      <Filter>02_渐开线齿轮_ISO6336\几何计算</Filter>
+    </ClCompile>
+    <ClCompile Include="InvoluteSingleGearGeometry.cpp">
+      <Filter>02_渐开线齿轮_ISO6336\几何计算</Filter>
+    </ClCompile>
+    <ClCompile Include="InvoluteGeometryRecommendation.cpp">
+      <Filter>02_渐开线齿轮_ISO6336\参数推荐</Filter>
+    </ClCompile>
+    <ClCompile Include="InvoluteContactFactors.cpp">
+      <Filter>02_渐开线齿轮_ISO6336\强度与载荷系数</Filter>
+    </ClCompile>
+    <ClCompile Include="InvoluteLoadFactors.cpp">
+      <Filter>02_渐开线齿轮_ISO6336\强度与载荷系数</Filter>
+    </ClCompile>
+    <ClCompile Include="InvoluteSingleGearStrength.cpp">
+      <Filter>02_渐开线齿轮_ISO6336\强度与载荷系数</Filter>
+    </ClCompile>
+    <ClCompile Include="InvoluteSingleGearProperties.cpp">
+      <Filter>02_渐开线齿轮_ISO6336\计算编排与参数</Filter>
+    </ClCompile>
+    <ClCompile Include="TANInvoluteGear.cpp">
+      <Filter>02_渐开线齿轮_ISO6336\计算编排与参数</Filter>
+    </ClCompile>
+    <ClCompile Include="CycloidToleranceRepository.cpp">
+      <Filter>03_摆线针轮\公差数据</Filter>
+    </ClCompile>
+    <ClCompile Include="CycloidBearingLoad.cpp">
+      <Filter>03_摆线针轮\计算与测量</Filter>
+    </ClCompile>
+    <ClCompile Include="CycloidContactStress.cpp">
+      <Filter>03_摆线针轮\计算与测量</Filter>
+    </ClCompile>
+    <ClCompile Include="CycloidGeometryRecommendation.cpp">
+      <Filter>03_摆线针轮\计算与测量</Filter>
+    </ClCompile>
+    <ClCompile Include="CycloidMeasurement.cpp">
+      <Filter>03_摆线针轮\计算与测量</Filter>
+    </ClCompile>
+    <ClCompile Include="TANPinionCycloidGear.cpp">
+      <Filter>03_摆线针轮\计算与测量</Filter>
+    </ClCompile>
+    <ClCompile Include="BearingCalculators.cpp">
+      <Filter>04_轴承\寿命与承载能力</Filter>
+    </ClCompile>
+    <ClCompile Include="BearingStaticFactors.cpp">
+      <Filter>04_轴承\寿命与承载能力</Filter>
+    </ClCompile>
+    <ClCompile Include="TANBearing.cpp">
+      <Filter>04_轴承\寿命与承载能力</Filter>
+    </ClCompile>
+    <ClCompile Include="BearingCatalogRepository.cpp">
+      <Filter>04_轴承\目录与数据查询</Filter>
+    </ClCompile>
+    <ClCompile Include="BearingLegacyLookup.cpp">
+      <Filter>04_轴承\目录与数据查询</Filter>
+    </ClCompile>
+    <ClCompile Include="TANShaft.cpp">
+      <Filter>05_轴与轴系</Filter>
     </ClCompile>
     <ClCompile Include="TANShaftSystem.cpp">
-      <Filter>源文件</Filter>
+      <Filter>05_轴与轴系</Filter>
     </ClCompile>
-    <ClCompile Include="InterfaceForCSharp.cpp">
-      <Filter>源文件</Filter>
+    <ClCompile Include="PreDefine.cpp">
+      <Filter>06_通用数学与机械计算</Filter>
     </ClCompile>
-    <ClCompile Include="MAIN-Optimization.cpp">
-      <Filter>源文件</Filter>
+    <ClCompile Include="TANCubicSpline.cpp">
+      <Filter>06_通用数学与机械计算</Filter>
     </ClCompile>
     <ClCompile Include="TANMechanismFunction.cpp">
-      <Filter>源文件</Filter>
+      <Filter>06_通用数学与机械计算</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\CAE\DYNAMICS\dynamic\Fortran0.02\Dynamics\SparseMatrix\NSTanBasicObjOpt.cpp">
+      <Filter>07_有限元与数值库\基础与输入输出</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\CAE\DYNAMICS\dynamic\Fortran0.02\Dynamics\SparseMatrix\NSTanIOStream.cpp">
+      <Filter>07_有限元与数值库\基础与输入输出</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\CAE\DYNAMICS\dynamic\Fortran0.02\Dynamics\SparseMatrix\CBoundaryCondition.cpp">
+      <Filter>07_有限元与数值库\模型与求解</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\CAE\DYNAMICS\dynamic\Fortran0.02\Dynamics\SparseMatrix\CElem.cpp">
+      <Filter>07_有限元与数值库\模型与求解</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\CAE\DYNAMICS\dynamic\Fortran0.02\Dynamics\SparseMatrix\CElemType.cpp">
+      <Filter>07_有限元与数值库\模型与求解</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\CAE\DYNAMICS\dynamic\Fortran0.02\Dynamics\SparseMatrix\CFEMPreprocessor.cpp">
+      <Filter>07_有限元与数值库\模型与求解</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\CAE\DYNAMICS\dynamic\Fortran0.02\Dynamics\SparseMatrix\CFEMSolver.cpp">
+      <Filter>07_有限元与数值库\模型与求解</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\CAE\DYNAMICS\dynamic\Fortran0.02\Dynamics\SparseMatrix\CInnerElemTypeList.cpp">
+      <Filter>07_有限元与数值库\模型与求解</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\CAE\DYNAMICS\dynamic\Fortran0.02\Dynamics\SparseMatrix\CMaterials.cpp">
+      <Filter>07_有限元与数值库\模型与求解</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\CAE\DYNAMICS\dynamic\Fortran0.02\Dynamics\SparseMatrix\CMeshElem.cpp">
+      <Filter>07_有限元与数值库\模型与求解</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\CAE\DYNAMICS\dynamic\Fortran0.02\Dynamics\SparseMatrix\CNode.cpp">
+      <Filter>07_有限元与数值库\模型与求解</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\CAE\DYNAMICS\dynamic\Fortran0.02\Dynamics\SparseMatrix\CRealConstant.cpp">
+      <Filter>07_有限元与数值库\模型与求解</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\CAE\DYNAMICS\dynamic\Fortran0.02\Dynamics\SparseMatrix\CDenseMatrix.cpp">
+      <Filter>07_有限元与数值库\矩阵与向量</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\CAE\DYNAMICS\dynamic\Fortran0.02\Dynamics\SparseMatrix\CSparseMatrix.cpp">
+      <Filter>07_有限元与数值库\矩阵与向量</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\CAE\DYNAMICS\dynamic\Fortran0.02\Dynamics\SparseMatrix\CSparseMatrixCSR.cpp">
+      <Filter>07_有限元与数值库\矩阵与向量</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\CAE\DYNAMICS\dynamic\Fortran0.02\Dynamics\SparseMatrix\CSparseMatrixDiscreteCSR.cpp">
+      <Filter>07_有限元与数值库\矩阵与向量</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\CAE\DYNAMICS\dynamic\Fortran0.02\Dynamics\SparseMatrix\CSparseMatrixMKL.cpp">
+      <Filter>07_有限元与数值库\矩阵与向量</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\CAE\DYNAMICS\dynamic\Fortran0.02\Dynamics\SparseMatrix\CTanVector.cpp">
+      <Filter>07_有限元与数值库\矩阵与向量</Filter>
+    </ClCompile>
+    <ClCompile Include="MAIN-Optimization.cpp">
+      <Filter>08_调试与优化入口</Filter>
+    </ClCompile>
+    <ClCompile Include="Main_TAN.cpp">
+      <Filter>08_调试与优化入口</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="PreDefine.h">
-      <Filter>头文件</Filter>
-    </ClInclude>
-    <ClInclude Include="TANBearing.h">
-      <Filter>头文件</Filter>
-    </ClInclude>
-    <ClInclude Include="BearingCatalogRepository.h">
-      <Filter>头文件</Filter>
-    </ClInclude>
-    <ClInclude Include="InvoluteGearParameterAliases.h">
-      <Filter>头文件</Filter>
-    </ClInclude>
-    <ClInclude Include="CycloidToleranceRepository.h">
-      <Filter>头文件</Filter>
-    </ClInclude>
-    <ClInclude Include="TANCubicSpline.h">
-      <Filter>头文件</Filter>
-    </ClInclude>
-    <ClInclude Include="TANInvoluteGear.h">
-      <Filter>头文件</Filter>
-    </ClInclude>
-    <ClInclude Include="TANPinionCycloidGear.h">
-      <Filter>头文件</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\..\..\CAE\DYNAMICS\dynamic\Fortran0.02\Dynamics\SparseMatrix\CBoundaryCondition.h">
-      <Filter>头文件\FEM</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\..\..\CAE\DYNAMICS\dynamic\Fortran0.02\Dynamics\SparseMatrix\CDenseMatrix.h">
-      <Filter>头文件\FEM</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\..\..\CAE\DYNAMICS\dynamic\Fortran0.02\Dynamics\SparseMatrix\CElem.h">
-      <Filter>头文件\FEM</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\..\..\CAE\DYNAMICS\dynamic\Fortran0.02\Dynamics\SparseMatrix\CElemType.h">
-      <Filter>头文件\FEM</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\..\..\CAE\DYNAMICS\dynamic\Fortran0.02\Dynamics\SparseMatrix\CFEMPreprocessor.h">
-      <Filter>头文件\FEM</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\..\..\CAE\DYNAMICS\dynamic\Fortran0.02\Dynamics\SparseMatrix\CFEMSolver.h">
-      <Filter>头文件\FEM</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\..\..\CAE\DYNAMICS\dynamic\Fortran0.02\Dynamics\SparseMatrix\CInnerElemTypeList.h">
-      <Filter>头文件\FEM</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\..\..\CAE\DYNAMICS\dynamic\Fortran0.02\Dynamics\SparseMatrix\CMaterials.h">
-      <Filter>头文件\FEM</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\..\..\CAE\DYNAMICS\dynamic\Fortran0.02\Dynamics\SparseMatrix\CMeshElem.h">
-      <Filter>头文件\FEM</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\..\..\CAE\DYNAMICS\dynamic\Fortran0.02\Dynamics\SparseMatrix\CNode.h">
-      <Filter>头文件\FEM</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\..\..\CAE\DYNAMICS\dynamic\Fortran0.02\Dynamics\SparseMatrix\CommonDefine.h">
-      <Filter>头文件\FEM</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\..\..\CAE\DYNAMICS\dynamic\Fortran0.02\Dynamics\SparseMatrix\CRealConstant.h">
-      <Filter>头文件\FEM</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\..\..\CAE\DYNAMICS\dynamic\Fortran0.02\Dynamics\SparseMatrix\CSparseMatrix.h">
-      <Filter>头文件\FEM</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\..\..\CAE\DYNAMICS\dynamic\Fortran0.02\Dynamics\SparseMatrix\CSparseMatrixCSR.h">
-      <Filter>头文件\FEM</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\..\..\CAE\DYNAMICS\dynamic\Fortran0.02\Dynamics\SparseMatrix\CSparseMatrixDiscreteCSR.h">
-      <Filter>头文件\FEM</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\..\..\CAE\DYNAMICS\dynamic\Fortran0.02\Dynamics\SparseMatrix\CSparseMatrixMKL.h">
-      <Filter>头文件\FEM</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\..\..\CAE\DYNAMICS\dynamic\Fortran0.02\Dynamics\SparseMatrix\CTanVector.h">
-      <Filter>头文件\FEM</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\..\..\CAE\DYNAMICS\dynamic\Fortran0.02\Dynamics\SparseMatrix\NSTanBasicObjOpt.h">
-      <Filter>头文件\FEM</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\..\..\CAE\DYNAMICS\dynamic\Fortran0.02\Dynamics\SparseMatrix\NSTanIOStream.h">
-      <Filter>头文件\FEM</Filter>
-    </ClInclude>
-    <ClInclude Include="TANShaft.h">
-      <Filter>头文件</Filter>
+    <ClInclude Include="InterfaceForCSharp.h">
+      <Filter>01_接口与整机\DLL接口</Filter>
     </ClInclude>
     <ClInclude Include="TANRVReducer.h">
-      <Filter>头文件</Filter>
+      <Filter>01_接口与整机\整机计算</Filter>
+    </ClInclude>
+    <ClInclude Include="InvoluteGearParameterAliases.h">
+      <Filter>02_渐开线齿轮_ISO6336\计算编排与参数</Filter>
+    </ClInclude>
+    <ClInclude Include="TANInvoluteGear.h">
+      <Filter>02_渐开线齿轮_ISO6336\计算编排与参数</Filter>
+    </ClInclude>
+    <ClInclude Include="CycloidToleranceRepository.h">
+      <Filter>03_摆线针轮\公差数据</Filter>
+    </ClInclude>
+    <ClInclude Include="TANPinionCycloidGear.h">
+      <Filter>03_摆线针轮\计算与测量</Filter>
+    </ClInclude>
+    <ClInclude Include="TANBearing.h">
+      <Filter>04_轴承\寿命与承载能力</Filter>
+    </ClInclude>
+    <ClInclude Include="BearingCatalogRepository.h">
+      <Filter>04_轴承\目录与数据查询</Filter>
+    </ClInclude>
+    <ClInclude Include="TANShaft.h">
+      <Filter>05_轴与轴系</Filter>
     </ClInclude>
     <ClInclude Include="TANShaftSystem.h">
-      <Filter>头文件</Filter>
+      <Filter>05_轴与轴系</Filter>
     </ClInclude>
-    <ClInclude Include="InterfaceForCSharp.h">
-      <Filter>头文件</Filter>
+    <ClInclude Include="PreDefine.h">
+      <Filter>06_通用数学与机械计算</Filter>
+    </ClInclude>
+    <ClInclude Include="TANCubicSpline.h">
+      <Filter>06_通用数学与机械计算</Filter>
     </ClInclude>
     <ClInclude Include="TANMechanismFunction.h">
-      <Filter>头文件</Filter>
+      <Filter>06_通用数学与机械计算</Filter>
     </ClInclude>
-  </ItemGroup>
-  <ItemGroup>
-    <Text Include="修改历史.txt">
-      <Filter>资源文件</Filter>
-    </Text>
+    <ClInclude Include="..\..\..\..\CAE\DYNAMICS\dynamic\Fortran0.02\Dynamics\SparseMatrix\CommonDefine.h">
+      <Filter>07_有限元与数值库\基础与输入输出</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\CAE\DYNAMICS\dynamic\Fortran0.02\Dynamics\SparseMatrix\NSTanBasicObjOpt.h">
+      <Filter>07_有限元与数值库\基础与输入输出</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\CAE\DYNAMICS\dynamic\Fortran0.02\Dynamics\SparseMatrix\NSTanIOStream.h">
+      <Filter>07_有限元与数值库\基础与输入输出</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\CAE\DYNAMICS\dynamic\Fortran0.02\Dynamics\SparseMatrix\CBoundaryCondition.h">
+      <Filter>07_有限元与数值库\模型与求解</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\CAE\DYNAMICS\dynamic\Fortran0.02\Dynamics\SparseMatrix\CElem.h">
+      <Filter>07_有限元与数值库\模型与求解</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\CAE\DYNAMICS\dynamic\Fortran0.02\Dynamics\SparseMatrix\CElemType.h">
+      <Filter>07_有限元与数值库\模型与求解</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\CAE\DYNAMICS\dynamic\Fortran0.02\Dynamics\SparseMatrix\CFEMPreprocessor.h">
+      <Filter>07_有限元与数值库\模型与求解</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\CAE\DYNAMICS\dynamic\Fortran0.02\Dynamics\SparseMatrix\CFEMSolver.h">
+      <Filter>07_有限元与数值库\模型与求解</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\CAE\DYNAMICS\dynamic\Fortran0.02\Dynamics\SparseMatrix\CInnerElemTypeList.h">
+      <Filter>07_有限元与数值库\模型与求解</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\CAE\DYNAMICS\dynamic\Fortran0.02\Dynamics\SparseMatrix\CMaterials.h">
+      <Filter>07_有限元与数值库\模型与求解</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\CAE\DYNAMICS\dynamic\Fortran0.02\Dynamics\SparseMatrix\CMeshElem.h">
+      <Filter>07_有限元与数值库\模型与求解</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\CAE\DYNAMICS\dynamic\Fortran0.02\Dynamics\SparseMatrix\CNode.h">
+      <Filter>07_有限元与数值库\模型与求解</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\CAE\DYNAMICS\dynamic\Fortran0.02\Dynamics\SparseMatrix\CRealConstant.h">
+      <Filter>07_有限元与数值库\模型与求解</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\CAE\DYNAMICS\dynamic\Fortran0.02\Dynamics\SparseMatrix\CDenseMatrix.h">
+      <Filter>07_有限元与数值库\矩阵与向量</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\CAE\DYNAMICS\dynamic\Fortran0.02\Dynamics\SparseMatrix\CSparseMatrix.h">
+      <Filter>07_有限元与数值库\矩阵与向量</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\CAE\DYNAMICS\dynamic\Fortran0.02\Dynamics\SparseMatrix\CSparseMatrixCSR.h">
+      <Filter>07_有限元与数值库\矩阵与向量</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\CAE\DYNAMICS\dynamic\Fortran0.02\Dynamics\SparseMatrix\CSparseMatrixDiscreteCSR.h">
+      <Filter>07_有限元与数值库\矩阵与向量</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\CAE\DYNAMICS\dynamic\Fortran0.02\Dynamics\SparseMatrix\CSparseMatrixMKL.h">
+      <Filter>07_有限元与数值库\矩阵与向量</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\CAE\DYNAMICS\dynamic\Fortran0.02\Dynamics\SparseMatrix\CTanVector.h">
+      <Filter>07_有限元与数值库\矩阵与向量</Filter>
+    </ClInclude>
   </ItemGroup>
 </Project>

@@ -1,0 +1,246 @@
+{
+  "date": "2026-12-13",
+  "baseline": "e53be30",
+  "source_commit": "9ee3df7",
+  "issue": "EC-08 finite-life permissible bending stress combination",
+  "status": "installed_and_verified_for_scoped_combination",
+  "scope": "4256 controlled combinations and 24 public cases; no complete material-library/internal-gear or full ISO acceptance; static/reference factors tested at discrete equal-sigmaS/sigma02 anchors; exact log-log endpoint interpolation per5.4.4.1",
+  "user_deferred": "NC-14 hardness conversion remains deferred; no related changes",
+  "files": [
+    {
+      "path": "D:\\Workspace\\iso6336_review\\finite_life_dec13\\after.json",
+      "size": 2848275,
+      "sha256": "599106772f978e041a867bdf0f746fc2bb7cf841b8ba3ffe99edf351201a2557"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\finite_life_dec13\\before.json",
+      "size": 4408269,
+      "sha256": "92a3b883170a20894d3591ab79561d3f36d7018843b3d668f744b8cac4199f37"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\finite_life_dec13\\bending-final.json",
+      "size": 1013959,
+      "sha256": "c88a5ccd4d704bedf3cef809b95cc6d2effb424f96ec7b30bd40f71ad4029e1d"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\finite_life_dec13\\bending-final.log",
+      "size": 80,
+      "sha256": "c440a8937a5dca0fde606fe8a18b90ceec071e055f8ade98b75553d6a19ed4e5"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\finite_life_dec13\\build-after.log",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\finite_life_dec13\\build-before.log",
+      "size": 9615,
+      "sha256": "0c2fd062968788a44c66326f1ff9143e1e73778da68570c110afec51193f7121"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\finite_life_dec13\\build-product.log",
+      "size": 10669,
+      "sha256": "112e6d3c4ef4d3ed737b0134c19b36d0159bb8054cea7eac687135b380966bff"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\finite_life_dec13\\build.py",
+      "size": 637,
+      "sha256": "c8976cfb85c15c4d6ad82a289ba9c22ef17418bdc0f726459e9337843a834489"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\finite_life_dec13\\deep_pair-final.json",
+      "size": 90280,
+      "sha256": "dfdd61b630280141ff6fb256d7a902bf0f9a2ed4a64edee6a746408f422ce028"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\finite_life_dec13\\deep_pair-final.log",
+      "size": 30,
+      "sha256": "1eaad6158f6538b1d6419542024640bfefa168a8beb476d423a8fc07a6056eb6"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\finite_life_dec13\\deploy.py",
+      "size": 2574,
+      "sha256": "c16cfcec208d65b3cd05b21562523ceda43d2ce0c054493d9a9f000e44b7c7dc"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\finite_life_dec13\\deployment-pending.json",
+      "size": 1380,
+      "sha256": "16b79b41a85eca955ec746d8562ad82610637804c98435c4e4c21efeaab297fa"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\finite_life_dec13\\deployment.json",
+      "size": 1381,
+      "sha256": "b850b33a54078af88af8ce36a7b44cde151099ce32207176f817ae5d793669e4"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\finite_life_dec13\\example1-final.log",
+      "size": 81,
+      "sha256": "3794db68cb394c4f9f36a921006407b7e90df1ae86b38ff15fb4f7744ed7a99e"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\finite_life_dec13\\ExistingCodeProbe-before.dll",
+      "size": 151426560,
+      "sha256": "159c0fe14331169f281a61d1ef7abaea5b417196a07929abc28536bc07537fa8"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\finite_life_dec13\\finite-life-public-final.log",
+      "size": 72,
+      "sha256": "abaa1e6cec2e56f7fb411251f5dbbd6d0badd59db1e49a92671ff1ad0f30f54a"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\finite_life_dec13\\finite-life-public.json",
+      "size": 336450,
+      "sha256": "6261712c697f9933f25083851674a9ee93c3ad59947933659950443931074847"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\finite_life_dec13\\life_size_surface-final.json",
+      "size": 2583901,
+      "sha256": "3485a37acccd8b1cc2b5d665d94e0dcb4cf3f704ec2b6ccb2cf195bd125b725e"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\finite_life_dec13\\life_size_surface-final.log",
+      "size": 44,
+      "sha256": "5b681d3cea4a7073e57b380d6803cf62e950f29511e27d09b613ca0b3a95172b"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\finite_life_dec13\\limited-life-20.png",
+      "size": 124668,
+      "sha256": "050e36c8e6f9ea425530a1353dc1635f9cdba85853a4a2fa8e416f1fc13022c1"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\finite_life_dec13\\limited-life-21.png",
+      "size": 114843,
+      "sha256": "64ba22e2c4ec7ed1da73dd16316ba5e80784a238c77f56fc8498c7ce13409f51"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\finite_life_dec13\\limited-life-22.png",
+      "size": 165973,
+      "sha256": "97799c6ef5c8e59160c21facaf1f8b611edfd303c05e7281f64f95846ccda85c"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\finite_life_dec13\\lubricant-final.json",
+      "size": 60259,
+      "sha256": "cd179b94af7a9b07e936c2e60bb8b0195dec750a216fa179a482adbb960a6903"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\finite_life_dec13\\lubricant-final.log",
+      "size": 48,
+      "sha256": "490141425c327b393f09ebea1481f5bb93f7c8313c6ee4159713ae2dd09ed7cb"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\finite_life_dec13\\notch_safety-final.json",
+      "size": 411889,
+      "sha256": "a0032fd9e8959df6e63e05f20b28eba31e4d63090f13091a4f670233798b8113"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\finite_life_dec13\\notch_safety-final.log",
+      "size": 38,
+      "sha256": "16c794bb520785ef167c52b6eb586fd8f0cbee264f3e963d7c895846ea31f9d7"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\finite_life_dec13\\original-app-backup\\RVReducerBasic.dll",
+      "size": 151416832,
+      "sha256": "cce4fecd429fa3fd3710bc528d943c8f69081fb7bdf6a73f03c2ec9565a3fed9"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\finite_life_dec13\\original-app-backup\\RVReducerBasic.pdb",
+      "size": 12603392,
+      "sha256": "db3877fbaa5a8124aff6a1126ad40488b8e7ac4ea9ddb22f3122643579fac70d"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\finite_life_dec13\\probe\\bin\\ExistingCodeProbe.dll",
+      "size": 151426560,
+      "sha256": "07099bc9cfb1e559c539766f4726ae8ff74cdcb18fb3b1e13816a68fdd40ca47"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\finite_life_dec13\\product\\RVReducerBasic.dll",
+      "size": 151417344,
+      "sha256": "f97cad6e150a1215a2e8b00adb9b93c4d105c75733996ddc1db920cb4ccdd1bc"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\finite_life_dec13\\product\\RVReducerBasic.pdb",
+      "size": 12603392,
+      "sha256": "29746a4fd4a1df129a2310a71f6284c435ad4a1b8ff1658f02e5cb1c5fd9d859"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\finite_life_dec13\\public-final.log",
+      "size": 64,
+      "sha256": "0b09436e62cd07198153499b87141a65e27508c7c6c784c4f5a354b3f84a8c8f"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\finite_life_dec13\\public-installed.json",
+      "size": 336457,
+      "sha256": "3e3cfc1fa3d6f1f70d92082533cde07e465103504a43871017043d456fc7007a"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\finite_life_dec13\\public-product.json",
+      "size": 2526216,
+      "sha256": "58940f1237a3618cb6a9d690eb0a2973c791d4811e3f2673f19e11b8a5625ad3"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\finite_life_dec13\\render.log",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\finite_life_dec13\\stiffness-public-final.log",
+      "size": 467,
+      "sha256": "0e8c0c009efc407b33ba3f57512d14c2ceeb4bc0e7a1a50abb7dafceb0a3898d"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\finite_life_dec13\\stiffness-public.json",
+      "size": 14721,
+      "sha256": "dd09a195bcac04a9bbac89f3192da74407a24b42653f1e6f38d124ae2befd6c9"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\finite_life_dec13\\test-results.json",
+      "size": 214,
+      "sha256": "401e20f0f123e574ceffc1ea8edd231ed0437a337fced314fbdca270cc4c8892"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\finite_life_dec13\\tolerance-final.json",
+      "size": 579312,
+      "sha256": "4a74a329551dd0a333d6a7604dd2423b1d950c473d2c3df8f38c6f97bbc02e87"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\finite_life_dec13\\tolerance-final.log",
+      "size": 82,
+      "sha256": "b278db7eb7cc293c80b24fc56118244818efceacb36cc833168bc8865b7198f2"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\finite_life_dec13\\verify.py",
+      "size": 2244,
+      "sha256": "06b8defc7c9286c4b35d99d9cf31ccd6f2507afa78ce1627f87834c5b8d8f7c1"
+    },
+    {
+      "path": "D:\\Workspace\\softdevelop\\RV\\BasicCal\\RVReducerBasic - OptimizationTest\\RVReducerBasic\\InvoluteSingleGearStrength.cpp",
+      "size": 18167,
+      "sha256": "b038e5215a6ff7ea8f7d2677dd890f6e4bd43077d701287e20ee0d6a7a8079c4"
+    },
+    {
+      "path": "D:\\Workspace\\softdevelop\\RV\\BasicCal\\RVReducerBasic - OptimizationTest\\RVReducerDesignApp\\bin\\Debug\\net8.0-windows\\RVReducerBasic.dll",
+      "size": 151417344,
+      "sha256": "f97cad6e150a1215a2e8b00adb9b93c4d105c75733996ddc1db920cb4ccdd1bc"
+    },
+    {
+      "path": "D:\\Workspace\\softdevelop\\RV\\BasicCal\\RVReducerBasic - OptimizationTest\\RVReducerDesignApp\\bin\\Debug\\net8.0-windows\\RVReducerDesignApp.dll",
+      "size": 5145088,
+      "sha256": "aecfe0c0553e98f3b6ba888e8b08272b297cc9001ea9c3671d8e3c8382006f04"
+    },
+    {
+      "path": "D:\\Workspace\\softdevelop\\RV\\BasicCal\\RVReducerBasic - OptimizationTest\\tests\\ISO6336ExistingCodeAudit\\finite_life.py",
+      "size": 6171,
+      "sha256": "24dd8615fcb2e93bd76296fff1ffea1773df1e36d60636047afa25812e6a4e7d"
+    },
+    {
+      "path": "D:\\Workspace\\softdevelop\\RV\\BasicCal\\RVReducerBasic - OptimizationTest\\tests\\ISO6336ExistingCodeAudit\\finite_life_public.py",
+      "size": 2075,
+      "sha256": "155cc81fa65d9466c5acf77991afaa986a55ded5f73a8d6a10c56cd418494590"
+    },
+    {
+      "path": "D:\\Workspace\\softdevelop\\RV\\BasicCal\\RVReducerBasic - OptimizationTest\\tests\\ISO6336ExistingCodeAudit\\probe.cpp",
+      "size": 5947,
+      "sha256": "53e8f8b989dff26775b30e65501d3dbfd4b46aedb5f9a44e94d0e732dd9f8013"
+    }
+  ]
+}

@@ -163,3 +163,14 @@ RvCalcCli --sequence '@{"steps":[
    `outputs`（字段名→槽位→单位/有效范围）、必要时 `templateFile`。
 3. `RvCalcCli --registry-check` 确认导出名与模板就绪；用 `--call` 跑一组已知算例核对数值。
 4. 若涉及代码生成模板，在 `DevTools.DumpTemplates()` 中补一段并重跑 `--dump-templates`。
+
+
+## 渐开线接口单位与输出约定（2026-12-14核对）
+
+|调用层/接口|压力角与螺旋角输入|相关角度输出|
+|---|---|---|
+|RvCalcRunner的CalInvGearStress2语义参数|度，由deg2rad转换后写入数组|原生out[10]/[11]/[12]为度|
+|原始CalInvGearStress2，或Runner的arrays原始输入|in[63]/[64]为弧度，不自动转换原始数组|out[10]/[11]/[12]为度|
+|CalGeometry原始/语义输入|in[63]/[64]为度，原生内部临时转换后恢复|out[0]/[3]为弧度；Runner不转换输出值|
+
+CalInvGearStress2每轮142字段：out[9]为轴向模数m_x（mm，直齿极限可能无穷），out[14]为两轮变位系数之和Σx，并非单轮x；原始单轮变位输入在in[4]/in[35]。两轮第二行在相应索引上加142。此处更正接口说明，不改变DLL数值、角度转换算法或模板。

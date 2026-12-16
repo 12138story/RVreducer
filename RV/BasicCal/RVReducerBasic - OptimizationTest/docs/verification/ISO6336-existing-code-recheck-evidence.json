@@ -1,0 +1,340 @@
+{
+  "date": "2026-12-11",
+  "baseline": "8bf323bd821d8ee7fdac12e0a022859db04170ea",
+  "activity": "documentation incorporation only; 19 current file hashes rechecked; no behavioral rerun or rebuild",
+  "baseline_checks": [
+    {
+      "file": "D:\\Workspace\\softdevelop\\RV\\BasicCal\\RVReducerBasic - OptimizationTest\\RVReducerBasic\\TANInvoluteGear.cpp",
+      "expected": "1ebb93e46fe63591abb690823927168b429d8cc49e8682f54ad06663bb0c8dea",
+      "actual": "1ebb93e46fe63591abb690823927168b429d8cc49e8682f54ad06663bb0c8dea",
+      "match": true
+    },
+    {
+      "file": "D:\\Workspace\\softdevelop\\RV\\BasicCal\\RVReducerBasic - OptimizationTest\\RVReducerBasic\\TANInvoluteGear.h",
+      "expected": "e078a71b90b7cac7fff8e34caed972da00cc294d45f133dd1b4050f1bf4ed23c",
+      "actual": "e078a71b90b7cac7fff8e34caed972da00cc294d45f133dd1b4050f1bf4ed23c",
+      "match": true
+    },
+    {
+      "file": "D:\\Workspace\\softdevelop\\RV\\BasicCal\\RVReducerBasic - OptimizationTest\\RVReducerBasic\\InvoluteLoadFactors.cpp",
+      "expected": "049754adbdfbf63aa173888c80025c1abb071d5da124899c20f163b7040a4054",
+      "actual": "049754adbdfbf63aa173888c80025c1abb071d5da124899c20f163b7040a4054",
+      "match": true
+    },
+    {
+      "file": "D:\\Workspace\\softdevelop\\RV\\BasicCal\\RVReducerBasic - OptimizationTest\\RVReducerBasic\\InvoluteContactFactors.cpp",
+      "expected": "00af8a65825fee9bc64d477d2a50b7f8766f529ff8ca6da4d60b788a78f5e5e1",
+      "actual": "00af8a65825fee9bc64d477d2a50b7f8766f529ff8ca6da4d60b788a78f5e5e1",
+      "match": true
+    },
+    {
+      "file": "D:\\Workspace\\softdevelop\\RV\\BasicCal\\RVReducerBasic - OptimizationTest\\RVReducerBasic\\InvoluteSingleGearStrength.cpp",
+      "expected": "0e9247c162319b25fea795c362570ae51d59d2cb1b5c38d0783cf6ded995243c",
+      "actual": "0e9247c162319b25fea795c362570ae51d59d2cb1b5c38d0783cf6ded995243c",
+      "match": true
+    },
+    {
+      "file": "D:\\Workspace\\softdevelop\\RV\\BasicCal\\RVReducerBasic - OptimizationTest\\RVReducerBasic\\InvoluteSingleGearProperties.cpp",
+      "expected": "29b0a5cd366a08a52c7cd0960011ad77dc44712c5a1122487ceb264ea6a07c4c",
+      "actual": "29b0a5cd366a08a52c7cd0960011ad77dc44712c5a1122487ceb264ea6a07c4c",
+      "match": true
+    },
+    {
+      "file": "D:\\Workspace\\softdevelop\\RV\\BasicCal\\RVReducerBasic - OptimizationTest\\RVReducerBasic\\InvoluteGearPairGeometryZJ.cpp",
+      "expected": "f7044ec1cb57b71e2b0010c12e036d816dd6f1115400be19e55a4f91d948bf6f",
+      "actual": "f7044ec1cb57b71e2b0010c12e036d816dd6f1115400be19e55a4f91d948bf6f",
+      "match": true
+    },
+    {
+      "file": "D:\\Workspace\\softdevelop\\RV\\BasicCal\\RVReducerBasic - OptimizationTest\\RVReducerBasic\\InvoluteGearPairGeometry.cpp",
+      "expected": "f81676a405b890c75e015af72ffd859cc684c0a65ae4a345320aabdf7cd30eed",
+      "actual": "f81676a405b890c75e015af72ffd859cc684c0a65ae4a345320aabdf7cd30eed",
+      "match": true
+    },
+    {
+      "file": "D:\\Workspace\\softdevelop\\RV\\BasicCal\\RVReducerBasic - OptimizationTest\\RVReducerBasic\\InvoluteSingleGearGeometry.cpp",
+      "expected": "e9f41878ac9acd737d0ba8a3cf46e99d42aed19c28bb93169f7f9923580bcd0a",
+      "actual": "e9f41878ac9acd737d0ba8a3cf46e99d42aed19c28bb93169f7f9923580bcd0a",
+      "match": true
+    },
+    {
+      "file": "D:\\Workspace\\softdevelop\\RV\\BasicCal\\RVReducerBasic - OptimizationTest\\RVReducerBasic\\InterfaceForCSharp.cpp",
+      "expected": "292a779918da82ede7a6820c561d5d94a501c78279a365fffb2769501105a1fa",
+      "actual": "292a779918da82ede7a6820c561d5d94a501c78279a365fffb2769501105a1fa",
+      "match": true
+    },
+    {
+      "file": "D:\\Workspace\\softdevelop\\RV\\BasicCal\\RVReducerBasic - OptimizationTest\\RVReducerBasic\\InterfaceForCSharp.h",
+      "expected": "99b5616d67bdddfd917022d53064dc1e80208c791c5deb4e0251070b3f46bcd0",
+      "actual": "99b5616d67bdddfd917022d53064dc1e80208c791c5deb4e0251070b3f46bcd0",
+      "match": true
+    },
+    {
+      "file": "D:\\Workspace\\softdevelop\\RV\\BasicCal\\RVReducerBasic - OptimizationTest\\RVReducerBasic\\RVReducerBasic.vcxproj",
+      "expected": "a2cc4550b14f9c3b8e388081ca7c7b18f479fdd0fff001b105e843ee2349058d",
+      "actual": "a2cc4550b14f9c3b8e388081ca7c7b18f479fdd0fff001b105e843ee2349058d",
+      "match": true
+    },
+    {
+      "file": "C:\\Users\\Administrator\\Desktop\\机械设计ISO\\ISO6336-1-2019.pdf",
+      "expected": "25cc74cdb264b7873d95300b18c288e4e3f002e1157addc9608d16d384e5c74a",
+      "actual": "25cc74cdb264b7873d95300b18c288e4e3f002e1157addc9608d16d384e5c74a",
+      "match": true
+    },
+    {
+      "file": "C:\\Users\\Administrator\\Desktop\\机械设计ISO\\ISO6336-2-2019.pdf",
+      "expected": "7c06ddbc8b6c3cf3b876b64a45d38f2032471f418a872a11845758ccb59793dc",
+      "actual": "7c06ddbc8b6c3cf3b876b64a45d38f2032471f418a872a11845758ccb59793dc",
+      "match": true
+    },
+    {
+      "file": "C:\\Users\\Administrator\\Desktop\\机械设计ISO\\ISO6336-3-2019.pdf",
+      "expected": "873b9bbe3290e2d3f29e9eb7cadff8470563c0f2d9fed07ca02e0f7487bbcb20",
+      "actual": "873b9bbe3290e2d3f29e9eb7cadff8470563c0f2d9fed07ca02e0f7487bbcb20",
+      "match": true
+    },
+    {
+      "file": "C:\\Users\\Administrator\\Desktop\\机械设计ISO\\ISO 6336-5_2003 Calculation of load capacity o.pdf",
+      "expected": "e6155899c88e5c62e99077dd8fc3950347a844a49ec3e8dc75e0f6e04ae25710",
+      "actual": "e6155899c88e5c62e99077dd8fc3950347a844a49ec3e8dc75e0f6e04ae25710",
+      "match": true
+    },
+    {
+      "file": "C:\\Users\\Administrator\\Desktop\\机械设计ISO\\ISOTR6336-30-2022.pdf",
+      "expected": "d478caacc1d7c4c64edb86ba64fae49669c028eb5ed0d3cd815a5c54541fee52",
+      "actual": "d478caacc1d7c4c64edb86ba64fae49669c028eb5ed0d3cd815a5c54541fee52",
+      "match": true
+    },
+    {
+      "file": "C:\\Users\\Administrator\\Desktop\\机械设计ISO\\ISO 1328-1_2013.pdf",
+      "expected": "6cdcf6709e32708dc097c79533fa874030d90fa51bf4424444fc0acede8521c6",
+      "actual": "6cdcf6709e32708dc097c79533fa874030d90fa51bf4424444fc0acede8521c6",
+      "match": true
+    },
+    {
+      "file": "C:\\Users\\Administrator\\Desktop\\机械设计ISO\\BS+ISO+21771-2007渐开线圆柱齿轮副概念与几何计算.pdf",
+      "expected": "9aae961ca03babcd3badb8a4e004ca1346f6c7e147bcb0833482e03d2d642341",
+      "actual": "9aae961ca03babcd3badb8a4e004ca1346f6c7e147bcb0833482e03d2d642341",
+      "match": true
+    }
+  ],
+  "public_sample_count": 11,
+  "probe_sha256": "8b6f215dadf7a2e09076116fb713f4487cd1bc8200c08b0a13d680bfbdb3aee7",
+  "product_sha256": "c54c7fcbb5389025d1a5a22a519fa026d64b8eeac931092a64cc9ce5ad1a516c",
+  "issues": [
+    {
+      "id": "NC-01",
+      "module": "H01",
+      "status": "未实现/适用性缺口",
+      "revision": "内齿ZB缺少对应分析；ZD=1不能推导ZB=1。§6.3图3含内啮合，定位到文件末尾内齿分支；不可直接套外齿符号公式。最终影响待量化。"
+    },
+    {
+      "id": "NC-02",
+      "module": "H02",
+      "status": "高置信偏差，待修复",
+      "revision": "补§13.1较软大轮承载增益的体系依据；小轮动态Z_W及Z_WStatic均误赋，应一起核查。不是把§13.3.1未明写的句子当直接引文。隔离赋值因子的1.109%不代表正确硬度下的真实增益。"
+    },
+    {
+      "id": "NC-03",
+      "module": "H02",
+      "status": "确定潜伏错误，当前不可达",
+      "revision": "双调质死代码HB2/HB1颠倒，标准应HB1/HB2，并缺u>20限幅；与NC-15结构、NC-14硬度问题关联处理，当前无实际输出影响。"
+    },
+    {
+      "id": "NC-04",
+      "module": "H02",
+      "status": "确定错误，未修复；原依据更正",
+      "revision": "桌面2019初版式43确印437.5；2020-11修正版前言说明删除小数点，正确4375。另850被严格不等式误分平台，C_Zv=C_ZL+0.02使Zv连带受影响。σHlim=1000时产品ZL=-0.011649、小轮σHP=-18.687MPa。"
+    },
+    {
+      "id": "NC-05",
+      "module": "K03",
+      "status": "疑似保守偏差，待核实",
+      "revision": "撤销原报告“已排除错误”口径。式58原页为0.5 fHβ，未明确支持所称fHβm均值；现用两轮偏差和，组合规则未闭环，不能认定精确两倍或因保守排除。"
+    },
+    {
+      "id": "NC-06",
+      "module": "K02/K03",
+      "status": "条件性模型/适用性缺口",
+      "revision": "实体CR=1有依据；薄轮缘/辐板缺CR模型。撤销刚度偏高必使σH偏低的推断；KHβ及Kv/共振耦合后方向需工况复算。"
+    },
+    {
+      "id": "NC-07",
+      "module": "K02",
+      "status": "可选方法未提供，不直接判错",
+      "revision": "Annex A未实现本身不等于不合规；检查正文近似法适用范围，超出时列替代分析或输入限制。"
+    },
+    {
+      "id": "NC-08",
+      "module": "K02",
+      "status": "升级为确定公式偏差，未修复",
+      "revision": "准确位置TANInvoluteGear.cpp:121–124；6336-1 §9.3.2.6 b要求式83/84以zn2→∞。20/-80、mn4、aw120、α20°、β0、x0合理内齿几何：q产品0.051781625、标准0.0550055，c′偏高6.226%。YS适用提示使该用例只证明几何/刚度，不证明内齿强度或最终应力方向。"
+    },
+    {
+      "id": "NC-09",
+      "module": "H01",
+      "status": "适用范围控制缺口",
+      "revision": "εα>2要求§6.4内侧双齿对接触点分析，现走§6.3；εα约1.55算例不可外推。最终偏差未量化。"
+    },
+    {
+      "id": "NC-10",
+      "module": "K02/H01",
+      "status": "可选方法未提供，不直接判错",
+      "revision": "未实现Method A不是自动错误，应检查现用Method B适用性，不要求补齐所有可选方法。"
+    },
+    {
+      "id": "NC-11",
+      "module": "M01",
+      "status": "外部材料数据契约/版次待核",
+      "revision": "σlim外部提供架构不直接判错；需数据出处、材料质量与热处理。纠正NCR的6336-5:2019引用：桌面实际只有2003版，不能静默混用。"
+    },
+    {
+      "id": "NC-12",
+      "module": "I01/O01",
+      "status": "接口文档缺陷",
+      "revision": "registry称自动度转弧度与原始应力DLL契约不符；区分工具层deg2rad、CalGeometry度输入和应力DLL弧度输入。"
+    },
+    {
+      "id": "NC-13",
+      "module": "I01/O01",
+      "status": "接口文档缺陷",
+      "revision": "registry out[9]标x错误，代码为m_x；无量纲x在out[14]，不可混用。"
+    },
+    {
+      "id": "NC-14",
+      "module": "H02",
+      "status": "升级为确定换算实现问题，未修复",
+      "revision": "HRC单位链已确认：CTANInvGearPair.cs:155、1877→DefineMaterial→CaseHardness；(HRC−32.25)/.098使25HRC变−73.98HB。原300/250 CaseHardness样本单位不合理，撤销其物理验证资格；正确材料/范围换算数据仍待选定，不指定替换直线。"
+    },
+    {
+      "id": "NC-15",
+      "module": "H02",
+      "status": "确定结构错误，未修复",
+      "revision": "外层Eh/IF/NT与内层V/VCast/NV条件互斥，双调质分支不可达；HRC40/30用例两轮ZW仍1。若修结构必须连查NC-03比值/限幅与NC-14换算。"
+    },
+    {
+      "id": "NC-16",
+      "module": "F02",
+      "status": "前提缺失确定；对应EC-03b未验收",
+      "revision": "实际修形形成梯形载荷分布未检查。εαn=2.4时源码分段算得YDT=.7676；不满足修形时σF相对取1低23.24%、SF高约30.28%。这是条件性独立算术，未跑完整高重合度用例。用户已选择保留折减并标记未验收；EC-03a较差等级修复不等于此前提通过。"
+    },
+    {
+      "id": "RC-17",
+      "module": "H02",
+      "status": "新增确定偏差，未修复",
+      "revision": "6336-2 §13.3.1.1及图10规定最终ZW≥1；仅限制RzH不够。有效外齿Eh/V、HRC60/40、两轮RaH10，产品ZW1=ZW2=.9335368；单因子保守约6.646%，小轮另受误赋影响；与硬度换算问题独立。"
+    }
+  ],
+  "files": [
+    {
+      "path": "D:\\Workspace\\iso6336_review\\recheck_20261211\\baseline_check.json",
+      "size": 6077,
+      "sha256": "0052b0a312b33b08be8273777587e0797b73de6132f603c75514e4cd7914e1e4"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\recheck_20261211\\baseline_check.py",
+      "size": 816,
+      "sha256": "dde90c0059cc32d6de56c47e71bb3583aab92ecd0d12c58990593591439f9254"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\recheck_20261211\\corrected_formula.py",
+      "size": 882,
+      "sha256": "b7922fe23f20f130c270c23adf992f597706a7566d99fc9abe83812a9da34de2"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\recheck_20261211\\evidence\\part1-064.png",
+      "size": 278088,
+      "sha256": "3fdc0f3fa154e1945566a70591ef916c4c1ff32a433891f963b9def998312dd7"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\recheck_20261211\\evidence\\part1-084.png",
+      "size": 183072,
+      "sha256": "62251b59f5e2728a7a3353e02d8b30f6f9ab1784824a9d627b68b06bad3d320c"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\recheck_20261211\\evidence\\part1.txt",
+      "size": 295597,
+      "sha256": "060422a18f214cbc847e5e2e61c65b0918643a4ceb057d0d803ce2167095e9f9"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\recheck_20261211\\evidence\\part2-23.png",
+      "size": 173598,
+      "sha256": "9d8cbd5d3430c88852237c78b38b0e1c38e02a472629cbfa43bb839050ee56f5"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\recheck_20261211\\evidence\\part2-24.png",
+      "size": 225892,
+      "sha256": "2d948de39305cfd43cc08f27decd393388ff2e654b1438fa58eeb6300a98780a"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\recheck_20261211\\evidence\\part2-34.png",
+      "size": 242639,
+      "sha256": "df2f8b6376954a9b74f594ddcb3ada38265578b77fa68ab46868120d33c07bf7"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\recheck_20261211\\evidence\\part2-39.png",
+      "size": 188313,
+      "sha256": "e5d0098048cdb7cbe25fada9eec7045825fb54efb1a99617e962eb080cb924b7"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\recheck_20261211\\evidence\\part2-40.png",
+      "size": 137122,
+      "sha256": "d840b7ec7b7b321a21087d82d7ab1e14bea70c3e7bfe066dd0fda79e80292e57"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\recheck_20261211\\evidence\\part2-41.png",
+      "size": 168533,
+      "sha256": "87638c048e06d7ea055a9c0c11bc9eb78c5d976a50ac199e14addc54d2a34f19"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\recheck_20261211\\evidence\\part2.txt",
+      "size": 91682,
+      "sha256": "95531bf0a0dd8f1db04339bd78946d984583e401a4980cefd7d5416a5582ec87"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\recheck_20261211\\evidence\\part3-36.png",
+      "size": 120098,
+      "sha256": "97127516b119169cd16ae9dd255414f27c6f77361761dd2b7ab8027f5d31288f"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\recheck_20261211\\evidence\\part3.txt",
+      "size": 117029,
+      "sha256": "8e47834d1301a5b9d6be149ffd988d05499039b4b9453bdb2b19479ad3733fa4"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\recheck_20261211\\extract.py",
+      "size": 408,
+      "sha256": "9e2b08e6fb6b7dad40c238914a95851ab75c14ab1d0649ae0a5ee62d5280c997"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\recheck_20261211\\probe_labels.json",
+      "size": 1882,
+      "sha256": "9feb45007e3e51e0db6e1d4868b1d86c9f61fda65902dd46d3484ad7f0a598d4"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\recheck_20261211\\recheck_results.json",
+      "size": 69713,
+      "sha256": "775fe9ee86a3e930cf48af8f79f5ad0d4b6702889f1d90b7b0853f9229e8378d"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\recheck_20261211\\verify.py",
+      "size": 2592,
+      "sha256": "bbc57d3be96ea277743b97933a4b0989f636196b83ae8df8f512baf7f0880367"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\recheck_20261211\\verify_extra.py",
+      "size": 1464,
+      "sha256": "eb981cd460a6fc2447e6367df12380a083c69c9cecc2dac4d87de676c42cca20"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\recheck_20261211\\verify_internal.py",
+      "size": 1176,
+      "sha256": "509ca96ddba963698006b1394799ee2843ac576864a346941ad9ad586b70c9d2"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\recheck_20261211\\重点复核报告.md",
+      "size": 16764,
+      "sha256": "cbbbc9c15292c7119979e237114710d86f98cc349d126d7512b1aa3c17018887"
+    }
+  ]
+}

@@ -1,0 +1,222 @@
+{
+  "date": "2026-12-13",
+  "baseline": "ef52f09",
+  "source_commit": "cf1f198",
+  "issue": "NC-04",
+  "status": "installed_and_verified",
+  "corrected_foreword": {
+    "url": "https://webstore.ansi.org/preview-pages/ISO/preview_ISO%2B6336-2-2019.pdf",
+    "printed_page": "v",
+    "pdf_page": 5,
+    "access": "web PDF text and screenshot verified; direct download blocked, no local corrected PDF claimed",
+    "short_excerpt": "the decimal sign in Formula (43) has been removed"
+  },
+  "scope": "144 factor calls,24 public cases,48 product/observer interface calls; not independent complete engineering cases; unrelated issues remain open",
+  "files": [
+    {
+      "path": "D:\\Workspace\\iso6336_review\\nc04_dec13\\after.json",
+      "size": 66502,
+      "sha256": "c8d319306df6cee7e82a4c30191229cfb19522f965bf044a8ae6e6f849002175"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\nc04_dec13\\before.json",
+      "size": 100491,
+      "sha256": "b72f613b5ca7aac3397eca0f8a375c40b1d96dda45d86b88df977dabca6b592a"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\nc04_dec13\\bending-final.json",
+      "size": 1013959,
+      "sha256": "c88a5ccd4d704bedf3cef809b95cc6d2effb424f96ec7b30bd40f71ad4029e1d"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\nc04_dec13\\bending-final.log",
+      "size": 80,
+      "sha256": "c440a8937a5dca0fde606fe8a18b90ceec071e055f8ade98b75553d6a19ed4e5"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\nc04_dec13\\build-after.log",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\nc04_dec13\\build-before-final.log",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\nc04_dec13\\build-before.log",
+      "size": 9859,
+      "sha256": "4de32b70e0e5d0fdd14720f03485e0c1cecd2b5360e7d3dc2675e95ec8c3a0c8"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\nc04_dec13\\build-product.log",
+      "size": 10669,
+      "sha256": "112e6d3c4ef4d3ed737b0134c19b36d0159bb8054cea7eac687135b380966bff"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\nc04_dec13\\build.py",
+      "size": 623,
+      "sha256": "362520429b5404843e6a3cd1dab82ad7f64ec885883e81589daceca727982071"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\nc04_dec13\\deep_pair-final.json",
+      "size": 90280,
+      "sha256": "dfdd61b630280141ff6fb256d7a902bf0f9a2ed4a64edee6a746408f422ce028"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\nc04_dec13\\deep_pair-final.log",
+      "size": 30,
+      "sha256": "1eaad6158f6538b1d6419542024640bfefa168a8beb476d423a8fc07a6056eb6"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\nc04_dec13\\deploy.py",
+      "size": 2560,
+      "sha256": "223f073a03d6a69d80a9f91c2a624f4c69d1495db79c8b034d364660be736366"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\nc04_dec13\\deployment-pending.json",
+      "size": 1352,
+      "sha256": "198dd98c740d063ee026f61bb1c8b1e791c8cb27c6d184509c9126b794668512"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\nc04_dec13\\deployment.json",
+      "size": 1353,
+      "sha256": "1f0437dd5aa704dacf81f191b6765c2ab00fdb3266fc0cfe6c419ef19e60d0c8"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\nc04_dec13\\example1-final.log",
+      "size": 81,
+      "sha256": "3794db68cb394c4f9f36a921006407b7e90df1ae86b38ff15fb4f7744ed7a99e"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\nc04_dec13\\ExistingCodeProbe-before.dll",
+      "size": 151421440,
+      "sha256": "86ae5d1e187527a5e976bb28f72f1174847efe4d02db0c09e9e0ed87fb8756ec"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\nc04_dec13\\life_size_surface-final.json",
+      "size": 2583901,
+      "sha256": "3485a37acccd8b1cc2b5d665d94e0dcb4cf3f704ec2b6ccb2cf195bd125b725e"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\nc04_dec13\\life_size_surface-final.log",
+      "size": 44,
+      "sha256": "5b681d3cea4a7073e57b380d6803cf62e950f29511e27d09b613ca0b3a95172b"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\nc04_dec13\\notch_safety-final.json",
+      "size": 411889,
+      "sha256": "a0032fd9e8959df6e63e05f20b28eba31e4d63090f13091a4f670233798b8113"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\nc04_dec13\\notch_safety-final.log",
+      "size": 38,
+      "sha256": "16c794bb520785ef167c52b6eb586fd8f0cbee264f3e963d7c895846ea31f9d7"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\nc04_dec13\\original-app-backup\\RVReducerBasic.dll",
+      "size": 151416832,
+      "sha256": "c54c7fcbb5389025d1a5a22a519fa026d64b8eeac931092a64cc9ce5ad1a516c"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\nc04_dec13\\original-app-backup\\RVReducerBasic.pdb",
+      "size": 17059840,
+      "sha256": "8f3c8417466e70f0785a12d26455757d96b3d6d69ca27080f75ac30f79f2b484"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\nc04_dec13\\probe\\bin\\ExistingCodeProbe.dll",
+      "size": 151421440,
+      "sha256": "c1fb40a0fcd1259e9ca18d76f2bbc58dd9b62420108490dab04ce9be57dd6cb1"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\nc04_dec13\\product\\RVReducerBasic.dll",
+      "size": 151416832,
+      "sha256": "cb8bcc3b1768a93c0ba4a05996ffc57c09094895b5ff08bbf1f8aa0614af07e2"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\nc04_dec13\\product\\RVReducerBasic.pdb",
+      "size": 12603392,
+      "sha256": "bf0d3850b4a098e8cdb777ababf7d0b8c6af64f121e45ea8fcc054ad191afbf5"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\nc04_dec13\\public-final.log",
+      "size": 60,
+      "sha256": "a92b77e8cf99df80f9f9aa9b022cff5f3557afe0b2b1da0041c07a2411b13c78"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\nc04_dec13\\public-installed.json",
+      "size": 335806,
+      "sha256": "43ab32c302a56be2d32b486b620f61f91a9ab545051d4bcd809c73fb08f09632"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\nc04_dec13\\public-product.json",
+      "size": 335806,
+      "sha256": "43ab32c302a56be2d32b486b620f61f91a9ab545051d4bcd809c73fb08f09632"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\nc04_dec13\\render.log",
+      "size": 105,
+      "sha256": "e953a7589d455c2506f9a8447e075e854949ba2b99d95c4b6674edf8a13f186e"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\nc04_dec13\\test-results.json",
+      "size": 141,
+      "sha256": "d5289bced6463a1786df199334c1d189df750abb3fee1f77b75d62044f859a1d"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\nc04_dec13\\tolerance-final.json",
+      "size": 579312,
+      "sha256": "4a74a329551dd0a333d6a7604dd2423b1d950c473d2c3df8f38c6f97bbc02e87"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\nc04_dec13\\tolerance-final.log",
+      "size": 82,
+      "sha256": "b278db7eb7cc293c80b24fc56118244818efceacb36cc833168bc8865b7198f2"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\nc04_dec13\\verify.py",
+      "size": 1567,
+      "sha256": "38d46bff237bcac96913bcdcc1eedec5f50ba0848986c234a29cd9e2bafdba88"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\nc04_dec13\\version-evidence.md",
+      "size": 1081,
+      "sha256": "162ce4cff759ea8d0cc3729429cfb48f1c7cc35f25b396a94312b999dd84ffc3"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\recheck_20261211\\evidence\\part2-34.png",
+      "size": 242639,
+      "sha256": "df2f8b6376954a9b74f594ddcb3ada38265578b77fa68ab46868120d33c07bf7"
+    },
+    {
+      "path": "D:\\Workspace\\softdevelop\\RV\\BasicCal\\RVReducerBasic - OptimizationTest\\RVReducerBasic\\InvoluteContactFactors.cpp",
+      "size": 5843,
+      "sha256": "19c75e1b4e8fa228edf23d88be658db0d0d4643e8750e56da6b6918437c7c193"
+    },
+    {
+      "path": "D:\\Workspace\\softdevelop\\RV\\BasicCal\\RVReducerBasic - OptimizationTest\\RVReducerDesignApp\\bin\\Debug\\net8.0-windows\\RVReducerBasic.dll",
+      "size": 151416832,
+      "sha256": "cb8bcc3b1768a93c0ba4a05996ffc57c09094895b5ff08bbf1f8aa0614af07e2"
+    },
+    {
+      "path": "D:\\Workspace\\softdevelop\\RV\\BasicCal\\RVReducerBasic - OptimizationTest\\RVReducerDesignApp\\bin\\Debug\\net8.0-windows\\RVReducerDesignApp.dll",
+      "size": 5145088,
+      "sha256": "aecfe0c0553e98f3b6ba888e8b08272b297cc9001ea9c3671d8e3c8382006f04"
+    },
+    {
+      "path": "D:\\Workspace\\softdevelop\\RV\\BasicCal\\RVReducerBasic - OptimizationTest\\tests\\ISO6336ExistingCodeAudit\\lubricant.py",
+      "size": 5102,
+      "sha256": "6f240d22d419b278e2fd65734a5f78dab922f510929c1acbf5ae88d96314db35"
+    },
+    {
+      "path": "D:\\Workspace\\softdevelop\\RV\\BasicCal\\RVReducerBasic - OptimizationTest\\tests\\ISO6336ExistingCodeAudit\\lubricant_public.py",
+      "size": 2112,
+      "sha256": "4f08528a15390e0c874af74ebcba8ab91444c9bfeb007e251089f9e61a87a8f2"
+    },
+    {
+      "path": "D:\\Workspace\\softdevelop\\RV\\BasicCal\\RVReducerBasic - OptimizationTest\\tests\\ISO6336ExistingCodeAudit\\probe.cpp",
+      "size": 3259,
+      "sha256": "dfc2288e74be2749b2484402485f0a1057ad19cf3a49240216337e0a66bedbf1"
+    }
+  ]
+}

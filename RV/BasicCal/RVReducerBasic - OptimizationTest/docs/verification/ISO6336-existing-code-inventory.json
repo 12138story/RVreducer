@@ -1,0 +1,1097 @@
+{
+  "source_head": "a7c9c6b",
+  "scope": "Definition inventory only; not all branches or reachable calls verified",
+  "entries": [
+    {
+      "id": "G001",
+      "module": "单齿轮几何",
+      "file": "RVReducerBasic/InvoluteSingleGearGeometry.cpp",
+      "line": 83,
+      "function": "CInvoluteGearTAN::CSingleInvoluteTAN::DefineSingleGearGeometry",
+      "implementation": "existing_definition",
+      "status": "部分验证；普通旧入口另查",
+      "evidence": "ISO21771-helical-root-record.md"
+    },
+    {
+      "id": "G002",
+      "module": "单齿轮几何",
+      "file": "RVReducerBasic/InvoluteSingleGearGeometry.cpp",
+      "line": 106,
+      "function": "CInvoluteGearTAN::CSingleInvoluteTAN::CalSingleGearBasicGeometry",
+      "implementation": "existing_definition",
+      "status": "部分验证；普通旧入口另查",
+      "evidence": "ISO21771-helical-root-record.md",
+      "verification_updates": [
+        {
+          "date": "2026-12-13",
+          "issue": "G03",
+          "status": "旧入口调用/布局已追踪；16名义零变位外齿基础几何通过，根部截断与优化重算待核",
+          "evidence": "ISO6336-existing-code-geometry-paths.md",
+          "source_commit": "d507424"
+        }
+      ]
+    },
+    {
+      "id": "G003",
+      "module": "单齿轮几何",
+      "file": "RVReducerBasic/InvoluteSingleGearGeometry.cpp",
+      "line": 145,
+      "function": "CInvoluteGearTAN::CSingleInvoluteTAN::Finv",
+      "implementation": "existing_definition",
+      "status": "部分验证；普通旧入口另查",
+      "evidence": "ISO21771-helical-root-record.md"
+    },
+    {
+      "id": "G004",
+      "module": "单齿轮几何",
+      "file": "RVReducerBasic/InvoluteSingleGearGeometry.cpp",
+      "line": 151,
+      "function": "CInvoluteGearTAN::CSingleInvoluteTAN::CalMinProfileShift",
+      "implementation": "existing_definition",
+      "status": "部分验证；普通旧入口另查",
+      "evidence": "ISO21771-helical-root-record.md"
+    },
+    {
+      "id": "G005",
+      "module": "单齿轮几何",
+      "file": "RVReducerBasic/InvoluteSingleGearGeometry.cpp",
+      "line": 162,
+      "function": "CInvoluteGearTAN::CSingleInvoluteTAN::CalMaxProfileShift",
+      "implementation": "existing_definition",
+      "status": "部分验证；普通旧入口另查",
+      "evidence": "ISO21771-helical-root-record.md"
+    },
+    {
+      "id": "G006",
+      "module": "单齿轮几何",
+      "file": "RVReducerBasic/InvoluteSingleGearGeometry.cpp",
+      "line": 177,
+      "function": "CInvoluteGearTAN::CSingleInvoluteTAN::Get_Rho",
+      "implementation": "existing_definition",
+      "status": "部分验证；普通旧入口另查",
+      "evidence": "ISO21771-helical-root-record.md"
+    },
+    {
+      "id": "G007",
+      "module": "单齿轮几何",
+      "file": "RVReducerBasic/InvoluteSingleGearGeometry.cpp",
+      "line": 184,
+      "function": "CInvoluteGearTAN::CSingleInvoluteTAN::AuxiliaryFunctionForMaxProfileShift",
+      "implementation": "existing_definition",
+      "status": "部分验证；普通旧入口另查",
+      "evidence": "ISO21771-helical-root-record.md"
+    },
+    {
+      "id": "G008",
+      "module": "单齿轮几何",
+      "file": "RVReducerBasic/InvoluteSingleGearGeometry.cpp",
+      "line": 197,
+      "function": "CInvoluteGearTAN::CSingleInvoluteTAN::AuxiliaryFunctionForalphaByInvFunctionValue",
+      "implementation": "existing_definition",
+      "status": "部分验证；普通旧入口另查",
+      "evidence": "ISO21771-helical-root-record.md"
+    },
+    {
+      "id": "G009",
+      "module": "单齿轮几何",
+      "file": "RVReducerBasic/InvoluteSingleGearGeometry.cpp",
+      "line": 204,
+      "function": "CInvoluteGearTAN::CSingleInvoluteTAN::GetAlphaByInvFunctionValue",
+      "implementation": "existing_definition",
+      "status": "部分验证；普通旧入口另查",
+      "evidence": "ISO21771-helical-root-record.md"
+    },
+    {
+      "id": "G010",
+      "module": "单齿轮几何",
+      "file": "RVReducerBasic/InvoluteSingleGearGeometry.cpp",
+      "line": 223,
+      "function": "CInvoluteGearTAN::CSingleInvoluteTAN::DefineSingleGearGeometryZJ",
+      "implementation": "existing_definition",
+      "status": "部分验证；普通旧入口另查",
+      "evidence": "ISO21771-helical-root-record.md"
+    },
+    {
+      "id": "G011",
+      "module": "单齿轮几何",
+      "file": "RVReducerBasic/InvoluteSingleGearGeometry.cpp",
+      "line": 263,
+      "function": "CInvoluteGearTAN::CSingleInvoluteTAN::CalSingleGearBasicGeometryZJ",
+      "implementation": "existing_definition",
+      "status": "部分验证；普通旧入口另查",
+      "evidence": "ISO21771-helical-root-record.md"
+    },
+    {
+      "id": "G012",
+      "module": "单齿轮几何",
+      "file": "RVReducerBasic/InvoluteSingleGearGeometry.cpp",
+      "line": 353,
+      "function": "CInvoluteGearTAN::CSingleInvoluteTAN::CalEISingleData",
+      "implementation": "existing_definition",
+      "status": "部分验证；普通旧入口另查",
+      "evidence": "ISO21771-helical-root-record.md"
+    },
+    {
+      "id": "G013",
+      "module": "单齿轮几何",
+      "file": "RVReducerBasic/InvoluteSingleGearGeometry.cpp",
+      "line": 364,
+      "function": "CInvoluteGearTAN::CSingleInvoluteTAN::CalGearParad_FE",
+      "implementation": "existing_definition",
+      "status": "部分验证；普通旧入口另查",
+      "evidence": "ISO21771-helical-root-record.md"
+    },
+    {
+      "id": "G014",
+      "module": "单齿轮几何",
+      "file": "RVReducerBasic/InvoluteSingleGearGeometry.cpp",
+      "line": 381,
+      "function": "CInvoluteGearTAN::CSingleInvoluteTAN::CalGearParad_Ff",
+      "implementation": "existing_definition",
+      "status": "部分验证；普通旧入口另查",
+      "evidence": "ISO21771-helical-root-record.md"
+    },
+    {
+      "id": "G015",
+      "module": "ZJ齿轮副几何",
+      "file": "RVReducerBasic/InvoluteGearPairGeometryZJ.cpp",
+      "line": 73,
+      "function": "CInvoluteGearTAN::DefineGearPairGeometryZJ",
+      "implementation": "existing_definition",
+      "status": "部分验证；内齿分支待核",
+      "evidence": "ISO6336-contact-factor-change-record.md"
+    },
+    {
+      "id": "G016",
+      "module": "ZJ齿轮副几何",
+      "file": "RVReducerBasic/InvoluteGearPairGeometryZJ.cpp",
+      "line": 91,
+      "function": "CInvoluteGearTAN::DefineGearPairGeometryZJ",
+      "implementation": "existing_definition",
+      "status": "部分验证；内齿分支待核",
+      "evidence": "ISO6336-contact-factor-change-record.md"
+    },
+    {
+      "id": "G017",
+      "module": "ZJ齿轮副几何",
+      "file": "RVReducerBasic/InvoluteGearPairGeometryZJ.cpp",
+      "line": 97,
+      "function": "CInvoluteGearTAN::CalGearPairCommonGeomtryParaZJ",
+      "implementation": "existing_definition",
+      "status": "部分验证；内齿分支待核",
+      "evidence": "ISO6336-contact-factor-change-record.md"
+    },
+    {
+      "id": "G018",
+      "module": "ZJ齿轮副几何",
+      "file": "RVReducerBasic/InvoluteGearPairGeometryZJ.cpp",
+      "line": 210,
+      "function": "CInvoluteGearTAN::CalGearPairGeometryZJ",
+      "implementation": "existing_definition",
+      "status": "部分验证；内齿分支待核",
+      "evidence": "ISO6336-contact-factor-change-record.md"
+    },
+    {
+      "id": "G019",
+      "module": "ZJ齿轮副几何",
+      "file": "RVReducerBasic/InvoluteGearPairGeometryZJ.cpp",
+      "line": 235,
+      "function": "CInvoluteGearTAN::CalContactPathLengthZJ",
+      "implementation": "existing_definition",
+      "status": "部分验证；内齿分支待核",
+      "evidence": "ISO6336-contact-factor-change-record.md"
+    },
+    {
+      "id": "G020",
+      "module": "ZJ齿轮副几何",
+      "file": "RVReducerBasic/InvoluteGearPairGeometryZJ.cpp",
+      "line": 320,
+      "function": "CInvoluteGearTAN::CalGearTransmissionRatio",
+      "implementation": "existing_definition",
+      "status": "部分验证；内齿分支待核",
+      "evidence": "ISO6336-contact-factor-change-record.md"
+    },
+    {
+      "id": "G021",
+      "module": "ZJ齿轮副几何",
+      "file": "RVReducerBasic/InvoluteGearPairGeometryZJ.cpp",
+      "line": 333,
+      "function": "CInvoluteGearTAN::CalSurfaceCurvatureRadius",
+      "implementation": "existing_definition",
+      "status": "部分验证；内齿分支待核",
+      "evidence": "ISO6336-contact-factor-change-record.md"
+    },
+    {
+      "id": "L022",
+      "module": "普通旧齿轮副几何",
+      "file": "RVReducerBasic/InvoluteGearPairGeometry.cpp",
+      "line": 7,
+      "function": "CInvoluteGearTAN::DefineGearPairGeometry",
+      "implementation": "existing_definition",
+      "status": "待核验；不得套用ZJ结论",
+      "evidence": "ISO6336-existing-code-verification-workflow.md",
+      "verification_updates": [
+        {
+          "date": "2026-12-13",
+          "issue": "G03",
+          "status": "旧入口调用/布局已追踪；16名义零变位外齿基础几何通过，根部截断与优化重算待核",
+          "evidence": "ISO6336-existing-code-geometry-paths.md",
+          "source_commit": "d507424"
+        }
+      ]
+    },
+    {
+      "id": "L023",
+      "module": "普通旧齿轮副几何",
+      "file": "RVReducerBasic/InvoluteGearPairGeometry.cpp",
+      "line": 22,
+      "function": "CInvoluteGearTAN::DefineGearPairGeometry",
+      "implementation": "existing_definition",
+      "status": "待核验；不得套用ZJ结论",
+      "evidence": "ISO6336-existing-code-verification-workflow.md",
+      "verification_updates": [
+        {
+          "date": "2026-12-13",
+          "issue": "G03",
+          "status": "旧入口调用/布局已追踪；16名义零变位外齿基础几何通过，根部截断与优化重算待核",
+          "evidence": "ISO6336-existing-code-geometry-paths.md",
+          "source_commit": "d507424"
+        }
+      ]
+    },
+    {
+      "id": "L024",
+      "module": "普通旧齿轮副几何",
+      "file": "RVReducerBasic/InvoluteGearPairGeometry.cpp",
+      "line": 28,
+      "function": "CInvoluteGearTAN::CalGearPairCommonGeomtryPara",
+      "implementation": "existing_definition",
+      "status": "待核验；不得套用ZJ结论",
+      "evidence": "ISO6336-existing-code-verification-workflow.md"
+    },
+    {
+      "id": "L025",
+      "module": "普通旧齿轮副几何",
+      "file": "RVReducerBasic/InvoluteGearPairGeometry.cpp",
+      "line": 63,
+      "function": "CInvoluteGearTAN::CalContactPathLength",
+      "implementation": "existing_definition",
+      "status": "待核验；不得套用ZJ结论",
+      "evidence": "ISO6336-existing-code-verification-workflow.md",
+      "verification_updates": [
+        {
+          "date": "2026-12-13",
+          "issue": "G03",
+          "status": "旧入口调用/布局已追踪；16名义零变位外齿基础几何通过，根部截断与优化重算待核",
+          "evidence": "ISO6336-existing-code-geometry-paths.md",
+          "source_commit": "d507424"
+        },
+        {
+          "date": "2026-12-14",
+          "issue": "EC-12",
+          "status": "普通外齿给定根顶边界的108区间与端点通过，3差异修复；37契约通过，旧成形全域/内齿未验收",
+          "evidence": "ISO6336-existing-code-legacy-fix.md",
+          "source_commit": "3dac753"
+        }
+      ]
+    },
+    {
+      "id": "L026",
+      "module": "普通旧齿轮副几何",
+      "file": "RVReducerBasic/InvoluteGearPairGeometry.cpp",
+      "line": 126,
+      "function": "CInvoluteGearTAN::CalGearPairGeometry",
+      "implementation": "existing_definition",
+      "status": "待核验；不得套用ZJ结论",
+      "evidence": "ISO6336-existing-code-verification-workflow.md",
+      "verification_updates": [
+        {
+          "date": "2026-12-13",
+          "issue": "G03",
+          "status": "旧入口调用/布局已追踪；16名义零变位外齿基础几何通过，根部截断与优化重算待核",
+          "evidence": "ISO6336-existing-code-geometry-paths.md",
+          "source_commit": "d507424"
+        }
+      ]
+    },
+    {
+      "id": "L027",
+      "module": "普通旧齿轮副几何",
+      "file": "RVReducerBasic/InvoluteGearPairGeometry.cpp",
+      "line": 166,
+      "function": "CInvoluteGearTAN::CalCenterDistanceByProfileShift",
+      "implementation": "existing_definition",
+      "status": "待核验；不得套用ZJ结论",
+      "evidence": "ISO6336-existing-code-verification-workflow.md"
+    },
+    {
+      "id": "L028",
+      "module": "普通旧齿轮副几何",
+      "file": "RVReducerBasic/InvoluteGearPairGeometry.cpp",
+      "line": 180,
+      "function": "CInvoluteGearTAN::CalProfileShiftSumByCenterDistance",
+      "implementation": "existing_definition",
+      "status": "待核验；不得套用ZJ结论",
+      "evidence": "ISO6336-existing-code-verification-workflow.md"
+    },
+    {
+      "id": "I029",
+      "module": "材料/公差输入及力",
+      "file": "RVReducerBasic/InvoluteSingleGearProperties.cpp",
+      "line": 6,
+      "function": "CInvoluteGearTAN::CSingleInvoluteTAN::DefineMaterial",
+      "implementation": "existing_definition",
+      "status": "径向力等已修复；枚举/接口待核",
+      "evidence": "ISO6336-MethodB-change-record.md"
+    },
+    {
+      "id": "I030",
+      "module": "材料/公差输入及力",
+      "file": "RVReducerBasic/InvoluteSingleGearProperties.cpp",
+      "line": 30,
+      "function": "CInvoluteGearTAN::CSingleInvoluteTAN::DefineApplicationData",
+      "implementation": "existing_definition",
+      "status": "径向力等已修复；枚举/接口待核",
+      "evidence": "ISO6336-MethodB-change-record.md"
+    },
+    {
+      "id": "I031",
+      "module": "材料/公差输入及力",
+      "file": "RVReducerBasic/InvoluteSingleGearProperties.cpp",
+      "line": 42,
+      "function": "CInvoluteGearTAN::CSingleInvoluteTAN::DefineProfileTolerence",
+      "implementation": "existing_definition",
+      "status": "径向力等已修复；枚举/接口待核",
+      "evidence": "ISO6336-MethodB-change-record.md"
+    },
+    {
+      "id": "I032",
+      "module": "材料/公差输入及力",
+      "file": "RVReducerBasic/InvoluteSingleGearProperties.cpp",
+      "line": 51,
+      "function": "CInvoluteGearTAN::CSingleInvoluteTAN::DefineProfileTolerence",
+      "implementation": "existing_definition",
+      "status": "径向力等已修复；枚举/接口待核",
+      "evidence": "ISO6336-MethodB-change-record.md"
+    },
+    {
+      "id": "I033",
+      "module": "材料/公差输入及力",
+      "file": "RVReducerBasic/InvoluteSingleGearProperties.cpp",
+      "line": 69,
+      "function": "CInvoluteGearTAN::CSingleInvoluteTAN::DefineProfileTolerence",
+      "implementation": "existing_definition",
+      "status": "径向力等已修复；枚举/接口待核",
+      "evidence": "ISO6336-MethodB-change-record.md"
+    },
+    {
+      "id": "I034",
+      "module": "材料/公差输入及力",
+      "file": "RVReducerBasic/InvoluteSingleGearProperties.cpp",
+      "line": 81,
+      "function": "CInvoluteGearTAN::CSingleInvoluteTAN::CalDerivedTolerence",
+      "implementation": "existing_definition",
+      "status": "径向力等已修复；枚举/接口待核",
+      "evidence": "ISO6336-MethodB-change-record.md"
+    },
+    {
+      "id": "I035",
+      "module": "材料/公差输入及力",
+      "file": "RVReducerBasic/InvoluteSingleGearProperties.cpp",
+      "line": 87,
+      "function": "CInvoluteGearTAN::CSingleInvoluteTAN::CalEquivalentMass",
+      "implementation": "existing_definition",
+      "status": "径向力等已修复；枚举/接口待核",
+      "evidence": "ISO6336-MethodB-change-record.md"
+    },
+    {
+      "id": "I036",
+      "module": "材料/公差输入及力",
+      "file": "RVReducerBasic/InvoluteSingleGearProperties.cpp",
+      "line": 95,
+      "function": "CInvoluteGearTAN::CSingleInvoluteTAN::CalForce",
+      "implementation": "existing_definition",
+      "status": "已修复并验证：已记录径向力及载荷向量范围",
+      "evidence": "ISO6336-MethodB-change-record.md"
+    },
+    {
+      "id": "I037",
+      "module": "材料/公差输入及力",
+      "file": "RVReducerBasic/InvoluteSingleGearProperties.cpp",
+      "line": 104,
+      "function": "CInvoluteGearTAN::CSingleInvoluteTAN::DefineLocationPara",
+      "implementation": "existing_definition",
+      "status": "径向力等已修复；枚举/接口待核",
+      "evidence": "ISO6336-MethodB-change-record.md"
+    },
+    {
+      "id": "I038",
+      "module": "材料/公差输入及力",
+      "file": "RVReducerBasic/InvoluteSingleGearProperties.cpp",
+      "line": 111,
+      "function": "CInvoluteGearTAN::CSingleInvoluteTAN::DefineLocationPara",
+      "implementation": "existing_definition",
+      "status": "径向力等已修复；枚举/接口待核",
+      "evidence": "ISO6336-MethodB-change-record.md"
+    },
+    {
+      "id": "K039",
+      "module": "动载及载荷分布",
+      "file": "RVReducerBasic/InvoluteLoadFactors.cpp",
+      "line": 7,
+      "function": "CInvoluteGearTAN::CalDynamicFactorKV",
+      "implementation": "existing_definition",
+      "status": "部分分支验证；共振边界/偏差配对待核",
+      "evidence": "ISO6336-load-distribution-change-record.md"
+    },
+    {
+      "id": "K040",
+      "module": "动载及载荷分布",
+      "file": "RVReducerBasic/InvoluteLoadFactors.cpp",
+      "line": 149,
+      "function": "CInvoluteGearTAN::CalFaceLoadFactorsKHbetaKFbeta",
+      "implementation": "existing_definition",
+      "status": "部分分支验证；共振边界/偏差配对待核",
+      "evidence": "ISO6336-load-distribution-change-record.md"
+    },
+    {
+      "id": "K041",
+      "module": "动载及载荷分布",
+      "file": "RVReducerBasic/InvoluteLoadFactors.cpp",
+      "line": 263,
+      "function": "CInvoluteGearTAN::CalFaceLoadFactorsKHalphaKFalpha",
+      "implementation": "existing_definition",
+      "status": "部分分支验证；共振边界/偏差配对待核",
+      "evidence": "ISO6336-load-distribution-change-record.md"
+    },
+    {
+      "id": "K042",
+      "module": "动载及载荷分布",
+      "file": "RVReducerBasic/InvoluteLoadFactors.cpp",
+      "line": 306,
+      "function": "CInvoluteGearTAN::Calf_sh",
+      "implementation": "existing_definition",
+      "status": "部分分支验证；共振边界/偏差配对待核",
+      "evidence": "ISO6336-load-distribution-change-record.md"
+    },
+    {
+      "id": "H043",
+      "module": "接触强度因子",
+      "file": "RVReducerBasic/InvoluteContactFactors.cpp",
+      "line": 7,
+      "function": "CInvoluteGearTAN::CalZBAndZD",
+      "implementation": "existing_definition",
+      "status": "ZB/ZD和接触比部分验证；润滑/硬化等待核",
+      "evidence": "ISO6336-contact-factor-change-record.md",
+      "recheck_20261211": {
+        "issues": [
+          "NC-01",
+          "NC-09"
+        ],
+        "record": "ISO6336-existing-code-recheck.md",
+        "baseline": "8bf323b",
+        "note": "补充问题优先解释旧状态；本次仅更新资料，未修产品"
+      }
+    },
+    {
+      "id": "H044",
+      "module": "接触强度因子",
+      "file": "RVReducerBasic/InvoluteContactFactors.cpp",
+      "line": 72,
+      "function": "CInvoluteGearTAN::CalZXi",
+      "implementation": "existing_definition",
+      "status": "ZB/ZD和接触比部分验证；润滑/硬化等待核",
+      "evidence": "ISO6336-contact-factor-change-record.md"
+    },
+    {
+      "id": "H045",
+      "module": "接触强度因子",
+      "file": "RVReducerBasic/InvoluteContactFactors.cpp",
+      "line": 93,
+      "function": "CInvoluteGearTAN::CalZLZVZR",
+      "implementation": "existing_definition",
+      "status": "NC-04分母勘误/包含端点及ZL→Zv传递已修cf1f198；144因子/24公开输入范围通过，非完整接触许用链验收",
+      "evidence": "ISO6336-contact-factor-change-record.md",
+      "recheck_20261211": {
+        "issues": [
+          "NC-04"
+        ],
+        "record": "ISO6336-existing-code-recheck.md",
+        "baseline": "8bf323b",
+        "note": "补充问题优先解释旧状态；本次仅更新资料，未修产品"
+      },
+      "status_before_nc04": "ZB/ZD和接触比部分验证；润滑/硬化等待核",
+      "nc04_repair": {
+        "commit": "cf1f198",
+        "record": "ISO6336-existing-code-nc04.md",
+        "evidence": "ISO6336-existing-code-nc04-evidence.json"
+      }
+    },
+    {
+      "id": "H046",
+      "module": "接触强度因子",
+      "file": "RVReducerBasic/InvoluteContactFactors.cpp",
+      "line": 146,
+      "function": "CInvoluteGearTAN::CalZW",
+      "implementation": "existing_definition",
+      "status": "RC-17下限ea64aa8、NC-02小轮动态/静态误赋6cecff2已修，180组路由检查通过；NC-14转换/NC-15及NC-03双调质仍有已知错误，整体未验收",
+      "evidence": "ISO6336-contact-factor-change-record.md",
+      "recheck_20261211": {
+        "issues": [
+          "NC-02",
+          "NC-03",
+          "NC-14",
+          "NC-15",
+          "RC-17"
+        ],
+        "record": "ISO6336-existing-code-recheck.md",
+        "baseline": "8bf323b",
+        "note": "补充问题优先解释旧状态；本次仅更新资料，未修产品"
+      },
+      "status_before_zw_corrections": "ZB/ZD和接触比部分验证；润滑/硬化等待核",
+      "zw_repair": {
+        "commits": [
+          "ea64aa8",
+          "6cecff2"
+        ],
+        "record": "ISO6336-existing-code-zw.md",
+        "evidence": "ISO6336-existing-code-zw-evidence.json",
+        "remaining": [
+          "NC-14",
+          "NC-15",
+          "NC-03"
+        ]
+      },
+      "user_deferred": "2026-12-13：NC-14记录并暂缓，依赖转换的NC-15不启用，勿继续索取材料或修改转换"
+    },
+    {
+      "id": "F047",
+      "module": "弯曲/寿命/许用因子",
+      "file": "RVReducerBasic/InvoluteSingleGearStrength.cpp",
+      "line": 6,
+      "function": "CInvoluteGearTAN::CSingleInvoluteTAN::Get_y_alpha",
+      "implementation": "existing_definition",
+      "status": "YF求根/例1已验证；其他现有分支待核",
+      "evidence": "ISO6336-existing-code-verification-workflow.md"
+    },
+    {
+      "id": "F048",
+      "module": "弯曲/寿命/许用因子",
+      "file": "RVReducerBasic/InvoluteSingleGearStrength.cpp",
+      "line": 34,
+      "function": "CInvoluteGearTAN::CSingleInvoluteTAN::Get_y_beta",
+      "implementation": "existing_definition",
+      "status": "YF求根/例1已验证；其他现有分支待核",
+      "evidence": "ISO6336-existing-code-verification-workflow.md"
+    },
+    {
+      "id": "F049",
+      "module": "弯曲/寿命/许用因子",
+      "file": "RVReducerBasic/InvoluteSingleGearStrength.cpp",
+      "line": 60,
+      "function": "CInvoluteGearTAN::CSingleInvoluteTAN::get_x_beta",
+      "implementation": "existing_definition",
+      "status": "YF求根/例1已验证；其他现有分支待核",
+      "evidence": "ISO6336-existing-code-verification-workflow.md"
+    },
+    {
+      "id": "F050",
+      "module": "弯曲/寿命/许用因子",
+      "file": "RVReducerBasic/InvoluteSingleGearStrength.cpp",
+      "line": 79,
+      "function": "CInvoluteGearTAN::CSingleInvoluteTAN::Get_Z_NT",
+      "implementation": "existing_definition",
+      "status": "原表5图表路线616次节点/边界通过，保留长寿命.85选择；材料分类/啮合次数全契约未全验收",
+      "evidence": "ISO6336-existing-code-verification-workflow.md",
+      "status_before_contact_life": "已有实现；现有分支待系统核验（例1不是全域通过）",
+      "contact_life_evidence": "ISO6336-existing-code-contact-life.md"
+    },
+    {
+      "id": "F051",
+      "module": "弯曲/寿命/许用因子",
+      "file": "RVReducerBasic/InvoluteSingleGearStrength.cpp",
+      "line": 220,
+      "function": "CInvoluteGearTAN::CSingleInvoluteTAN::Get_YF",
+      "implementation": "existing_definition",
+      "status": "部分验证：求根/最小加工变位和例1；其他几何待核",
+      "evidence": "ISO6336-existing-code-verification-workflow.md",
+      "verification_updates": [
+        {
+          "date": "2026-12-13",
+          "issue": "EC-10",
+          "status": "外齿有效齿顶及所测YF/YS根部-应力链修复验证；内齿专用模型未实现/未验收",
+          "evidence": "ISO6336-existing-code-geometry-paths.md",
+          "source_commit": "d507424"
+        }
+      ]
+    },
+    {
+      "id": "F052",
+      "module": "弯曲/寿命/许用因子",
+      "file": "RVReducerBasic/InvoluteSingleGearStrength.cpp",
+      "line": 306,
+      "function": "CInvoluteGearTAN::CSingleInvoluteTAN::Get_YS",
+      "implementation": "existing_definition",
+      "status": "已有实现；现有分支待系统核验（例1不是全域通过）",
+      "evidence": "ISO6336-existing-code-verification-workflow.md",
+      "verification_updates": [
+        {
+          "date": "2026-12-13",
+          "issue": "EC-10",
+          "status": "外齿有效齿顶及所测YF/YS根部-应力链修复验证；内齿专用模型未实现/未验收",
+          "evidence": "ISO6336-existing-code-geometry-paths.md",
+          "source_commit": "d507424"
+        },
+        {
+          "date": "2026-12-13",
+          "issue": "EC-11",
+          "status": "合法YS所测值保持；越界/无效根部明确拒绝，已有应力/安全失败传播验证；专门界面及内齿模型未验收",
+          "evidence": "ISO6336-existing-code-ys-range.md",
+          "source_commit": "9cfd462"
+        }
+      ]
+    },
+    {
+      "id": "F053",
+      "module": "弯曲/寿命/许用因子",
+      "file": "RVReducerBasic/InvoluteSingleGearStrength.cpp",
+      "line": 324,
+      "function": "CInvoluteGearTAN::CSingleInvoluteTAN::Get_Ybeta",
+      "implementation": "existing_definition",
+      "status": "现有公式/分段边界已验证；beta>25需经验支持，非全工程验收",
+      "evidence": "ISO6336-existing-code-verification-workflow.md"
+    },
+    {
+      "id": "F054",
+      "module": "弯曲/寿命/许用因子",
+      "file": "RVReducerBasic/InvoluteSingleGearStrength.cpp",
+      "line": 332,
+      "function": "CInvoluteGearTAN::CSingleInvoluteTAN::Get_YB",
+      "implementation": "existing_definition",
+      "status": "合法外/内齿轮缘公式部分验证；内齿乘数已修；禁止薄轮缘范围未验收",
+      "evidence": "ISO6336-existing-code-verification-workflow.md"
+    },
+    {
+      "id": "F055",
+      "module": "弯曲/寿命/许用因子",
+      "file": "RVReducerBasic/InvoluteSingleGearStrength.cpp",
+      "line": 375,
+      "function": "CInvoluteGearTAN::CSingleInvoluteTAN::Get_YDT",
+      "implementation": "existing_definition",
+      "status": "单轮分段及两轮较差等级传递通过；实际修形/梯形载荷分布适用性未验收，用户决定保留折减（EC-03）",
+      "evidence": "ISO6336-existing-code-round1.md EC-03至EC-07；ec03_dec11/证据",
+      "recheck_20261211": {
+        "issues": [
+          "NC-16"
+        ],
+        "record": "ISO6336-existing-code-recheck.md",
+        "baseline": "8bf323b",
+        "note": "补充问题优先解释旧状态；本次仅更新资料，未修产品"
+      }
+    },
+    {
+      "id": "F056",
+      "module": "弯曲/寿命/许用因子",
+      "file": "RVReducerBasic/InvoluteSingleGearStrength.cpp",
+      "line": 401,
+      "function": "CInvoluteGearTAN::CSingleInvoluteTAN::Get_YdeltarefT",
+      "implementation": "existing_definition",
+      "status": "表4离散强度且sigma_s=sigma_02的810组合范围通过；中间强度/不同字段待核",
+      "evidence": "ISO6336-existing-code-round1.md EC-03至EC-07；ec03_dec11/证据",
+      "verification_updates": [
+        {
+          "date": "2026-12-14",
+          "issue": "EC-13",
+          "source_commit": "657fb14",
+          "status": "既有式79分支改读sigma02，144受控及36公开范围通过；表4中间强度与St曲线分类未验收",
+          "evidence": "ISO6336-existing-code-notch-proof.md"
+        }
+      ]
+    },
+    {
+      "id": "F057",
+      "module": "弯曲/寿命/许用因子",
+      "file": "RVReducerBasic/InvoluteSingleGearStrength.cpp",
+      "line": 494,
+      "function": "CInvoluteGearTAN::CSingleInvoluteTAN::Get_YRrefT",
+      "implementation": "existing_definition",
+      "status": "既有合法因子分支独立复算通过；EC-04/05/06已修；有限寿命许用整链及超范围输入未验收",
+      "evidence": "ISO6336-existing-code-round1.md EC-03至EC-07；ec03_dec11/证据",
+      "verification_updates": [
+        {
+          "date": "2026-12-14",
+          "issue": "EC-14",
+          "source_commit": "559d48e",
+          "status": "112合法/84拒绝、18公开范围通过；静态取1保持，齿根Ra/Rz近似及表面缺陷前提未验收",
+          "evidence": "ISO6336-existing-code-surface-range.md"
+        }
+      ]
+    },
+    {
+      "id": "F058",
+      "module": "弯曲/寿命/许用因子",
+      "file": "RVReducerBasic/InvoluteSingleGearStrength.cpp",
+      "line": 535,
+      "function": "CInvoluteGearTAN::CSingleInvoluteTAN::Get_YX",
+      "implementation": "existing_definition",
+      "status": "既有合法因子分支独立复算通过；EC-04/05/06已修；有限寿命许用整链及超范围输入未验收",
+      "evidence": "ISO6336-existing-code-round1.md EC-03至EC-07；ec03_dec11/证据"
+    },
+    {
+      "id": "F059",
+      "module": "弯曲/寿命/许用因子",
+      "file": "RVReducerBasic/InvoluteSingleGearStrength.cpp",
+      "line": 586,
+      "function": "CInvoluteGearTAN::CSingleInvoluteTAN::Get_YNT",
+      "implementation": "existing_definition",
+      "status": "既有合法因子分支独立复算通过；EC-04/05/06已修；有限寿命许用整链及超范围输入未验收",
+      "evidence": "ISO6336-existing-code-round1.md EC-03至EC-07；ec03_dec11/证据"
+    },
+    {
+      "id": "F060",
+      "module": "弯曲/寿命/许用因子",
+      "file": "RVReducerBasic/InvoluteSingleGearStrength.cpp",
+      "line": 713,
+      "function": "CInvoluteGearTAN::CSingleInvoluteTAN::CalBendingStress",
+      "implementation": "existing_definition",
+      "status": "YF求根/例1已验证；其他现有分支待核",
+      "evidence": "ISO6336-existing-code-verification-workflow.md",
+      "verification_updates": [
+        {
+          "date": "2026-12-13",
+          "issue": "EC-11",
+          "status": "合法YS所测值保持；越界/无效根部明确拒绝，已有应力/安全失败传播验证；专门界面及内齿模型未验收",
+          "evidence": "ISO6336-existing-code-ys-range.md",
+          "source_commit": "9cfd462"
+        }
+      ]
+    },
+    {
+      "id": "F061",
+      "module": "弯曲/寿命/许用因子",
+      "file": "RVReducerBasic/InvoluteSingleGearStrength.cpp",
+      "line": 727,
+      "function": "CInvoluteGearTAN::CSingleInvoluteTAN::CalSafetyCoef",
+      "implementation": "existing_definition",
+      "status": "EC-08有限寿命完整端点组合9ee3df7已修；4256受控/24公开输入范围通过，参考与静态/长寿命保持；材料输入/超范围条件未全验收",
+      "evidence": "ISO6336-existing-code-round1.md EC-03至EC-07；ec03_dec11/证据",
+      "status_before_finite_life": "参考寿命/静态系数定义独立复算通过，EC-07已修；有限寿命组合仍待核",
+      "finite_life_repair": {
+        "commit": "9ee3df7",
+        "record": "ISO6336-existing-code-finite-life.md",
+        "evidence": "ISO6336-existing-code-finite-life-evidence.json"
+      }
+    },
+    {
+      "id": "F062",
+      "module": "弯曲/寿命/许用因子",
+      "file": "RVReducerBasic/InvoluteSingleGearStrength.cpp",
+      "line": 741,
+      "function": "CInvoluteGearTAN::CSingleInvoluteTAN::AuxiliaryFunctionForthetaInYF",
+      "implementation": "existing_definition",
+      "status": "YF求根/例1已验证；其他现有分支待核",
+      "evidence": "ISO6336-existing-code-verification-workflow.md"
+    },
+    {
+      "id": "A063",
+      "module": "推荐/优化关联算法",
+      "file": "RVReducerBasic/InvoluteGeometryRecommendation.cpp",
+      "line": 6,
+      "function": "CInvoluteGearTAN::OptimizeProfileShiftToEqualLife",
+      "implementation": "existing_definition",
+      "status": "关联范围；单列待核",
+      "evidence": "ISO6336-existing-code-verification-workflow.md"
+    },
+    {
+      "id": "A064",
+      "module": "推荐/优化关联算法",
+      "file": "RVReducerBasic/InvoluteGeometryRecommendation.cpp",
+      "line": 81,
+      "function": "CInvoluteGearTAN::RecommondMainGeometryParaByContact",
+      "implementation": "existing_definition",
+      "status": "关联范围；单列待核",
+      "evidence": "ISO6336-existing-code-verification-workflow.md"
+    },
+    {
+      "id": "A065",
+      "module": "推荐/优化关联算法",
+      "file": "RVReducerBasic/InvoluteGeometryRecommendation.cpp",
+      "line": 202,
+      "function": "CInvoluteGearTAN::SetGeometryParaByMnAndDefaultPara",
+      "implementation": "existing_definition",
+      "status": "关联范围；单列待核",
+      "evidence": "ISO6336-existing-code-verification-workflow.md"
+    },
+    {
+      "id": "A066",
+      "module": "推荐/优化关联算法",
+      "file": "RVReducerBasic/InvoluteGeometryRecommendation.cpp",
+      "line": 227,
+      "function": "CInvoluteGearTAN::OptimizeGearTooth",
+      "implementation": "existing_definition",
+      "status": "关联范围；单列待核",
+      "evidence": "ISO6336-existing-code-verification-workflow.md"
+    },
+    {
+      "id": "A067",
+      "module": "推荐/优化关联算法",
+      "file": "RVReducerBasic/InvoluteGeometryRecommendation.cpp",
+      "line": 243,
+      "function": "CInvoluteGearTAN::AuxiliaryFunctionForOptimizeProfileShiftByBending",
+      "implementation": "existing_definition",
+      "status": "关联范围；单列待核",
+      "evidence": "ISO6336-existing-code-verification-workflow.md"
+    },
+    {
+      "id": "A068",
+      "module": "推荐/优化关联算法",
+      "file": "RVReducerBasic/InvoluteGeometryRecommendation.cpp",
+      "line": 255,
+      "function": "CInvoluteGearTAN::AuxiliaryFunctionForOptimizeProfileShiftByContact",
+      "implementation": "existing_definition",
+      "status": "关联范围；单列待核",
+      "evidence": "ISO6336-existing-code-verification-workflow.md"
+    },
+    {
+      "id": "C069",
+      "module": "齿轮计算组合链",
+      "file": "RVReducerBasic/TANInvoluteGear.cpp",
+      "line": 38,
+      "function": "CInvoluteGearTAN::DefineLoadPara",
+      "implementation": "existing_definition",
+      "status": "部分验证；许用值/安全系数全链待核",
+      "evidence": "ISO6336-existing-code-verification-workflow.md"
+    },
+    {
+      "id": "C070",
+      "module": "齿轮计算组合链",
+      "file": "RVReducerBasic/TANInvoluteGear.cpp",
+      "line": 68,
+      "function": "CInvoluteGearTAN::DefineLoadPara",
+      "implementation": "existing_definition",
+      "status": "部分验证；许用值/安全系数全链待核",
+      "evidence": "ISO6336-existing-code-verification-workflow.md"
+    },
+    {
+      "id": "C071",
+      "module": "齿轮计算组合链",
+      "file": "RVReducerBasic/TANInvoluteGear.cpp",
+      "line": 74,
+      "function": "CInvoluteGearTAN::DefineGearPairMaterial",
+      "implementation": "existing_definition",
+      "status": "部分验证；许用值/安全系数全链待核",
+      "evidence": "ISO6336-existing-code-verification-workflow.md"
+    },
+    {
+      "id": "C072",
+      "module": "齿轮计算组合链",
+      "file": "RVReducerBasic/TANInvoluteGear.cpp",
+      "line": 80,
+      "function": "CInvoluteGearTAN::DefineGearPairApplicationData",
+      "implementation": "existing_definition",
+      "status": "部分验证；许用值/安全系数全链待核",
+      "evidence": "ISO6336-existing-code-verification-workflow.md"
+    },
+    {
+      "id": "C073",
+      "module": "齿轮计算组合链",
+      "file": "RVReducerBasic/TANInvoluteGear.cpp",
+      "line": 94,
+      "function": "CInvoluteGearTAN::DefineGearPairTolerance",
+      "implementation": "existing_definition",
+      "status": "部分验证；许用值/安全系数全链待核",
+      "evidence": "ISO6336-existing-code-verification-workflow.md"
+    },
+    {
+      "id": "C074",
+      "module": "齿轮计算组合链",
+      "file": "RVReducerBasic/TANInvoluteGear.cpp",
+      "line": 100,
+      "function": "CInvoluteGearTAN::DefineGearPairAssembleData",
+      "implementation": "existing_definition",
+      "status": "部分验证；许用值/安全系数全链待核",
+      "evidence": "ISO6336-existing-code-verification-workflow.md"
+    },
+    {
+      "id": "C075",
+      "module": "齿轮计算组合链",
+      "file": "RVReducerBasic/TANInvoluteGear.cpp",
+      "line": 109,
+      "function": "CInvoluteGearTAN::CalBasicFactors",
+      "implementation": "existing_definition",
+      "status": "NC-08内齿刚度1/zn2极限已修2fd191a，22项刚度代数/观测检查通过；实际zn不变，内齿完整几何/强度输出仍含非有限项，整链未验收",
+      "evidence": "ISO6336-existing-code-verification-workflow.md",
+      "recheck_20261211": {
+        "issues": [
+          "NC-06",
+          "NC-08"
+        ],
+        "record": "ISO6336-existing-code-recheck.md",
+        "baseline": "8bf323b",
+        "note": "补充问题优先解释旧状态；本次仅更新资料，未修产品"
+      },
+      "status_before_nc08": "部分验证；许用值/安全系数全链待核",
+      "nc08_repair": {
+        "commit": "2fd191a",
+        "record": "ISO6336-existing-code-nc08.md",
+        "evidence": "ISO6336-existing-code-nc08-evidence.json"
+      }
+    },
+    {
+      "id": "C076",
+      "module": "齿轮计算组合链",
+      "file": "RVReducerBasic/TANInvoluteGear.cpp",
+      "line": 154,
+      "function": "CInvoluteGearTAN::CalSurfaceDurability",
+      "implementation": "existing_definition",
+      "status": "EC-09完整接触许用寿命组合b6b6f67已修，3136受控/64公开输入及安全映射范围通过；上游因子/异材料硬度路径/内齿整链未全验收",
+      "evidence": "ISO6336-existing-code-verification-workflow.md",
+      "status_before_contact_life": "部分验证；许用值/安全系数全链待核",
+      "contact_life_repair": {
+        "commit": "b6b6f67",
+        "record": "ISO6336-existing-code-contact-life.md",
+        "evidence": "ISO6336-existing-code-contact-life-evidence.json"
+      }
+    },
+    {
+      "id": "C077",
+      "module": "齿轮计算组合链",
+      "file": "RVReducerBasic/TANInvoluteGear.cpp",
+      "line": 195,
+      "function": "CInvoluteGearTAN::CalToothBendingStrength",
+      "implementation": "existing_definition",
+      "status": "部分验证；许用值/安全系数全链待核",
+      "evidence": "ISO6336-existing-code-verification-workflow.md"
+    },
+    {
+      "id": "C078",
+      "module": "齿轮计算组合链",
+      "file": "RVReducerBasic/TANInvoluteGear.cpp",
+      "line": 220,
+      "function": "CInvoluteGearTAN::InterfaceCalGeometryAndStrength",
+      "implementation": "existing_definition",
+      "status": "部分验证；许用值/安全系数全链待核",
+      "evidence": "ISO6336-existing-code-verification-workflow.md"
+    },
+    {
+      "id": "C079",
+      "module": "齿轮计算组合链",
+      "file": "RVReducerBasic/TANInvoluteGear.cpp",
+      "line": 232,
+      "function": "CInvoluteGearTAN::CalForceVectorByRotAng",
+      "implementation": "existing_definition",
+      "status": "部分验证；许用值/安全系数全链待核",
+      "evidence": "ISO6336-existing-code-verification-workflow.md"
+    },
+    {
+      "id": "I080",
+      "module": "公开接口及映射",
+      "file": "RVReducerBasic/InterfaceForCSharp.cpp",
+      "line": 152,
+      "function": "CalInvGearStress2",
+      "implementation": "existing_definition",
+      "status": "部分输入/输出已验证；剩余映射待核",
+      "evidence": "ISO21771-helical-root-record.md"
+    },
+    {
+      "id": "I081",
+      "module": "公开接口及映射",
+      "file": "RVReducerBasic/InterfaceForCSharp.cpp",
+      "line": 463,
+      "function": "CalGeometry",
+      "implementation": "existing_definition",
+      "status": "部分输入/输出已验证；剩余映射待核",
+      "evidence": "ISO21771-helical-root-record.md"
+    },
+    {
+      "id": "I082",
+      "module": "公开接口及映射",
+      "file": "RVReducerBasic/InterfaceForCSharp.cpp",
+      "line": 703,
+      "function": "ConvertInputDataToInvObj",
+      "implementation": "existing_definition",
+      "status": "部分输入/输出已验证；剩余映射待核",
+      "evidence": "ISO21771-helical-root-record.md",
+      "recheck_20261211": {
+        "issues": [
+          "NC-12",
+          "NC-13"
+        ],
+        "record": "ISO6336-existing-code-recheck.md",
+        "baseline": "8bf323b",
+        "note": "补充问题优先解释旧状态；本次仅更新资料，未修产品"
+      }
+    },
+    {
+      "id": "I083",
+      "module": "公开接口及映射",
+      "file": "RVReducerBasic/InterfaceForCSharp.cpp",
+      "line": 84,
+      "function": "GetInvGearGeometryStatus",
+      "implementation": "added_during_audit",
+      "status": "追加实现单列复核",
+      "evidence": "ISO21771-helical-root-record.md"
+    },
+    {
+      "id": "I084",
+      "module": "公开接口及映射",
+      "file": "RVReducerBasic/InterfaceForCSharp.cpp",
+      "line": 104,
+      "function": "CalInvGearManufacturingCorners",
+      "implementation": "added_during_audit",
+      "status": "追加实现单列复核",
+      "evidence": "ISO21771-helical-root-record.md"
+    }
+  ],
+  "added_helpers": [
+    {
+      "item": "齿条刀真实根切求交",
+      "file": "RVReducerBasic/InvoluteSingleGearGeometry.cpp",
+      "function": "RackUndercutRootDiameter",
+      "status": "追加实现；有独立几何证据；停止扩展",
+      "evidence": "ISO21771-helical-root-record.md"
+    }
+  ],
+  "binaries": [
+    {
+      "path": "D:\\Workspace\\softdevelop\\RV\\BasicCal\\RVReducerBasic - OptimizationTest\\RVReducerDesignApp\\bin\\Debug\\net8.0-windows\\RVReducerBasic.dll",
+      "sha256": "a6d04e1a7c5906eae29b4f068fb26659fd63977b350f8addd3abbed5e92ab18a"
+    },
+    {
+      "path": "D:\\Workspace\\softdevelop\\RV\\BasicCal\\RVReducerBasic - OptimizationTest\\RVReducerDesignApp\\bin\\Debug\\net8.0-windows\\RVReducerDesignApp.dll",
+      "sha256": "aecfe0c0553e98f3b6ba888e8b08272b297cc9001ea9c3671d8e3c8382006f04"
+    }
+  ],
+  "recheck_revision": {
+    "record": "ISO6336-existing-code-recheck.md",
+    "evidence": "ISO6336-existing-code-recheck-evidence.json",
+    "product_source_head_unchanged": "8bf323b",
+    "scope": "documentation only; preserve prior tested ranges; new issues remain open"
+  },
+  "latest_product_source": "559d48e",
+  "installed_native_sha256": "0c143f75452e35f04a4da42bcc853d7d46d084dc7e1702a2de97491974f3280c",
+  "user_deferred_issues": {
+    "NC-14": "2026-12-13 用户明确先记录、暂时不处理；不自行恢复"
+  },
+  "current_state_matrix": "ISO6336-current-acceptance-matrix-2026-12-14.json",
+  "current_issue_states": {
+    "NC-01": "缺项/适用性未验收",
+    "NC-02": "所测局部已修",
+    "NC-03": "暂缓联动/潜伏错误",
+    "NC-04": "所测局部已修",
+    "NC-05": "待依据",
+    "NC-06": "缺项/适用性未验收",
+    "NC-07": "可选方法未提供",
+    "NC-08": "所测局部已修",
+    "NC-09": "缺项/适用性未验收",
+    "NC-10": "可选方法未提供",
+    "NC-11": "待依据",
+    "NC-12": "所测局部已修",
+    "NC-13": "所测局部已修",
+    "NC-14": "暂缓联动/潜伏错误",
+    "NC-15": "暂缓联动/潜伏错误",
+    "NC-16": "用户保留/前提未验收",
+    "RC-17": "所测局部已修"
+  },
+  "next_verification_work": "Q01: unequal face widths / existing effective-width and bending load transfer"
+}

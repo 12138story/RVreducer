@@ -33,7 +33,7 @@ void CInvoluteGearTAN::CalZBAndZD()
 		}
 		else //斜齿轮
 		{
-			//只有Xi_alpha >1的情况，当Xi_alpha >2时 计算个偏保守
+			// Section 6.3 is verified only for 1 < Xi_alpha <= 2; higher ratios require 6.4 analysis.
 			if (Xi_beta >= 1.0)
 			{
 				Z_B = sqrt(f_ZCa);
@@ -94,9 +94,10 @@ void CInvoluteGearTAN::CalZLZVZR()
 {
 	//ZL计算
 	double C_ZL;
-	if (850.0 < sigma_Hlim && sigma_Hlim < 1200.0)
+	// ISO 6336-2:2019 (2020-11 corrected), (43): decimal sign removed.
+	if (850.0 <= sigma_Hlim && sigma_Hlim <= 1200.0)
 	{
-		C_ZL = sigma_Hlim / 437.5 + 0.6357;
+		C_ZL = sigma_Hlim / 4375.0 + 0.6357;
 	}
 	else if (sigma_Hlim < 850.0)
 	{
@@ -182,9 +183,11 @@ void CInvoluteGearTAN::CalZW()
 				Z_W = 1.2*pow(3.0 / R_zHForZW, 0.15);
 				Z_WStatic = 1.05;
 			}
-			mPinion.Z_W = Z_W;
+			// ISO 6336-2:2019, 13.3.1.1: final work hardening factor is at least 1.
+			Z_W = max(1.0, Z_W);
+			// 13.1: harder pinion keeps its initialized factor of 1.
 			mGear.Z_W = Z_W;
-			mPinion.Z_WStatic = Z_WStatic;
+			// 13.1: harder pinion keeps its initialized factor of 1.
 			mGear.Z_WStatic = Z_WStatic;
 		}
 		else if (mGear.MaterialType == SteelGGGperl || mGear.MaterialType == SteelGGGbai || mGear.MaterialType == SteelGGGferr || mGear.MaterialType == SteelGTSperl)//此刻ZW仅用于大轮,大轮为球墨铸铁
@@ -204,14 +207,16 @@ void CInvoluteGearTAN::CalZW()
 			Z_WStatic = 1.0;
 			mGear.Z_W = Z_W;
 		}
+	}
 	else if ((mPinion.MaterialType == SteelV || mPinion.MaterialType == SteelVCast || mPinion.MaterialType == SteelNVnitr || mPinion.MaterialType == SteelNVnitrcar)&& ISGearThroughHarden)//小轮完全硬化,大轮也完全硬化)
 	{
 		double TempHB1= (mPinion.CaseHardness - 32.25) / 0.098;
 		double TempHB2 = (mGear.CaseHardness - 32.25) / 0.098;
-		double HB1HB2 = TempHB2 / TempHB1;
+		double HB1HB2 = TempHB1 / TempHB2;
+		const double uForZW = min(u, 20.0);
 		if (HB1HB2>1.7)
 		{
-			Z_W = 1.0 + 0.00698*(u - 1.0);
+			Z_W = 1.0 + 0.00698*(uForZW - 1.0);
 		}
 		else if (HB1HB2<1.2)
 		{
@@ -220,13 +225,9 @@ void CInvoluteGearTAN::CalZW()
 		else
 		{
 			double TempA = 0.00898*HB1HB2 - 0.00829;
-			Z_W = 1.0 + TempA * (u - 1.0);
+			Z_W = 1.0 + TempA * (uForZW - 1.0);
 		}
 		Z_WStatic = 1.0;
 		mGear.Z_W = Z_W;
 	}
-
-	}
-
-
 }

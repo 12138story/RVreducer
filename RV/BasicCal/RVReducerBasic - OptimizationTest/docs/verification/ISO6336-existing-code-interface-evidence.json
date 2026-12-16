@@ -1,0 +1,83 @@
+{
+  "date": "2026-12-14",
+  "baseline": "34358c3",
+  "contract_commit": "b7c5a05",
+  "product_source_unchanged": "3dac753",
+  "native_changed": false,
+  "managed_changed": false,
+  "scope": "NC12/13 angle/index contract only; not full interface/strength acceptance",
+  "files": [
+    {
+      "path": "D:\\Workspace\\iso6336_review\\interface_dec14\\cases.json",
+      "sha256": "36e6eaf5264128139733bf1d2b075d03ad718d27aeca5e2f8f5de4f412451914"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\interface_dec14\\deployment.json",
+      "sha256": "8a40d7ad0a59066ac7c89d6180268710058af7345f91807bfe9228c5d810d38f"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\interface_dec14\\exploratory-cases.json",
+      "sha256": "705458a4a53188f305c1dd4ad7997279f63103ae4f2539a2731530bbe2c33e48"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\interface_dec14\\input-preservation.json",
+      "sha256": "0ba3433d23143bbb1a9f75f746fd387d6f15b2221f6c102fcb472a8820c86f89"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\interface_dec14\\installed.json",
+      "sha256": "c79c4091d6b298494a6114fbfd06728594ff334efe5145f6388b388a146ce96f"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\interface_dec14\\verified.json",
+      "sha256": "c79c4091d6b298494a6114fbfd06728594ff334efe5145f6388b388a146ce96f"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\interface_dec14\\build.log",
+      "sha256": "cdcdae90df921446750b9bd765ce677041b53450a36ef89a9f564910740fa98b"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\interface_dec14\\input_preservation.py",
+      "sha256": "6161f4bc3920384ef6b2df841666bd1aeb2f3f7f3d9ae5babf6bd0673ab0cb44"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\interface_dec14\\original-app-backup\\interface-registry.json",
+      "sha256": "dd4656b7b269532d7a51ff0150f4f6b8d37c9658186108f681051d7c401fd310"
+    },
+    {
+      "path": "D:\\Workspace\\softdevelop\\RV\\BasicCal\\RVReducerBasic - OptimizationTest\\RvCalc\\interface-registry.json",
+      "sha256": "256907e9275c1ccd165c06e5606bd66ac027718997309d75ba89d20805d1a520"
+    },
+    {
+      "path": "D:\\Workspace\\softdevelop\\RV\\BasicCal\\RVReducerBasic - OptimizationTest\\RvCalc\\RvCalcRunner.cs",
+      "sha256": "3899b6852778b5e7cc1e3754129e20f2f74eb8c185e2643a138d440fc42ea9c9"
+    },
+    {
+      "path": "D:\\Workspace\\softdevelop\\RV\\BasicCal\\RVReducerBasic - OptimizationTest\\RvCalc\\InvGearInput.cs",
+      "sha256": "b5024acc08c34a48a5b555a75c9541b3ac3530e20470f87b5da39a5a51cb72f3"
+    },
+    {
+      "path": "D:\\Workspace\\softdevelop\\RV\\BasicCal\\RVReducerBasic - OptimizationTest\\tests\\ISO6336InterfaceContract\\Program.cs",
+      "sha256": "17fc5e1967ef765877f7ecadb91e6e86f48da4d190570e569a5f56f872fcdb62"
+    },
+    {
+      "path": "D:\\Workspace\\softdevelop\\RV\\BasicCal\\RVReducerBasic - OptimizationTest\\tests\\ISO6336InterfaceContract\\ISO6336InterfaceContract.csproj",
+      "sha256": "b540c4134ec7153931dcc5862c90813f3267f7dd987dfb6927a505338b6c8352"
+    },
+    {
+      "path": "D:\\Workspace\\softdevelop\\RV\\BasicCal\\RVReducerBasic - OptimizationTest\\RVReducerBasic\\InterfaceForCSharp.cpp",
+      "sha256": "292a779918da82ede7a6820c561d5d94a501c78279a365fffb2769501105a1fa"
+    },
+    {
+      "path": "D:\\Workspace\\softdevelop\\RV\\BasicCal\\RVReducerBasic - OptimizationTest\\RVReducerDesignApp\\bin\\Debug\\net8.0-windows\\RvCalc\\interface-registry.json",
+      "sha256": "256907e9275c1ccd165c06e5606bd66ac027718997309d75ba89d20805d1a520"
+    },
+    {
+      "path": "D:\\Workspace\\softdevelop\\RV\\BasicCal\\RVReducerBasic - OptimizationTest\\RVReducerDesignApp\\bin\\Debug\\net8.0-windows\\RVReducerBasic.dll",
+      "sha256": "7652cb533b68606c90fa7eed94ae640aeeecf79017dd0484a5ad76d2f6ed9d9c"
+    },
+    {
+      "path": "D:\\Workspace\\softdevelop\\RV\\BasicCal\\RVReducerBasic - OptimizationTest\\RVReducerDesignApp\\bin\\Debug\\net8.0-windows\\RVReducerDesignApp.dll",
+      "sha256": "aecfe0c0553e98f3b6ba888e8b08272b297cc9001ea9c3671d8e3c8382006f04"
+    }
+  ]
+}

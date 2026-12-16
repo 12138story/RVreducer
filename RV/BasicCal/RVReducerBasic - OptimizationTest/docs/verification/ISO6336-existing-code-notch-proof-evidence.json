@@ -1,0 +1,146 @@
+{
+  "date": "2026-12-14",
+  "baseline": "c248306",
+  "product_source": "657fb14",
+  "issue": "EC-13",
+  "scope": "existing equation79 proof-stress field only; table4 interpolation and St classification unaccepted",
+  "status": "installed_and_verified",
+  "files": [
+    {
+      "path": "D:\\Workspace\\iso6336_review\\notch_fields_dec14\\after.json",
+      "sha256": "ee26027d4d966d55b1314343f18f256cf7d169302030385be712974d7a46df94"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\notch_fields_dec14\\anchors.json",
+      "sha256": "a0032fd9e8959df6e63e05f20b28eba31e4d63090f13091a4f670233798b8113"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\notch_fields_dec14\\before.json",
+      "sha256": "fe99d98210d8b6997500e430469bd44a548df6a521ea4cf1bb9c1429a5f01d40"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\notch_fields_dec14\\deployment-pending.json",
+      "sha256": "289b7b96de8ce7e29986b58d80a863b12644cb2720f356a61b35808cb5b60832"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\notch_fields_dec14\\deployment.json",
+      "sha256": "40b6ee14cc22141f8f2536a0f6495ce8de86020db7391706128279c7da0e3278"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\notch_fields_dec14\\effective-tip.json",
+      "sha256": "89bdcf8fae2ba6d3cd0d5d8c4e7354db6ac138fc6ce20b2b84d3db78e46c29dc"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\notch_fields_dec14\\finite-life.json",
+      "sha256": "0956845e33a5d0afe3c06d6a4bba22de9f834836ffdfc53d363e06777cee2c27"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\notch_fields_dec14\\installed.json",
+      "sha256": "ee26027d4d966d55b1314343f18f256cf7d169302030385be712974d7a46df94"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\notch_fields_dec14\\test-results.json",
+      "sha256": "01dee2779fb1fa2b0d27748409857f6c8ba80577a78af409f0451f32c1ac4b8b"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\notch_fields_dec14\\build-observer.log",
+      "sha256": "4b4f4193ee7d0bd104e7a9ad3428572664c48d62a0a0f05ebd1e28d06c23bac6"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\notch_fields_dec14\\build-product.log",
+      "sha256": "70c4619aa43edda089bc80e2afd3cb74f7f0176770db46de97e92ad72a6f8c51"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\notch_fields_dec14\\effective-tip.log",
+      "sha256": "3202e1b66e6cbd8b22a74dc7bd3329f7ddcca6f54f745764dfcb599c9c443f12"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\notch_fields_dec14\\example1-installed.log",
+      "sha256": "3794db68cb394c4f9f36a921006407b7e90df1ae86b38ff15fb4f7744ed7a99e"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\notch_fields_dec14\\example1.log",
+      "sha256": "3794db68cb394c4f9f36a921006407b7e90df1ae86b38ff15fb4f7744ed7a99e"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\notch_fields_dec14\\finite-life.log",
+      "sha256": "35ac7bab9eb09ba7a6560723e2ec2265a76b6b519614972a066883402f440699"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\notch_fields_dec14\\notch-anchors.log",
+      "sha256": "16c794bb520785ef167c52b6eb586fd8f0cbee264f3e963d7c895846ea31f9d7"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\notch_fields_dec14\\proof-after.log",
+      "sha256": "cf65a0adbbb6970b0d919787cf7bb74ad33a902b48a0060239379909fcacda21"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\notch_fields_dec14\\notch-41.png",
+      "sha256": "5de23b83a916b7e42dec05b76a484a3cc99b9b622b9060cd2fb9cdf788d6fab5"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\notch_fields_dec14\\notch-42.png",
+      "sha256": "d93d23f86e01c4b851e4fe093cb96144b53cd44201cdd3996889c870474621a8"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\notch_fields_dec14\\source-before.cpp",
+      "sha256": "0dd32dd522a86bbc77def10a8e6e380abacf19448fff79a3109d8e9a9675129b"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\notch_fields_dec14\\build.py",
+      "sha256": "e03f56ff7642c2c6a4eab0ab7e3a50a5b8795cd396255c96540788951f394a05"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\notch_fields_dec14\\deploy.py",
+      "sha256": "61d120edca0d85577c5a8d358a137962c2e721a485194843294777b2bb96cbe3"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\notch_fields_dec14\\verify.py",
+      "sha256": "5339a6f227bf63794885f26652779c1bb0dd57c523f4f5c1d2163418712d2700"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\notch_fields_dec14\\ExistingCodeProbe-before.dll",
+      "sha256": "75967ad5dce87140e0e34587316ff0e15a42787bd4c1d09cc6770436f4bafee5"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\notch_fields_dec14\\probe\\RVReducerDesignApp\\bin\\Debug\\net8.0-windows\\ExistingCodeProbe.dll",
+      "sha256": "d85e353b153738984c5d0e2b57a3c185b92815ed93e720fb9de5bbe64bc2bcf7"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\notch_fields_dec14\\original-app-backup\\RVReducerBasic.dll",
+      "sha256": "7652cb533b68606c90fa7eed94ae640aeeecf79017dd0484a5ad76d2f6ed9d9c"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\notch_fields_dec14\\original-app-backup\\RVReducerBasic.pdb",
+      "sha256": "ce473e7e722988dbed4161df410d341a66f93ae585e49913e2424b616d50b97f"
+    },
+    {
+      "path": "D:\\Workspace\\softdevelop\\RV\\BasicCal\\RVReducerBasic - OptimizationTest\\RVReducerBasic\\InvoluteSingleGearStrength.cpp",
+      "sha256": "9d8ebea313dd8d87eba48fb9ecadbacbdc2a1fc8a562a8326152e5dc5b133b45"
+    },
+    {
+      "path": "D:\\Workspace\\softdevelop\\RV\\BasicCal\\RVReducerBasic - OptimizationTest\\RVReducerBasic\\InvoluteSingleGearProperties.cpp",
+      "sha256": "14dceb78895859ecc21503e10735cc3908b76d9f929425a23d91d7da8cb69325"
+    },
+    {
+      "path": "D:\\Workspace\\softdevelop\\RV\\BasicCal\\RVReducerBasic - OptimizationTest\\tests\\ISO6336ExistingCodeAudit\\notch_proof.py",
+      "sha256": "b7eefa586320dd946b8f9c82560fdd911cfa31140567d835dd4f67b0fe657b84"
+    },
+    {
+      "path": "D:\\Workspace\\softdevelop\\RV\\BasicCal\\RVReducerBasic - OptimizationTest\\RVReducerDesignApp\\bin\\Debug\\net8.0-windows\\RVReducerBasic.dll",
+      "sha256": "916009f1ef36c3885056f3cbec6dd7bc7c1ff92d84c00605254d70557dfad448"
+    },
+    {
+      "path": "D:\\Workspace\\softdevelop\\RV\\BasicCal\\RVReducerBasic - OptimizationTest\\RVReducerDesignApp\\bin\\Debug\\net8.0-windows\\RVReducerDesignApp.dll",
+      "sha256": "aecfe0c0553e98f3b6ba888e8b08272b297cc9001ea9c3671d8e3c8382006f04"
+    },
+    {
+      "path": "D:\\Workspace\\softdevelop\\RV\\BasicCal\\RVReducerBasic - OptimizationTest\\RVReducerDesignApp\\bin\\Debug\\net8.0-windows\\RvCalc\\interface-registry.json",
+      "sha256": "256907e9275c1ccd165c06e5606bd66ac027718997309d75ba89d20805d1a520"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\Desktop\\机械设计ISO\\ISO6336-3-2019.pdf",
+      "sha256": "873b9bbe3290e2d3f29e9eb7cadff8470563c0f2d9fed07ca02e0f7487bbcb20"
+    }
+  ]
+}

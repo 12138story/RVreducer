@@ -344,7 +344,7 @@ void CShaftSystemTAN::CalShaftSystemFirst()
 
 	std::set<double>::iterator TempIt = mShaft.mNodeZCoorList.begin();
 	TempIt++;
-	double mSupplementBCNodeZCoor= (mShaft.mZCoorBegin + (*TempIt)) / 2;//补充自由度的点
+	mSupplementBCNodeZCoor = (mShaft.mZCoorBegin + (*TempIt)) / 2;//补充自由度的点
 	if (SupplementFixedFreedomToBCNode(mSupplementBCNodeZCoor, mFixFreedomIndexCount, TempBCNodeList))
 	{
 		mShaft.InsertActionPointList(TempBCNodeList);

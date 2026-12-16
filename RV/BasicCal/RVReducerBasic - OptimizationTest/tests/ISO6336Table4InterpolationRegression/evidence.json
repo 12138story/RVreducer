@@ -1,0 +1,50 @@
+{
+  "factor_cases": 459,
+  "interior_factor_cases": 132,
+  "unchanged_factor_cases": 327,
+  "q2_5_insensitive_factor_cases": 153,
+  "public_cases": 16,
+  "kiss_gear_comparisons": 22,
+  "fixture_cases": 4,
+  "errors": 0,
+  "before_exit": 1,
+  "after_exit": 0,
+  "installed_exit": 0,
+  "main_independent_midpoints": 12,
+  "main_kisssoft_max_abs_error": 2.220446049250313e-16,
+  "deployment_manifest": "D:\\Workspace\\iso6336_review\\table4_interpolation_dec16\\deployment.json",
+  "files": [
+    {
+      "path": "D:\\Workspace\\iso6336_review\\table4_interpolation_dec16\\verified.json",
+      "sha256": "5f31b95e623d00f51f75939f198aaaaa311df39b3a601d90389fb69e1d27765c"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\table4_interpolation_dec16\\installed-verified.json",
+      "sha256": "5f31b95e623d00f51f75939f198aaaaa311df39b3a601d90389fb69e1d27765c"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\table4_interpolation_dec16\\prior-field-regression.json",
+      "sha256": "630de3018d3938c3920f084bc5f3e9b42a0db5c706d0aaa6bcab2f2903f793b5"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\table4_interpolation_dec16\\main-midpoint-decimal.json",
+      "sha256": "8365aca67a741164197b1cda878211bae1dd4094257deffa22dd12b30cd207af"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\table4_interpolation_dec16\\main-kisssoft-compare.json",
+      "sha256": "22aaa72831f0b874e8200e5be6f722e0167104945251eeed26c1127ab7713ad3"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\table4_interpolation_dec16\\product\\RVReducerBasic.dll",
+      "sha256": "abcc5f3766a111643cbf2ca090e9dfdca157e92a76956e3e24562cad247a97fd"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\table4_interpolation_dec16\\probe\\bin\\ExistingCodeProbe.dll",
+      "sha256": "3872255d73462097f3884a01b5c0a5db0b419ecae20c9d486071d3596588647a"
+    },
+    {
+      "path": "D:\\Workspace\\softdevelop\\RV\\BasicCal\\RVReducerBasic - OptimizationTest\\RVReducerBasic\\InvoluteSingleGearStrength.cpp",
+      "sha256": "6c6bc12983e9c03faaffdcacb6804fd963fdeef9fa41f8c4341e5990a29c360f"
+    }
+  ]
+}

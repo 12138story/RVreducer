@@ -1,0 +1,282 @@
+{
+  "date": "2026-12-11",
+  "source_head": "1a8423293f0548957c3e815763e5a4f7c4f8c178",
+  "status": "installed_and_verified",
+  "files": [
+    {
+      "path": "D:\\Workspace\\iso6336_review\\undercut_dec11\\deployment.json",
+      "size": 2499,
+      "sha256": "e5d255deddf82e69d22b0f5b41b0f2bf651f9201adb14db98748378bafed857a"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\undercut_dec11\\build-results.json",
+      "size": 116,
+      "sha256": "7d97cda96a2979f349707eb61377c62c003532831268edccd9401cea10878477"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\undercut_dec11\\test-results.json",
+      "size": 160,
+      "sha256": "9938ba910285c887fb86cf46f13dd5a8ec6b85204495bc8a262d6e69a85907be"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\undercut_dec11\\installed-test-results.json",
+      "size": 61,
+      "sha256": "3abd3bdd6e49273ad7c78b017a3f4965a9dc5459673c439c48641b044eefaac1"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\undercut_dec11\\before.json",
+      "size": 305422,
+      "sha256": "7ca113badd05594055b9249cfa561863eac57a4df0ced2bdc922fe642c8d4ccb"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\undercut_dec11\\undercut-installed.json",
+      "size": 212315,
+      "sha256": "60d92526d37a5d787c83d4977b7f5b6f7394163820a37742319a4de7346d6f57"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\undercut_dec11\\root-positive-installed.json",
+      "size": 243518,
+      "sha256": "8b64f7f9af94aacd3bafe49ffad197f670bba784bc31ab9400ed350ce93f5e72"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\undercut_dec11\\contact-installed.json",
+      "size": 1543874,
+      "sha256": "be18c9f557c516aaaa9ae847c86a99e378919f4544233c2693d3bb13794d7b5d"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\undercut_dec11\\applicability-installed.json",
+      "size": 531154,
+      "sha256": "6ed8e1af5838852c6855fc421bd868fc7c4097d6199a2efd786201d2924f64f2"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\undercut_dec11\\swept-circle-check.json",
+      "size": 30569,
+      "sha256": "334a7e169eef397683522661e3b9ff401f847d0de7439702174a90b8592e0756"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\undercut_dec11\\method-b-results.json",
+      "size": 2247190,
+      "sha256": "7b8f6fc6a4780409ee5b538f19bc0be990b36269214b8866bfe2acfb5a251576"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\undercut_dec11\\load-results.json",
+      "size": 2553218,
+      "sha256": "d84e1fd27b640f9ec902c0dd51381788ab920510111c8c09d35ae8f2731c1ce2"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\undercut_dec11\\favorable-results.json",
+      "size": 727186,
+      "sha256": "ea5efba3c716fb9896fed41aa71419725a7b729d12793e3e1448497bc8a8a728"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\undercut_dec11\\shaft-results.json",
+      "size": 82355,
+      "sha256": "024170eb76323d954414734218a855ac15b9b5c5e0d3d50aece678b38b0b349f"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\undercut_dec11\\example1-run.log",
+      "size": 81,
+      "sha256": "3794db68cb394c4f9f36a921006407b7e90df1ae86b38ff15fb4f7744ed7a99e"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\undercut_dec11\\build-wpf-ui-final.log",
+      "size": 468208,
+      "sha256": "dc1802336b922a8044402b6600473bf0d860c7ca2490bdde88693cb14d0ae7d5"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\undercut_dec11\\ui-probe-run.log",
+      "size": 25386,
+      "sha256": "a395bf9ed1786e9eec2e86ff15d239ed2d7b6d90e63e1506dfbb760258673c97"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\undercut_dec11\\ui-installed.log",
+      "size": 25543,
+      "sha256": "d29a3491227f964d78d1da55f755b5ece189d7d1915d8941d4ede3389ce11975"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\undercut_dec11\\ui-spur-undercut.png",
+      "size": 12317,
+      "sha256": "f96a487beb4350efa94251a5ce00a19a5d02976e0987341cecc03427a7694e70"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\undercut_dec11\\ui-unsupported-limit.png",
+      "size": 8952,
+      "sha256": "325816831c75c7882b114bc34b3556c75f14e0b8ab4db2e0629f429b356fc07c"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\undercut_dec11\\ui-unsupported-nominal.png",
+      "size": 13035,
+      "sha256": "bda710a37c65f14c21dd0144292dc3e8b1385e13fb9f4602780b802f65ce9ce3"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\undercut_dec11\\deploy.py",
+      "size": 2772,
+      "sha256": "4c2c6ae68b0fe9ee98a7feaeae3d1a4a17f292c51edf5551600efe7fbac6225e"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\undercut_dec11\\build_all.py",
+      "size": 1813,
+      "sha256": "b49fe9f6c581b041e6029ad44a163a679c85dc9845db0c7e2ad8c6fa0e6a9f80"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\undercut_dec11\\test_all.py",
+      "size": 2103,
+      "sha256": "38a1c99190a588c9068cfba88c5c4c55a38622b9ae479c7deeeda3b915472e88"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\undercut_dec11\\verify_installed.py",
+      "size": 1454,
+      "sha256": "20b384be6303e1fa2c87a0ba79536e8588306156d42642b743f7a3651c5a8109"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\undercut_dec11\\ui-probe\\Program.cs",
+      "size": 4493,
+      "sha256": "4e7f2667c5a1b0d720a8013a2cc6836e7d476013d119a9a141f5fad830ed94a7"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\undercut_dec11\\ui-probe\\UIProbe.csproj",
+      "size": 366,
+      "sha256": "26237706005a174d91568248f483a75f65e5848be69dd0c0cba393c53a516da0"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\undercut_dec11\\final-build-contact.log",
+      "size": 9819,
+      "sha256": "a98b080c01363f099a469ad71374d8c2cf1ca2616b0cc40f23adb5d2cdb22af8"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\undercut_dec11\\final-build-favorable.log",
+      "size": 9989,
+      "sha256": "b2920f6c9f9bf1b4915ab0807554aee763a502204da03711728abfc6bea5b4f9"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\undercut_dec11\\final-build-method-b.log",
+      "size": 9649,
+      "sha256": "7997e1d0b9ec5d8a79f8460ed031348d5f3f577f1f22f5cf8901976815f9f25b"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\undercut_dec11\\final-build-product.log",
+      "size": 4388,
+      "sha256": "ce6458d2aee80090c87b2a1d4ebdc3a8e9bbfaf8d044f13441a5e3c189872252"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\undercut_dec11\\final-build-root.log",
+      "size": 9547,
+      "sha256": "83f00cc354c9e71393e50d4302148b71cc8546a7e0ef41dddc68f7410a8fe54a"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\undercut_dec11\\final-build-shaft.log",
+      "size": 9765,
+      "sha256": "966635071139734bbba8d66d25e9dd7658e38dad4968eb0a96451184f5347f31"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\undercut_dec11\\final-build-wpf.log",
+      "size": 468208,
+      "sha256": "8213a6bd0b6f359312ff2c0615734618d09b60c432d66d8c3e557016a7c12807"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\undercut_dec11\\product\\RVReducerBasic.dll",
+      "size": 151412736,
+      "sha256": "96d8ac06fe10e11a5ee2ac03e242621dfc230da4248d7f6148ab35254bd0c3a1"
+    },
+    {
+      "path": "D:\\Workspace\\softdevelop\\RV\\BasicCal\\RVReducerBasic - OptimizationTest\\RVReducerDesignApp\\bin\\Debug\\net8.0-windows\\RVReducerBasic.dll",
+      "size": 151412736,
+      "sha256": "96d8ac06fe10e11a5ee2ac03e242621dfc230da4248d7f6148ab35254bd0c3a1"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\undercut_dec11\\original-app-backup\\RVReducerBasic.dll",
+      "size": 151405568,
+      "sha256": "0367b70db2c08c5b821e515ea6664380c785a7550047dfe363648d9145b8571f"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\undercut_dec11\\product\\RVReducerBasic.pdb",
+      "size": 17166336,
+      "sha256": "8befc6c233966d3262bfd8c097e46acfa8cf250342f0879c088808b0502d8992"
+    },
+    {
+      "path": "D:\\Workspace\\softdevelop\\RV\\BasicCal\\RVReducerBasic - OptimizationTest\\RVReducerDesignApp\\bin\\Debug\\net8.0-windows\\RVReducerBasic.pdb",
+      "size": 17166336,
+      "sha256": "8befc6c233966d3262bfd8c097e46acfa8cf250342f0879c088808b0502d8992"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\undercut_dec11\\original-app-backup\\RVReducerBasic.pdb",
+      "size": 17051648,
+      "sha256": "75abc33b5129e2277ec528e0dd65d8efa74ee869bf495b0b4ffe058e0aa87bdf"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\undercut_dec11\\wpf\\RVReducerDesignApp.dll",
+      "size": 5143552,
+      "sha256": "5a39fb3200b59a68e3a0f92dd535faad22cb11e8f24abf877ecb7142fb5029ec"
+    },
+    {
+      "path": "D:\\Workspace\\softdevelop\\RV\\BasicCal\\RVReducerBasic - OptimizationTest\\RVReducerDesignApp\\bin\\Debug\\net8.0-windows\\RVReducerDesignApp.dll",
+      "size": 5143552,
+      "sha256": "5a39fb3200b59a68e3a0f92dd535faad22cb11e8f24abf877ecb7142fb5029ec"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\undercut_dec11\\original-app-backup\\RVReducerDesignApp.dll",
+      "size": 5141504,
+      "sha256": "b8e5430151c6b64a086581c1fe41535f0415273f5438a1c1d7e1d17b2abce044"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\undercut_dec11\\wpf\\RVReducerDesignApp.pdb",
+      "size": 222548,
+      "sha256": "acb9c62a9c81c84384d15091a1ddf3bd836222860ac700463ec30bb3f0c6261a"
+    },
+    {
+      "path": "D:\\Workspace\\softdevelop\\RV\\BasicCal\\RVReducerBasic - OptimizationTest\\RVReducerDesignApp\\bin\\Debug\\net8.0-windows\\RVReducerDesignApp.pdb",
+      "size": 222548,
+      "sha256": "acb9c62a9c81c84384d15091a1ddf3bd836222860ac700463ec30bb3f0c6261a"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\undercut_dec11\\original-app-backup\\RVReducerDesignApp.pdb",
+      "size": 222108,
+      "sha256": "cbfeb4d22da430fe5f0813609a1b5b044abefdc4b306534bde26ef26c318ef7a"
+    },
+    {
+      "path": "D:\\Workspace\\softdevelop\\RV\\BasicCal\\RVReducerBasic - OptimizationTest\\RVReducerBasic\\InvoluteSingleGearGeometry.cpp",
+      "size": 19305,
+      "sha256": "2b726f7c32580b1715b1370829352af48d9ea2b8cce9d8da418d4c2eddd07706"
+    },
+    {
+      "path": "D:\\Workspace\\softdevelop\\RV\\BasicCal\\RVReducerBasic - OptimizationTest\\RVReducerBasic\\InterfaceForCSharp.cpp",
+      "size": 87732,
+      "sha256": "3c937febdff1c9ece2ce80b025751ccdd69e4a6e281bc4cc7c9d50e79c77fdd2"
+    },
+    {
+      "path": "D:\\Workspace\\softdevelop\\RV\\BasicCal\\RVReducerBasic - OptimizationTest\\RVReducerBasic\\InterfaceForCSharp.h",
+      "size": 3685,
+      "sha256": "ad44876abf10e22cc38794153b6095592d4a7ddddecd420b3aec424b5f088ec4"
+    },
+    {
+      "path": "D:\\Workspace\\softdevelop\\RV\\BasicCal\\RVReducerBasic - OptimizationTest\\RVReducerDesignApp\\CTANInvGearPair.cs",
+      "size": 125695,
+      "sha256": "e50ff84f65d5abd14fa38fa9a3535a1d8da16687d7a1340215704e3e2192daac"
+    },
+    {
+      "path": "D:\\Workspace\\softdevelop\\RV\\BasicCal\\RVReducerBasic - OptimizationTest\\tests\\ISO21771UndercutRegression\\reference.py",
+      "size": 3294,
+      "sha256": "8bfee6ddd663dee5d12f0e06f59a9d8d98d55a2a05ecf8e374b04d0b459b5319"
+    },
+    {
+      "path": "D:\\Workspace\\softdevelop\\RV\\BasicCal\\RVReducerBasic - OptimizationTest\\tests\\ISO21771UndercutRegression\\references.json",
+      "size": 170736,
+      "sha256": "eda18e32e0838ec5500cfcbc81cd422cdad9250c0cf595afea2e0e5610f699e2"
+    },
+    {
+      "path": "D:\\Workspace\\softdevelop\\RV\\BasicCal\\RVReducerBasic - OptimizationTest\\tests\\ISO21771UndercutRegression\\run.py",
+      "size": 7423,
+      "sha256": "d4de4adefda6ccc6ecdac20f801527947bdf186816aa49ee41aaf872e6bb23df"
+    },
+    {
+      "path": "D:\\Workspace\\softdevelop\\RV\\BasicCal\\RVReducerBasic - OptimizationTest\\tests\\ISO21771UndercutRegression\\sweep.py",
+      "size": 1811,
+      "sha256": "aced352420179a5792be0a0f9e375ee2e24e1cd8837c3e4754d0bb711de3faf9"
+    },
+    {
+      "path": "D:\\Workspace\\softdevelop\\RV\\BasicCal\\RVReducerBasic - OptimizationTest\\tests\\ISO6336ApplicabilityAudit\\run.py",
+      "size": 7175,
+      "sha256": "96f9facb807a9799ecc126b8aa5dfc4d72bcae96aebe6d5382f642f9301c949a"
+    }
+  ]
+}

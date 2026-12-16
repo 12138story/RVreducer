@@ -6,7 +6,8 @@
 void CInvoluteGearTAN::CSingleInvoluteTAN::DefineMaterial(double * InPhysicalData, double * InManufactureData)
 {
 	//DefineMaterial(InPhysicalData, InManufactureData, *this);
-	// sigma_02和sigma_s均表达同一意思，也就是弹性极限应力
+	// Distinct ISO 6336-3 inputs: sigma_s is yield stress; sigma_02 is
+	// 0.2% proof stress. The current WPF fills both from one user value.
 	Ex = InPhysicalData[0];
 	Prxy = InPhysicalData[1];
 	sigma_s = InPhysicalData[2];
@@ -95,7 +96,7 @@ void CInvoluteGearTAN::CSingleInvoluteTAN::CalEquivalentMass()
 void CInvoluteGearTAN::CSingleInvoluteTAN::CalForce()
 {
 	F_t = 2000 * T / d/ N_m;
-	F_r = F_t * alpha_n / cos(beta);
+	F_r = F_t * tan(alpha_n) / cos(beta);
 	F_a = TorqueDirect*SpiralIndex*F_t * tan(beta);
 	F_n = F_t / (cos(alpha_n)*cos(beta));
 }

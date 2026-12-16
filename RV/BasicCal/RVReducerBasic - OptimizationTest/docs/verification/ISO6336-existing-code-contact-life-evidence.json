@@ -1,0 +1,302 @@
+{
+  "date": "2026-12-13",
+  "baseline": "d3c2eae",
+  "source_commit": "b6b6f67",
+  "issue": "EC-09 contact life factor and complete permissible stress mapping",
+  "status": "installed_and_verified_for_scoped_combination",
+  "route": "5.4.4.1/.2 and Table5/Figure6 existing log-log graph route; permitted-pitting intermediate knot retained; not literal rounded equations7-10",
+  "scope": "616 factor checks,3136 controlled combinations,64 public inputs,128 product/observer interface calls; not full material-library/internal-gear compliance",
+  "user_deferred": "NC-14 and dependent branch still deferred",
+  "files": [
+    {
+      "path": "C:\\Users\\Administrator\\Desktop\\机械设计ISO\\ISO6336-2-2019.pdf",
+      "size": 1682153,
+      "sha256": "7c06ddbc8b6c3cf3b876b64a45d38f2032471f418a872a11845758ccb59793dc"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\contact_life_dec13\\after.json",
+      "size": 3539916,
+      "sha256": "fc9f913fb3630e1ce69358870f75ca811f3550cc4c26251963b266f4b06a3ad1"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\contact_life_dec13\\before.json",
+      "size": 5468593,
+      "sha256": "541263d15864d6f8f42327ac753c84df01f4a2679131cafb3f108e09bdb06995"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\contact_life_dec13\\bending-final.json",
+      "size": 1013959,
+      "sha256": "c88a5ccd4d704bedf3cef809b95cc6d2effb424f96ec7b30bd40f71ad4029e1d"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\contact_life_dec13\\bending-final.log",
+      "size": 80,
+      "sha256": "c440a8937a5dca0fde606fe8a18b90ceec071e055f8ade98b75553d6a19ed4e5"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\contact_life_dec13\\build-after.log",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\contact_life_dec13\\build-before.log",
+      "size": 9649,
+      "sha256": "63e53cb44b097a08330e8974281b91eafe3375b98b98fcfbdc024da11f10573f"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\contact_life_dec13\\build-product.log",
+      "size": 10669,
+      "sha256": "112e6d3c4ef4d3ed737b0134c19b36d0159bb8054cea7eac687135b380966bff"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\contact_life_dec13\\build.py",
+      "size": 638,
+      "sha256": "e2ca144717d481a594292d9d3ffc4988f0008021a9e0c83761417aed2067f47d"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\contact_life_dec13\\contact-curve-30.png",
+      "size": 233509,
+      "sha256": "a85813fcf14345f91c746bbdec4b17ea00aba8e79a7895781e15b5426ae12c1c"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\contact_life_dec13\\contact-curve-31.png",
+      "size": 176382,
+      "sha256": "11b04f1c29c998b728851448b03134180b6169b1355dad83b74462f301c829ae"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\contact_life_dec13\\contact-curve-32.png",
+      "size": 233101,
+      "sha256": "5779ec66e78f0c2fe437ab8a4d8f194f8b736e1f32c1b438462318ec97eb374c"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\contact_life_dec13\\contact-life-19.png",
+      "size": 242535,
+      "sha256": "db2aaad975bf77bc0c1e8f98fb501bc2614bd69e6e7d1189dc6d58c926916e85"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\contact_life_dec13\\contact-life-20.png",
+      "size": 145378,
+      "sha256": "53b494507a5a6f2060bd7dd0f11ea3f88c01645ab91994c240525b686c648432"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\contact_life_dec13\\contact-life-21.png",
+      "size": 157390,
+      "sha256": "939dabb1b0b1cd455619a81eedae27f70e2b5f1d1fd88148d84e21aa0eeed6bc"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\contact_life_dec13\\contact-life-public-final.log",
+      "size": 74,
+      "sha256": "9c5b694a7db0accf29d0041344a43c121517140c938682abed97b089efc7a8f4"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\contact_life_dec13\\contact-life-public.json",
+      "size": 898925,
+      "sha256": "f5f2ff79f0c5fcc50fbca5e25c2334aebc65f7045ed4b785f53523921b388139"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\contact_life_dec13\\deep_pair-final.json",
+      "size": 90280,
+      "sha256": "dfdd61b630280141ff6fb256d7a902bf0f9a2ed4a64edee6a746408f422ce028"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\contact_life_dec13\\deep_pair-final.log",
+      "size": 30,
+      "sha256": "1eaad6158f6538b1d6419542024640bfefa168a8beb476d423a8fc07a6056eb6"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\contact_life_dec13\\deploy.py",
+      "size": 2576,
+      "sha256": "589e8f1204d5d8bc8db5937cf40d4113e8373df303ef256ae02d10bf43af483c"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\contact_life_dec13\\deployment-pending.json",
+      "size": 1384,
+      "sha256": "f8f9bce1ae966117aab3c8b76135f016410c2491f2272a658cb7279f6313ba31"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\contact_life_dec13\\deployment.json",
+      "size": 1385,
+      "sha256": "2f6ae76adf807bd5ebbfd2764d61682c55c2ab0ec3d571993162c4f91483545e"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\contact_life_dec13\\example1-final.log",
+      "size": 81,
+      "sha256": "3794db68cb394c4f9f36a921006407b7e90df1ae86b38ff15fb4f7744ed7a99e"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\contact_life_dec13\\ExistingCodeProbe-before.dll",
+      "size": 151430144,
+      "sha256": "c06725193a1913436de4731f11d2ae441e74e2ba1d47378ec046d41899e34c4c"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\contact_life_dec13\\finite-life-final.log",
+      "size": 65,
+      "sha256": "35ac7bab9eb09ba7a6560723e2ec2265a76b6b519614972a066883402f440699"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\contact_life_dec13\\finite-life-public-final.log",
+      "size": 72,
+      "sha256": "abaa1e6cec2e56f7fb411251f5dbbd6d0badd59db1e49a92671ff1ad0f30f54a"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\contact_life_dec13\\finite-life-public.json",
+      "size": 336265,
+      "sha256": "2b899bdbfe3367111b1238b53cc68c4accbb3497ebb83e1e36c8582303fe8d5c"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\contact_life_dec13\\finite-life-regression.json",
+      "size": 2640713,
+      "sha256": "0956845e33a5d0afe3c06d6a4bba22de9f834836ffdfc53d363e06777cee2c27"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\contact_life_dec13\\life_size_surface-final.json",
+      "size": 2583901,
+      "sha256": "3485a37acccd8b1cc2b5d665d94e0dcb4cf3f704ec2b6ccb2cf195bd125b725e"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\contact_life_dec13\\life_size_surface-final.log",
+      "size": 44,
+      "sha256": "5b681d3cea4a7073e57b380d6803cf62e950f29511e27d09b613ca0b3a95172b"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\contact_life_dec13\\lubricant-final.json",
+      "size": 60259,
+      "sha256": "cd179b94af7a9b07e936c2e60bb8b0195dec750a216fa179a482adbb960a6903"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\contact_life_dec13\\lubricant-final.log",
+      "size": 48,
+      "sha256": "490141425c327b393f09ebea1481f5bb93f7c8313c6ee4159713ae2dd09ed7cb"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\contact_life_dec13\\notch_safety-final.json",
+      "size": 411889,
+      "sha256": "a0032fd9e8959df6e63e05f20b28eba31e4d63090f13091a4f670233798b8113"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\contact_life_dec13\\notch_safety-final.log",
+      "size": 38,
+      "sha256": "16c794bb520785ef167c52b6eb586fd8f0cbee264f3e963d7c895846ea31f9d7"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\contact_life_dec13\\original-app-backup\\RVReducerBasic.dll",
+      "size": 151417344,
+      "sha256": "f97cad6e150a1215a2e8b00adb9b93c4d105c75733996ddc1db920cb4ccdd1bc"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\contact_life_dec13\\original-app-backup\\RVReducerBasic.pdb",
+      "size": 12603392,
+      "sha256": "29746a4fd4a1df129a2310a71f6284c435ad4a1b8ff1658f02e5cb1c5fd9d859"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\contact_life_dec13\\probe\\bin\\ExistingCodeProbe.dll",
+      "size": 151430144,
+      "sha256": "c8e091ed8219c86298af34f1eb3ebe7c652f3af431811cf40df7f57887f777d8"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\contact_life_dec13\\product\\RVReducerBasic.dll",
+      "size": 151418368,
+      "sha256": "2c17c2c65cc6624adb58d9f9730e0c1193fa33cc81c91fc47fc8e09bf08ef3cf"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\contact_life_dec13\\product\\RVReducerBasic.pdb",
+      "size": 12603392,
+      "sha256": "63e61b8ea4cb2e2f5c9363071ee4c2525055adc361d06b36c3210170fabd9eeb"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\contact_life_dec13\\public-final.log",
+      "size": 64,
+      "sha256": "0b09436e62cd07198153499b87141a65e27508c7c6c784c4f5a354b3f84a8c8f"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\contact_life_dec13\\public-installed.json",
+      "size": 898925,
+      "sha256": "f5f2ff79f0c5fcc50fbca5e25c2334aebc65f7045ed4b785f53523921b388139"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\contact_life_dec13\\public-product.json",
+      "size": 2526216,
+      "sha256": "58940f1237a3618cb6a9d690eb0a2973c791d4811e3f2673f19e11b8a5625ad3"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\contact_life_dec13\\render-curve.log",
+      "size": 94,
+      "sha256": "6b76dedf9fefb6759a7c6ef6ed89ea38f6b993e297a0acdcbd6c6c84b47b8b17"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\contact_life_dec13\\render.log",
+      "size": 94,
+      "sha256": "6b76dedf9fefb6759a7c6ef6ed89ea38f6b993e297a0acdcbd6c6c84b47b8b17"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\contact_life_dec13\\stiffness-final.log",
+      "size": 287,
+      "sha256": "0aef25103a3e06cc7f645e0fd25cc27a7ec0dbe556acd3e3eceeafb08d9eb57b"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\contact_life_dec13\\stiffness-public-final.log",
+      "size": 467,
+      "sha256": "0e8c0c009efc407b33ba3f57512d14c2ceeb4bc0e7a1a50abb7dafceb0a3898d"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\contact_life_dec13\\stiffness-public.json",
+      "size": 14721,
+      "sha256": "dd09a195bcac04a9bbac89f3192da74407a24b42653f1e6f38d124ae2befd6c9"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\contact_life_dec13\\stiffness-regression.json",
+      "size": 24036,
+      "sha256": "53a10190498651014a9513de719f3d910f6a50f79d25fec049fd2267e07d6d19"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\contact_life_dec13\\test-results.json",
+      "size": 283,
+      "sha256": "0287ec91785bfc527128a80e8ed9e461e86eed3ca059faaa900d853ea26d18c5"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\contact_life_dec13\\tolerance-final.json",
+      "size": 579312,
+      "sha256": "4a74a329551dd0a333d6a7604dd2423b1d950c473d2c3df8f38c6f97bbc02e87"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\contact_life_dec13\\tolerance-final.log",
+      "size": 82,
+      "sha256": "b278db7eb7cc293c80b24fc56118244818efceacb36cc833168bc8865b7198f2"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\contact_life_dec13\\verify.py",
+      "size": 2829,
+      "sha256": "339e66d885bba0122b7758ff06075f651473e63ac98a38d54956b8be860032e9"
+    },
+    {
+      "path": "D:\\Workspace\\softdevelop\\RV\\BasicCal\\RVReducerBasic - OptimizationTest\\RVReducerBasic\\TANInvoluteGear.cpp",
+      "size": 11829,
+      "sha256": "3b32439e8b8b97f3578dc37dc5aeaa1f8be925eb8cfa204ab1627319935b433e"
+    },
+    {
+      "path": "D:\\Workspace\\softdevelop\\RV\\BasicCal\\RVReducerBasic - OptimizationTest\\RVReducerDesignApp\\bin\\Debug\\net8.0-windows\\RVReducerBasic.dll",
+      "size": 151418368,
+      "sha256": "2c17c2c65cc6624adb58d9f9730e0c1193fa33cc81c91fc47fc8e09bf08ef3cf"
+    },
+    {
+      "path": "D:\\Workspace\\softdevelop\\RV\\BasicCal\\RVReducerBasic - OptimizationTest\\RVReducerDesignApp\\bin\\Debug\\net8.0-windows\\RVReducerDesignApp.dll",
+      "size": 5145088,
+      "sha256": "aecfe0c0553e98f3b6ba888e8b08272b297cc9001ea9c3671d8e3c8382006f04"
+    },
+    {
+      "path": "D:\\Workspace\\softdevelop\\RV\\BasicCal\\RVReducerBasic - OptimizationTest\\tests\\ISO6336ExistingCodeAudit\\contact_life.py",
+      "size": 7116,
+      "sha256": "ff598b7eb9b78b3d9e84e38b06fe61bac4fd159efd6b77156f01952e99f6f49b"
+    },
+    {
+      "path": "D:\\Workspace\\softdevelop\\RV\\BasicCal\\RVReducerBasic - OptimizationTest\\tests\\ISO6336ExistingCodeAudit\\contact_life_public.py",
+      "size": 2208,
+      "sha256": "440cf32ee34400d7f05c2961d98ebea447a477546139f2c9e77a3fc4e519d38e"
+    },
+    {
+      "path": "D:\\Workspace\\softdevelop\\RV\\BasicCal\\RVReducerBasic - OptimizationTest\\tests\\ISO6336ExistingCodeAudit\\probe.cpp",
+      "size": 7696,
+      "sha256": "0846fc86e4b90017da3a4111e3bd5b13ebc7a01f35a58c471146aed214125e20"
+    }
+  ]
+}

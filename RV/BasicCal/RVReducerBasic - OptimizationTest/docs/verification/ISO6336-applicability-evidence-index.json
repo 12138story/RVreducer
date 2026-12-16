@@ -1,0 +1,19 @@
+{
+  "files": [
+    {
+      "path": "D:\\Workspace\\iso6336_review\\applicability_audit\\current-contact.json",
+      "bytes": 1530161,
+      "sha256": "73fbd1ba9e8de84999a8fa22363dfa4fe9f87870ab6f7a9c9f3c256da3b840e0"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\applicability_audit\\applicability.json",
+      "bytes": 578681,
+      "sha256": "1ca3647c040b3cbf1998e5fefe59cc5804acf76f888873892bc54b4d0baa9a2b"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\applicability_audit\\baseline.json",
+      "bytes": 1167,
+      "sha256": "ab6bf8b39d1221f0b541fa1b3f8aa64c02b99a8188a6e75ba715e61e5eac9efd"
+    }
+  ]
+}

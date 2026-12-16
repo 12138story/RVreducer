@@ -1,0 +1,158 @@
+{
+  "date": "2026-12-14",
+  "baseline": "353e98d",
+  "product_source": "3dac753",
+  "issue": "EC-12",
+  "scope": "conditional ordinary external intervals only; not cutter generation or internal strength acceptance",
+  "status": "installed_and_verified",
+  "files": [
+    {
+      "path": "D:\\Workspace\\iso6336_review\\legacy_fix_dec14\\after.json",
+      "sha256": "719ff7011091dcb52618fec1d9df9c0f813fc3f4fdf994ea2468a29bda08349f"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\legacy_fix_dec14\\before.json",
+      "sha256": "839250187f1d808f45cfadf5c2eebb6797a4667807e636c3f1a3b18419f96bca"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\legacy_fix_dec14\\deployment-pending.json",
+      "sha256": "7bc845f201e93b40b89d73a61970bd17f219c764be018e964798634b6be56348"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\legacy_fix_dec14\\deployment.json",
+      "sha256": "3e37036324384b9814f6ebabe5f903e66695a1d69639f14a6c6936b8d4477242"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\legacy_fix_dec14\\effective-tip.json",
+      "sha256": "89bdcf8fae2ba6d3cd0d5d8c4e7354db6ac138fc6ce20b2b84d3db78e46c29dc"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\legacy_fix_dec14\\interval.json",
+      "sha256": "0dc42db8e1e2cc9f2372db7ade90291ba1ccddff5c8c9c2898b25e69c5ae6f5e"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\legacy_fix_dec14\\test-results.json",
+      "sha256": "f37e24b6308f1acb42004fd25d55c9e82f4e1e3cff26058fb4005d5faec8c158"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\legacy_fix_dec14\\tip-installed.json",
+      "sha256": "89bdcf8fae2ba6d3cd0d5d8c4e7354db6ac138fc6ce20b2b84d3db78e46c29dc"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\legacy_fix_dec14\\ys.json",
+      "sha256": "ee7ebad929ac7ee1fa1ca968e05bc4cea41db7d48bcde5aceb68efc0c33fec2e"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\legacy_fix_dec14\\after.log",
+      "sha256": "0a305ff63fa005edad9b533fc5d94a64fe39db7ef7461825ac495ea927b04750"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\legacy_fix_dec14\\before.log",
+      "sha256": "c1b1f82cfe7989f2e399c021245c148eb0d59dee03c8a2439cba3f8d3f5a402a"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\legacy_fix_dec14\\build-observer-final.log",
+      "sha256": "43289a788c846f3f658c435a90cb5a659954b69e93addc43c2616ce0f56aa99f"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\legacy_fix_dec14\\build-observer.log",
+      "sha256": "e01c7844fc76c0588941c50884e2e7fc4e68520428bd6aa344238c25b0e52d78"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\legacy_fix_dec14\\build-product.log",
+      "sha256": "112e6d3c4ef4d3ed737b0134c19b36d0159bb8054cea7eac687135b380966bff"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\legacy_fix_dec14\\effective-tip.log",
+      "sha256": "3202e1b66e6cbd8b22a74dc7bd3329f7ddcca6f54f745764dfcb599c9c443f12"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\legacy_fix_dec14\\example1-installed.log",
+      "sha256": "3794db68cb394c4f9f36a921006407b7e90df1ae86b38ff15fb4f7744ed7a99e"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\legacy_fix_dec14\\example1.log",
+      "sha256": "3794db68cb394c4f9f36a921006407b7e90df1ae86b38ff15fb4f7744ed7a99e"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\legacy_fix_dec14\\interval.log",
+      "sha256": "45c38d168f45c8ce9d2b60c0dc303019d969ada691fa59736cda7a4fdf4a6090"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\legacy_fix_dec14\\tip-installed.log",
+      "sha256": "3202e1b66e6cbd8b22a74dc7bd3329f7ddcca6f54f745764dfcb599c9c443f12"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\legacy_fix_dec14\\ys.log",
+      "sha256": "56b574f601d01897e4cd39c11db395ac5a385f567269417c72abeeba0ebbdaa2"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\legacy_fix_dec14\\source-after.cpp",
+      "sha256": "528adb66f0a58ac4f3a6a6074bd0e188bd48d97b7dd882ef37e8d8bba046fde3"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\legacy_fix_dec14\\source-before.cpp",
+      "sha256": "f81676a405b890c75e015af72ffd859cc684c0a65ae4a345320aabdf7cd30eed"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\legacy_fix_dec14\\deploy.py",
+      "sha256": "996a00d473fa72ba8ff246a323a9a42d32fb12b1750d31f7cfcd8df534ac840b"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\legacy_fix_dec14\\verify.py",
+      "sha256": "58ee2c69a12e82437f833b1473955c3d086fad1a9e4d54976afba38967793a05"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\legacy_fix_dec14\\build.py",
+      "sha256": "067bd8c9154c91551839de1e1c8249f248c7bbe059aa9560f21d8a9261cfbf7d"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\legacy_fix_dec14\\ExistingCodeProbe-before.dll",
+      "sha256": "49e19109f5ebef43f49117c8fab5a000007f0ac84b81efca3f42eb229cbbb632"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\legacy_fix_dec14\\probe\\RVReducerDesignApp\\bin\\Debug\\net8.0-windows\\ExistingCodeProbe.dll",
+      "sha256": "75967ad5dce87140e0e34587316ff0e15a42787bd4c1d09cc6770436f4bafee5"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\legacy_fix_dec14\\product\\RVReducerBasic.dll",
+      "sha256": "7652cb533b68606c90fa7eed94ae640aeeecf79017dd0484a5ad76d2f6ed9d9c"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\legacy_fix_dec14\\product\\RVReducerBasic.pdb",
+      "sha256": "ce473e7e722988dbed4161df410d341a66f93ae585e49913e2424b616d50b97f"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\legacy_fix_dec14\\original-app-backup\\RVReducerBasic.dll",
+      "sha256": "7195aefc117ad12c784c67fdef53b7e00dcd8bafac67d0eca3d9a39a320c4d27"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\legacy_fix_dec14\\original-app-backup\\RVReducerBasic.pdb",
+      "sha256": "c2156be81900e1da15dd4ac59028f2033d376c8475fb3985d4b1e32ae360a597"
+    },
+    {
+      "path": "D:\\Workspace\\softdevelop\\RV\\BasicCal\\RVReducerBasic - OptimizationTest\\RVReducerBasic\\InvoluteGearPairGeometry.cpp",
+      "sha256": "528adb66f0a58ac4f3a6a6074bd0e188bd48d97b7dd882ef37e8d8bba046fde3"
+    },
+    {
+      "path": "D:\\Workspace\\softdevelop\\RV\\BasicCal\\RVReducerBasic - OptimizationTest\\tests\\ISO6336ExistingCodeAudit\\legacy_callbacks.py",
+      "sha256": "d3918f08ba4d1c69126012cd6a57233f850aed590294ddbd911861d8dc96d50b"
+    },
+    {
+      "path": "D:\\Workspace\\softdevelop\\RV\\BasicCal\\RVReducerBasic - OptimizationTest\\tests\\ISO6336ExistingCodeAudit\\legacy_interval.py",
+      "sha256": "96f14bad696e05ac282c333231a86fa5838bbb139dc690980cfdf7ac809b43e6"
+    },
+    {
+      "path": "D:\\Workspace\\softdevelop\\RV\\BasicCal\\RVReducerBasic - OptimizationTest\\tests\\ISO6336ExistingCodeAudit\\geometry_paths.cpp",
+      "sha256": "d77aa30da59a38290cd0d94c14526fa203605c6b2027c9cbab2d8343e3281b34"
+    },
+    {
+      "path": "D:\\Workspace\\softdevelop\\RV\\BasicCal\\RVReducerBasic - OptimizationTest\\RVReducerDesignApp\\bin\\Debug\\net8.0-windows\\RVReducerBasic.dll",
+      "sha256": "7652cb533b68606c90fa7eed94ae640aeeecf79017dd0484a5ad76d2f6ed9d9c"
+    },
+    {
+      "path": "D:\\Workspace\\softdevelop\\RV\\BasicCal\\RVReducerBasic - OptimizationTest\\RVReducerDesignApp\\bin\\Debug\\net8.0-windows\\RVReducerDesignApp.dll",
+      "sha256": "aecfe0c0553e98f3b6ba888e8b08272b297cc9001ea9c3671d8e3c8382006f04"
+    }
+  ]
+}

@@ -15,6 +15,16 @@ extern "C" __declspec(dllexport) void CalTotalTorqueAndRPM(double* Indata, doubl
 extern "C" __declspec(dllexport) void CalInvGearTolerence(double* Indata, double* OutData);
 //extern "C" __declspec(dllexport) void CalInvGearStress(double* InGeometrydata, double* InMaterialAndManufactureData, double* InAppData, double* InTolerenceData, double* InLoadData, double* InAssembleData, double* InLocData,double* OutData);
 extern "C" __declspec(dllexport) void CalInvGearStress2(int* InDivideIndex, double* InInputData, double* OutData);
+// Two per-gear masks after CalInvGearStress2: 1 tolerances, 2 rack undercut,
+// 4 invalid nominal root, 8 invalid limit root, 16 reversed allowances, 32 shortened active tip, 64 root relief.
+extern "C" __declspec(dllexport) void GetInvGearGeometryStatus(int* OutStatus);
+// Independent tooth-thickness/tip-diameter upper/lower corners, external rack
+// model only. 16 rows of 14 doubles: xE1,xE2,dFa1,dFa2,dFf1,dFf2,
+// dNf1,dNf2,dNa1,dNa2,gAlpha,epsilonAlpha,alphaWt,aw. 16 status integers:
+// 0 valid geometry only, 1 invalid/empty, 2 unsupported process, 4 reversed bounds.
+// Nominal global result is not modified. No strength/envelope maximum is asserted.
+extern "C" __declspec(dllexport) void CalInvGearManufacturingCorners(
+    int* InDivideIndex, double* InInputData, double* OutData, int* OutStatus);
 //extern "C" __declspec(dllexport) void CalInvGearStress2(InvGearObjInC* InObj, double* OutData);
 //extern "C" __declspec(dllexport) void CalCycloidGearStress(double* InputData, double* OutputData);
 extern "C" __declspec(dllexport) void CalCycloidGearStressByObj(int* InputIndexDividIndex,double* InputData, double* OutputData);

@@ -1,0 +1,583 @@
+{
+  "metadata": {
+    "purpose": "Independent pure-arithmetic reference for ISO 6336-2:2019 roughness factor Z_R",
+    "scope": "12.3.2.3 equations (49)-(56) and 12.3.3 equation (57); reference arithmetic only, not product execution",
+    "standard": "ISO 6336-2:2019, PDF pages 36-38 / printed pages 28-30",
+    "formulas": {
+      "(49)": "Rz = (Rz1 + Rz2) / 2",
+      "(50)": "Rz10 = Rz * (10 / rho_red)^(1/3)",
+      "(51)": "rho_red = rho1 * rho2 / (rho1 + rho2)",
+      "(52)": "rho1,2 = 0.5 * db1,2 * tan(alpha_wt)",
+      "(53)": "Z_R = (3 / Rz10)^C_ZR",
+      "(54)": "850 <= sigma_Hlim <= 1200 MPa: C_ZR = 0.32 - 0.0002 * sigma_Hlim",
+      "(55)": "sigma_Hlim < 850 MPa: C_ZR = 0.15",
+      "(56)": "sigma_Hlim > 1200 MPa: C_ZR = 0.08",
+      "(57)": "static stress: Z_L = Z_v = Z_R = 1.0"
+    },
+    "pair_strength_rule": "sigma_Hlim for C_ZR is the value of the softer material of the mating pair, i.e. min(pinion.sigma_Hlim, gear.sigma_Hlim)",
+    "roughness_unit": "Ra/Rz/Rz10 in um; rho_red in mm (numeric 10 in eq. (50) is 10 mm)",
+    "strength_unit": "MPa (N/mm^2)",
+    "computation_method": "Python standard library math.exp(math.log(...)) for Rz10 scaling and Z_R; no DLL and no C++ pow()",
+    "strengths_MPa": [
+      600.0,
+      849.999,
+      850.0,
+      850.001,
+      1000.0,
+      1199.999,
+      1200.0,
+      1200.001,
+      1500.0
+    ],
+    "Rz10_um": [
+      1.0,
+      3.0,
+      6.0,
+      12.0
+    ],
+    "static_Z_R": 1.0
+  },
+  "grid": [
+    {
+      "sigma_Hlim_MPa": 600.0,
+      "Rz10_um": 1.0,
+      "C_ZR": 0.15,
+      "Z_R": 1.1791476456813665,
+      "Z_R_static": 1.0
+    },
+    {
+      "sigma_Hlim_MPa": 600.0,
+      "Rz10_um": 3.0,
+      "C_ZR": 0.15,
+      "Z_R": 1.0,
+      "Z_R_static": 1.0
+    },
+    {
+      "sigma_Hlim_MPa": 600.0,
+      "Rz10_um": 6.0,
+      "C_ZR": 0.15,
+      "Z_R": 0.9012504626108302,
+      "Z_R_static": 1.0
+    },
+    {
+      "sigma_Hlim_MPa": 600.0,
+      "Rz10_um": 12.0,
+      "C_ZR": 0.15,
+      "Z_R": 0.8122523963562355,
+      "Z_R_static": 1.0
+    },
+    {
+      "sigma_Hlim_MPa": 849.999,
+      "Rz10_um": 1.0,
+      "C_ZR": 0.15,
+      "Z_R": 1.1791476456813665,
+      "Z_R_static": 1.0
+    },
+    {
+      "sigma_Hlim_MPa": 849.999,
+      "Rz10_um": 3.0,
+      "C_ZR": 0.15,
+      "Z_R": 1.0,
+      "Z_R_static": 1.0
+    },
+    {
+      "sigma_Hlim_MPa": 849.999,
+      "Rz10_um": 6.0,
+      "C_ZR": 0.15,
+      "Z_R": 0.9012504626108302,
+      "Z_R_static": 1.0
+    },
+    {
+      "sigma_Hlim_MPa": 849.999,
+      "Rz10_um": 12.0,
+      "C_ZR": 0.15,
+      "Z_R": 0.8122523963562355,
+      "Z_R_static": 1.0
+    },
+    {
+      "sigma_Hlim_MPa": 850.0,
+      "Rz10_um": 1.0,
+      "C_ZR": 0.15,
+      "Z_R": 1.1791476456813665,
+      "Z_R_static": 1.0
+    },
+    {
+      "sigma_Hlim_MPa": 850.0,
+      "Rz10_um": 3.0,
+      "C_ZR": 0.15,
+      "Z_R": 1.0,
+      "Z_R_static": 1.0
+    },
+    {
+      "sigma_Hlim_MPa": 850.0,
+      "Rz10_um": 6.0,
+      "C_ZR": 0.15,
+      "Z_R": 0.9012504626108302,
+      "Z_R_static": 1.0
+    },
+    {
+      "sigma_Hlim_MPa": 850.0,
+      "Rz10_um": 12.0,
+      "C_ZR": 0.15,
+      "Z_R": 0.8122523963562355,
+      "Z_R_static": 1.0
+    },
+    {
+      "sigma_Hlim_MPa": 850.001,
+      "Rz10_um": 1.0,
+      "C_ZR": 0.14999980000000002,
+      "Z_R": 1.1791473865961761,
+      "Z_R_static": 1.0
+    },
+    {
+      "sigma_Hlim_MPa": 850.001,
+      "Rz10_um": 3.0,
+      "C_ZR": 0.14999980000000002,
+      "Z_R": 1.0,
+      "Z_R_static": 1.0
+    },
+    {
+      "sigma_Hlim_MPa": 850.001,
+      "Rz10_um": 6.0,
+      "C_ZR": 0.14999980000000002,
+      "Z_R": 0.9012505875506823,
+      "Z_R_static": 1.0
+    },
+    {
+      "sigma_Hlim_MPa": 850.001,
+      "Rz10_um": 12.0,
+      "C_ZR": 0.14999980000000002,
+      "Z_R": 0.8122526215604501,
+      "Z_R_static": 1.0
+    },
+    {
+      "sigma_Hlim_MPa": 1000.0,
+      "Rz10_um": 1.0,
+      "C_ZR": 0.12,
+      "Z_R": 1.1409183116147532,
+      "Z_R_static": 1.0
+    },
+    {
+      "sigma_Hlim_MPa": 1000.0,
+      "Rz10_um": 3.0,
+      "C_ZR": 0.12,
+      "Z_R": 1.0,
+      "Z_R_static": 1.0
+    },
+    {
+      "sigma_Hlim_MPa": 1000.0,
+      "Rz10_um": 6.0,
+      "C_ZR": 0.12,
+      "Z_R": 0.9201876506248751,
+      "Z_R_static": 1.0
+    },
+    {
+      "sigma_Hlim_MPa": 1000.0,
+      "Rz10_um": 12.0,
+      "C_ZR": 0.12,
+      "Z_R": 0.8467453123625271,
+      "Z_R_static": 1.0
+    },
+    {
+      "sigma_Hlim_MPa": 1199.999,
+      "Rz10_um": 1.0,
+      "C_ZR": 0.0800002,
+      "Z_R": 1.0918671395215975,
+      "Z_R_static": 1.0
+    },
+    {
+      "sigma_Hlim_MPa": 1199.999,
+      "Rz10_um": 3.0,
+      "C_ZR": 0.0800002,
+      "Z_R": 1.0,
+      "Z_R_static": 1.0
+    },
+    {
+      "sigma_Hlim_MPa": 1199.999,
+      "Rz10_um": 6.0,
+      "C_ZR": 0.0800002,
+      "Z_R": 0.946057515574167,
+      "Z_R_static": 1.0
+    },
+    {
+      "sigma_Hlim_MPa": 1199.999,
+      "Rz10_um": 12.0,
+      "C_ZR": 0.0800002,
+      "Z_R": 0.895024822774365,
+      "Z_R_static": 1.0
+    },
+    {
+      "sigma_Hlim_MPa": 1200.0,
+      "Rz10_um": 1.0,
+      "C_ZR": 0.07999999999999999,
+      "Z_R": 1.0918668996138925,
+      "Z_R_static": 1.0
+    },
+    {
+      "sigma_Hlim_MPa": 1200.0,
+      "Rz10_um": 3.0,
+      "C_ZR": 0.07999999999999999,
+      "Z_R": 1.0,
+      "Z_R_static": 1.0
+    },
+    {
+      "sigma_Hlim_MPa": 1200.0,
+      "Rz10_um": 6.0,
+      "C_ZR": 0.07999999999999999,
+      "Z_R": 0.9460576467255959,
+      "Z_R_static": 1.0
+    },
+    {
+      "sigma_Hlim_MPa": 1200.0,
+      "Rz10_um": 12.0,
+      "C_ZR": 0.07999999999999999,
+      "Z_R": 0.8950250709279725,
+      "Z_R_static": 1.0
+    },
+    {
+      "sigma_Hlim_MPa": 1200.001,
+      "Rz10_um": 1.0,
+      "C_ZR": 0.08,
+      "Z_R": 1.0918668996138925,
+      "Z_R_static": 1.0
+    },
+    {
+      "sigma_Hlim_MPa": 1200.001,
+      "Rz10_um": 3.0,
+      "C_ZR": 0.08,
+      "Z_R": 1.0,
+      "Z_R_static": 1.0
+    },
+    {
+      "sigma_Hlim_MPa": 1200.001,
+      "Rz10_um": 6.0,
+      "C_ZR": 0.08,
+      "Z_R": 0.9460576467255959,
+      "Z_R_static": 1.0
+    },
+    {
+      "sigma_Hlim_MPa": 1200.001,
+      "Rz10_um": 12.0,
+      "C_ZR": 0.08,
+      "Z_R": 0.8950250709279725,
+      "Z_R_static": 1.0
+    },
+    {
+      "sigma_Hlim_MPa": 1500.0,
+      "Rz10_um": 1.0,
+      "C_ZR": 0.08,
+      "Z_R": 1.0918668996138925,
+      "Z_R_static": 1.0
+    },
+    {
+      "sigma_Hlim_MPa": 1500.0,
+      "Rz10_um": 3.0,
+      "C_ZR": 0.08,
+      "Z_R": 1.0,
+      "Z_R_static": 1.0
+    },
+    {
+      "sigma_Hlim_MPa": 1500.0,
+      "Rz10_um": 6.0,
+      "C_ZR": 0.08,
+      "Z_R": 0.9460576467255959,
+      "Z_R_static": 1.0
+    },
+    {
+      "sigma_Hlim_MPa": 1500.0,
+      "Rz10_um": 12.0,
+      "C_ZR": 0.08,
+      "Z_R": 0.8950250709279725,
+      "Z_R_static": 1.0
+    }
+  ],
+  "asymmetric_two_wheel": {
+    "description": "Asymmetric two-wheel check: eq. (49) averages the two wheels' Rz, then eq. (50) scales with rho_red; validates average-before-scale and um/mm units",
+    "pinion_Ra_um": 0.5,
+    "gear_Ra_um": 3.0,
+    "pinion_Rz_um": 3.0,
+    "gear_Rz_um": 18.0,
+    "pair_mean_Rz_um": 10.5,
+    "Ra_to_Rz_conversion": "Rz = 6 * Ra per footnote 2 to 12.3.2.3.1 (Ra = CLA = AA ~= Rz/6)",
+    "rho_red_mm_values": [
+      5.0,
+      10.0,
+      30.0
+    ],
+    "rows": [
+      {
+        "sigma_Hlim_MPa": 600.0,
+        "rho_red_mm": 5.0,
+        "Rz10_um": 13.229171023896168,
+        "C_ZR": 0.15,
+        "Z_R": 0.8004575283923078,
+        "Z_R_static": 1.0
+      },
+      {
+        "sigma_Hlim_MPa": 600.0,
+        "rho_red_mm": 10.0,
+        "Rz10_um": 10.5,
+        "C_ZR": 0.15,
+        "Z_R": 0.8286856021693197,
+        "Z_R_static": 1.0
+      },
+      {
+        "sigma_Hlim_MPa": 600.0,
+        "rho_red_mm": 30.0,
+        "Rz10_um": 7.280293380681664,
+        "C_ZR": 0.15,
+        "Z_R": 0.8754792477575744,
+        "Z_R_static": 1.0
+      },
+      {
+        "sigma_Hlim_MPa": 849.999,
+        "rho_red_mm": 5.0,
+        "Rz10_um": 13.229171023896168,
+        "C_ZR": 0.15,
+        "Z_R": 0.8004575283923078,
+        "Z_R_static": 1.0
+      },
+      {
+        "sigma_Hlim_MPa": 849.999,
+        "rho_red_mm": 10.0,
+        "Rz10_um": 10.5,
+        "C_ZR": 0.15,
+        "Z_R": 0.8286856021693197,
+        "Z_R_static": 1.0
+      },
+      {
+        "sigma_Hlim_MPa": 849.999,
+        "rho_red_mm": 30.0,
+        "Rz10_um": 7.280293380681664,
+        "C_ZR": 0.15,
+        "Z_R": 0.8754792477575744,
+        "Z_R_static": 1.0
+      },
+      {
+        "sigma_Hlim_MPa": 850.0,
+        "rho_red_mm": 5.0,
+        "Rz10_um": 13.229171023896168,
+        "C_ZR": 0.15,
+        "Z_R": 0.8004575283923078,
+        "Z_R_static": 1.0
+      },
+      {
+        "sigma_Hlim_MPa": 850.0,
+        "rho_red_mm": 10.0,
+        "Rz10_um": 10.5,
+        "C_ZR": 0.15,
+        "Z_R": 0.8286856021693197,
+        "Z_R_static": 1.0
+      },
+      {
+        "sigma_Hlim_MPa": 850.0,
+        "rho_red_mm": 30.0,
+        "Rz10_um": 7.280293380681664,
+        "C_ZR": 0.15,
+        "Z_R": 0.8754792477575744,
+        "Z_R_static": 1.0
+      },
+      {
+        "sigma_Hlim_MPa": 850.001,
+        "rho_red_mm": 5.0,
+        "Rz10_um": 13.229171023896168,
+        "C_ZR": 0.14999980000000002,
+        "Z_R": 0.8004577659380449,
+        "Z_R_static": 1.0
+      },
+      {
+        "sigma_Hlim_MPa": 850.001,
+        "rho_red_mm": 10.0,
+        "Rz10_um": 10.5,
+        "C_ZR": 0.14999980000000002,
+        "Z_R": 0.8286858097986728,
+        "Z_R_static": 1.0
+      },
+      {
+        "sigma_Hlim_MPa": 850.001,
+        "rho_red_mm": 30.0,
+        "Rz10_um": 7.280293380681664,
+        "C_ZR": 0.14999980000000002,
+        "Z_R": 0.875479402990367,
+        "Z_R_static": 1.0
+      },
+      {
+        "sigma_Hlim_MPa": 1000.0,
+        "rho_red_mm": 5.0,
+        "Rz10_um": 13.229171023896168,
+        "C_ZR": 0.12,
+        "Z_R": 0.8368943480161628,
+        "Z_R_static": 1.0
+      },
+      {
+        "sigma_Hlim_MPa": 1000.0,
+        "rho_red_mm": 10.0,
+        "Rz10_um": 10.5,
+        "C_ZR": 0.12,
+        "Z_R": 0.8604226506457311,
+        "Z_R_static": 1.0
+      },
+      {
+        "sigma_Hlim_MPa": 1000.0,
+        "rho_red_mm": 30.0,
+        "Rz10_um": 7.280293380681664,
+        "C_ZR": 0.12,
+        "Z_R": 0.8990765799356665,
+        "Z_R_static": 1.0
+      },
+      {
+        "sigma_Hlim_MPa": 1199.999,
+        "rho_red_mm": 5.0,
+        "Rz10_um": 13.229171023896168,
+        "C_ZR": 0.0800002,
+        "Z_R": 0.8880695126370864,
+        "Z_R_static": 1.0
+      },
+      {
+        "sigma_Hlim_MPa": 1199.999,
+        "rho_red_mm": 10.0,
+        "Rz10_um": 10.5,
+        "C_ZR": 0.0800002,
+        "Z_R": 0.9046372104968237,
+        "Z_R_static": 1.0
+      },
+      {
+        "sigma_Hlim_MPa": 1199.999,
+        "rho_red_mm": 30.0,
+        "Rz10_um": 7.280293380681664,
+        "C_ZR": 0.0800002,
+        "Z_R": 0.9315318595652181,
+        "Z_R_static": 1.0
+      },
+      {
+        "sigma_Hlim_MPa": 1200.0,
+        "rho_red_mm": 5.0,
+        "Rz10_um": 13.229171023896168,
+        "C_ZR": 0.07999999999999999,
+        "Z_R": 0.8880697761827706,
+        "Z_R_static": 1.0
+      },
+      {
+        "sigma_Hlim_MPa": 1200.0,
+        "rho_red_mm": 10.0,
+        "Rz10_um": 10.5,
+        "C_ZR": 0.07999999999999999,
+        "Z_R": 0.9046374371560516,
+        "Z_R_static": 1.0
+      },
+      {
+        "sigma_Hlim_MPa": 1200.0,
+        "rho_red_mm": 30.0,
+        "Rz10_um": 7.280293380681664,
+        "C_ZR": 0.07999999999999999,
+        "Z_R": 0.9315320247367997,
+        "Z_R_static": 1.0
+      },
+      {
+        "sigma_Hlim_MPa": 1200.001,
+        "rho_red_mm": 5.0,
+        "Rz10_um": 13.229171023896168,
+        "C_ZR": 0.08,
+        "Z_R": 0.8880697761827706,
+        "Z_R_static": 1.0
+      },
+      {
+        "sigma_Hlim_MPa": 1200.001,
+        "rho_red_mm": 10.0,
+        "Rz10_um": 10.5,
+        "C_ZR": 0.08,
+        "Z_R": 0.9046374371560515,
+        "Z_R_static": 1.0
+      },
+      {
+        "sigma_Hlim_MPa": 1200.001,
+        "rho_red_mm": 30.0,
+        "Rz10_um": 7.280293380681664,
+        "C_ZR": 0.08,
+        "Z_R": 0.9315320247367996,
+        "Z_R_static": 1.0
+      },
+      {
+        "sigma_Hlim_MPa": 1500.0,
+        "rho_red_mm": 5.0,
+        "Rz10_um": 13.229171023896168,
+        "C_ZR": 0.08,
+        "Z_R": 0.8880697761827706,
+        "Z_R_static": 1.0
+      },
+      {
+        "sigma_Hlim_MPa": 1500.0,
+        "rho_red_mm": 10.0,
+        "Rz10_um": 10.5,
+        "C_ZR": 0.08,
+        "Z_R": 0.9046374371560515,
+        "Z_R_static": 1.0
+      },
+      {
+        "sigma_Hlim_MPa": 1500.0,
+        "rho_red_mm": 30.0,
+        "Rz10_um": 7.280293380681664,
+        "C_ZR": 0.08,
+        "Z_R": 0.9315320247367996,
+        "Z_R_static": 1.0
+      }
+    ]
+  },
+  "self_checks": [
+    {
+      "name": "lower_plateau_and_850_boundary",
+      "passed": true,
+      "detail": {
+        "C_600": 0.15,
+        "C_849.999": 0.15,
+        "C_850": 0.15,
+        "C_850.001": 0.14999980000000002
+      }
+    },
+    {
+      "name": "linear_range_and_1200_boundary",
+      "passed": true,
+      "detail": {
+        "C_1000": 0.12,
+        "C_1199.999": 0.0800002,
+        "C_1200": 0.07999999999999999,
+        "C_1200.001": 0.08,
+        "C_1500": 0.08
+      }
+    },
+    {
+      "name": "static_factor_is_unity",
+      "passed": true,
+      "detail": "eq. (57): Z_L = Z_v = Z_R = 1.0"
+    },
+    {
+      "name": "rz10_equal_reference_3_gives_ZR_unity",
+      "passed": true,
+      "detail": "Z_R=(3/3)^C=1 for every C when Rz10=3 um"
+    },
+    {
+      "name": "asymmetric_mean_Rz_equation49",
+      "passed": true,
+      "detail": {
+        "pinion_Rz_um": 3.0,
+        "gear_Rz_um": 18.0,
+        "pair_mean_Rz_um": 10.5
+      }
+    },
+    {
+      "name": "unit_rho_red_10mm_preserves_Rz10_in_um",
+      "passed": true,
+      "detail": {
+        "rho_red_mm": 10.0,
+        "pair_mean_Rz_um": 10.5,
+        "Rz10_um": 10.5
+      }
+    },
+    {
+      "name": "all_reference_values_finite_positive",
+      "passed": true,
+      "detail": "153 values checked"
+    }
+  ],
+  "errors": []
+}

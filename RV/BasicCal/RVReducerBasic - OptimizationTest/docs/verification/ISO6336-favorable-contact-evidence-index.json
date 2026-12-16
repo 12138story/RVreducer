@@ -1,0 +1,50 @@
+{
+  "baseline_commit": "3a91c8b",
+  "files": [
+    {
+      "path": "D:\\Workspace\\iso6336_review\\favorable_contact\\before.json",
+      "bytes": 1277811,
+      "sha256": "a8b9bed199b0f02ec63ef2aff9ac2391c56fe13bb188cc8735d2b2a155e5fb24"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\favorable_contact\\verified.json",
+      "bytes": 727215,
+      "sha256": "bf485374fd5d74df6342db98740a0c8648ede36ce46cf9dc2d00005ff7f4b4e7"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\favorable_contact\\installed.json",
+      "bytes": 727215,
+      "sha256": "bf485374fd5d74df6342db98740a0c8648ede36ce46cf9dc2d00005ff7f4b4e7"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\favorable_contact\\method-b-results.json",
+      "bytes": 2247649,
+      "sha256": "3797d9079ae93d8bc2c0ce23951e4aaafccc3044adae471dbd3d47d29adc20a6"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\favorable_contact\\load-results.json",
+      "bytes": 2553319,
+      "sha256": "2a770a70ed973540505b758b3f6102ca1e923f208935c073650aec0de55289ec"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\favorable_contact\\shaft-results.json",
+      "bytes": 82355,
+      "sha256": "024170eb76323d954414734218a855ac15b9b5c5e0d3d50aece678b38b0b349f"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\favorable_contact\\nonfinite-output-fields.json",
+      "bytes": 2773,
+      "sha256": "dc320c1f520b93d55a638b914c1ef84665241ac32e1d0575f2bf319b5bbf3e78"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\favorable_contact\\deployment.json",
+      "bytes": 1174,
+      "sha256": "67cecdf6a1d8f6d830f84bed58d327ed0d8a30119aaa0d0a52659fd2f06dd042"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\favorable_contact\\FavorableContactProbe-before.dll",
+      "bytes": 151412224,
+      "sha256": "1c7be93dc3c229911640ce05f699a0cf0d0ae950bede4d5002c38476144f58d6"
+    }
+  ]
+}

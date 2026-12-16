@@ -1,0 +1,261 @@
+{
+  "status": "NC01 remains an unimplemented internal ZB analysis; internal ZD=1 explicit rule confirmed",
+  "product_changed": false,
+  "build": false,
+  "deployed": false,
+  "delegation_job": "dsh-mxptlbx5-hwk-3",
+  "delegation_session": "session-9edeb4c6-583e-4d9a-9961-856d27ab1a9b",
+  "nominal_reference_cases": 4,
+  "reference_errors": [],
+  "public_diagnostic_cases": 5,
+  "observed": [
+    {
+      "z": [
+        20,
+        -80
+      ],
+      "ZB": 1.0,
+      "ZD": 1.0,
+      "nonfinite_indices": [
+        9,
+        53,
+        54,
+        145,
+        146,
+        147,
+        151,
+        174,
+        175,
+        176,
+        181,
+        195,
+        196,
+        246
+      ],
+      "finite_product_mismatches": []
+    },
+    {
+      "z": [
+        30,
+        -120
+      ],
+      "ZB": 1.0,
+      "ZD": 1.0,
+      "nonfinite_indices": [
+        9,
+        53,
+        54,
+        145,
+        146,
+        147,
+        151,
+        174,
+        175,
+        176,
+        181,
+        195,
+        196,
+        246
+      ],
+      "finite_product_mismatches": []
+    },
+    {
+      "z": [
+        40,
+        -160
+      ],
+      "ZB": 1.0,
+      "ZD": 1.0,
+      "nonfinite_indices": [
+        9,
+        53,
+        54,
+        121,
+        122,
+        123,
+        124,
+        127,
+        128,
+        129,
+        130,
+        131,
+        134,
+        135,
+        136,
+        137,
+        138,
+        139,
+        145,
+        146,
+        147,
+        151,
+        174,
+        175,
+        176,
+        181,
+        195,
+        196,
+        246,
+        263,
+        264,
+        265,
+        266
+      ],
+      "finite_product_mismatches": []
+    },
+    {
+      "z": [
+        40,
+        -80
+      ],
+      "ZB": 1.0,
+      "ZD": 1.0,
+      "nonfinite_indices": [
+        9,
+        53,
+        54,
+        121,
+        122,
+        123,
+        124,
+        127,
+        128,
+        129,
+        130,
+        131,
+        134,
+        135,
+        136,
+        137,
+        138,
+        139,
+        145,
+        146,
+        147,
+        151,
+        174,
+        175,
+        176,
+        181,
+        195,
+        196,
+        246,
+        263,
+        264,
+        265,
+        266
+      ],
+      "finite_product_mismatches": []
+    },
+    {
+      "z": [
+        50,
+        -150
+      ],
+      "ZB": 1.0,
+      "ZD": 1.0,
+      "nonfinite_indices": [
+        9,
+        53,
+        54,
+        121,
+        122,
+        123,
+        124,
+        127,
+        128,
+        129,
+        130,
+        131,
+        134,
+        135,
+        136,
+        137,
+        138,
+        139,
+        145,
+        146,
+        147,
+        151,
+        174,
+        175,
+        176,
+        181,
+        195,
+        196,
+        246,
+        263,
+        264,
+        265,
+        266
+      ],
+      "finite_product_mismatches": []
+    }
+  ],
+  "runtime_and_source_identity": [
+    {
+      "path": "D:\\Workspace\\iso6336_review\\eq60_fix\\after\\bin\\Probe.dll",
+      "sha256": "80983a023c1f284ea0fe6e5430db60d7f7f89234f1b5db509ac69872f3f6863c"
+    },
+    {
+      "path": "RVReducerDesignApp\\bin\\Debug\\net8.0-windows\\RVReducerBasic.dll",
+      "sha256": "99694b75004704f17ba0ed0a8185a32efe0cbbf22face6c7f597178821c34716"
+    },
+    {
+      "path": "D:\\Workspace\\softdevelop\\RV\\BasicCal\\RVReducerBasic - OptimizationTest\\RVReducerBasic\\InvoluteContactFactors.cpp",
+      "sha256": "81b08ff3c9148951a2a3f7ac1b36d841249584d6ca54d3c59415695aa9910118"
+    },
+    {
+      "path": "D:\\Workspace\\softdevelop\\RV\\BasicCal\\RVReducerBasic - OptimizationTest\\RVReducerBasic\\InvoluteGearPairGeometryZJ.cpp",
+      "sha256": "f7044ec1cb57b71e2b0010c12e036d816dd6f1115400be19e55a4f91d948bf6f"
+    }
+  ],
+  "files": [
+    {
+      "path": "D:\\Workspace\\iso6336_review\\internal_contact_dec16\\public-observations.json",
+      "size": 51253,
+      "sha256": "6188b7b20459e4e4bc4db5ab2ad4efe930852dd7ee9ae8d39a2431defddf659d"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\internal_contact_dec16\\main-reference-review.json",
+      "size": 1504,
+      "sha256": "c204441eee3e4f49aa2348ff60d35aa210533ff0b51a687a0856c94b8dc2e960"
+    },
+    {
+      "path": "D:\\Workspace\\softdevelop\\RV\\BasicCal\\RVReducerBasic - OptimizationTest\\tests\\ISO6336InternalContactAudit\\observe.py",
+      "size": 3607,
+      "sha256": "6569b77f2933dc38c32ef496ad57161ad5bfb1809f0e2207a0b0fc1f2b2be99d"
+    },
+    {
+      "path": "D:\\Workspace\\softdevelop\\RV\\BasicCal\\RVReducerBasic - OptimizationTest\\tests\\ISO6336InternalContactAudit\\review_reference.py",
+      "size": 1555,
+      "sha256": "ef37fb96482e6ecc9213486d31f4431ce6fe0aa47ae5e0582913ff38125a947d"
+    },
+    {
+      "path": "D:\\Workspace\\softdevelop\\RV\\BasicCal\\RVReducerBasic - OptimizationTest\\tests\\ISO6336ExistingCodeAudit\\dsh_internal_contact_dec16\\reference.py",
+      "size": 21947,
+      "sha256": "228296f80bf3efb02b8a4ec91923269df92d98c59aa557ee6025bc8737fe88c4"
+    },
+    {
+      "path": "D:\\Workspace\\softdevelop\\RV\\BasicCal\\RVReducerBasic - OptimizationTest\\tests\\ISO6336ExistingCodeAudit\\dsh_internal_contact_dec16\\reference.json",
+      "size": 32297,
+      "sha256": "308d5e17546a5c3d5a0f3243de9f5b7b6bd3d2ba4591035ef89bd81374c6934d"
+    },
+    {
+      "path": "D:\\Workspace\\softdevelop\\RV\\BasicCal\\RVReducerBasic - OptimizationTest\\tests\\ISO6336ExistingCodeAudit\\dsh_internal_contact_dec16\\report.md",
+      "size": 28264,
+      "sha256": "f1cc0ff1050738c03492c7f1aa2f624660acb0ad022c20d6a0951247ce9e8c70"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\Desktop\\机械设计ISO\\ISO6336-2-2019.pdf",
+      "size": 1682153,
+      "sha256": "7c06ddbc8b6c3cf3b876b64a45d38f2032471f418a872a11845758ccb59793dc"
+    }
+  ],
+  "limits": [
+    "No complete internal geometry or strength passes",
+    "Nominal positive-roll and tooth-count screens are not actual root-shortening proofs",
+    "No automatic implementation of missing internal contact scenario",
+    "No changes to deferred high-contact-ratio, hardness/work-hardening or YDT scopes"
+  ]
+}

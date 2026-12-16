@@ -1,4 +1,81 @@
 ﻿#include "TANInvoluteGear.h"
+#include <limits>
+
+
+namespace {
+// Intersection required by ISO 21771:2007, 7.6 (last paragraph).
+// Scope: external gear, non-protuberance rack, normal circular cutter-tip arc,
+// equal tool/gear pressure angles, finished in this generating operation.
+// This is a kinematic derivation, not another algebraic ISO formula.
+double RackUndercutRootDiameter(double radius, double alpha, double normalAlpha,
+    double cosBeta, double addendum, double corner, double shift)
+{
+    const double invalid = std::numeric_limits<double>::quiet_NaN();
+    const double base = radius * cos(alpha);
+    const double centreY = shift - addendum + corner;
+    const double centreX = ((-addendum + corner) * tan(normalAlpha)
+        - corner / cos(normalAlpha)) / cosBeta;
+    if (!(radius > 0 && alpha > 0 && alpha < Pi / 2 && corner >= 0 &&
+          corner <= addendum && radius + shift - addendum > 0))
+        return invalid;
+
+    // Rack point (u,v), translation radius*phi, then rotation phi into
+    // the gear frame. Envelope condition: (u+radius*phi)*u' + v*v' = 0.
+    // Normal circular corner projected to the transverse plane:
+    // u=cx+rho*cos(t)/cosBeta, v=cy+rho*sin(t).
+    // Therefore w=u+radius*phi=cosBeta*v*cot(t). The parameter ends
+    // at -normalAlpha, not -alpha. Includes the sharp-corner rho=0 limit.
+    const auto position = [=](double t, double& w, double& v, double& phi) {
+        const double u = centreX + corner * cos(t) / cosBeta;
+        v = centreY + corner * sin(t);
+        w = cosBeta * v / tan(t);
+        phi = (w - u) / radius;
+    };
+    const auto radial = [&](double t) {
+        double w, v, phi;
+        position(t, w, v, phi);
+        return hypot(w, radius + v);
+    };
+    const double baseV = -radius * sin(alpha) * sin(alpha);
+    const double basePhi = (-baseV / tan(alpha) - (baseV - shift) * tan(alpha)) / radius;
+    const auto residual = [&](double t) {
+        double w, v, phi;
+        position(t, w, v, phi);
+        const double rad = hypot(w, radius + v);
+        if (!(rad >= base)) return invalid;
+        const double xi = sqrt((rad - base) * (rad + base)) / base;
+        // Positive involute branch has polar angle baseAngle-(xi-atan(xi)).
+        return phi - basePhi + alpha - atan2(w, radius + v) + xi - atan(xi);
+    };
+
+    // First locate the base-circle crossing; never reflect a negative roll
+    // coordinate or accept the negative-involute join as the physical root.
+    double low = -Pi / 2;
+    double high = -normalAlpha;
+    if (!(radial(low) < base && radial(high) > base)) return invalid;
+    for (int i = 0; i < 100; ++i) {
+        const double mid = (low + high) / 2;
+        if (radial(mid) < base) low = mid;
+        else high = mid;
+    }
+    low = high;
+    high = -normalAlpha;
+    double fLow = residual(low);
+    double fHigh = residual(high);
+    if (!(std::isfinite(fLow) && std::isfinite(fHigh) && fLow < 0 && fHigh > 0))
+        return invalid; // Includes an intersection unresolved at machine precision.
+    for (int i = 0; i < 100; ++i) {
+        const double mid = (low + high) / 2;
+        const double fMid = residual(mid);
+        if (!std::isfinite(fMid)) return invalid;
+        if (high - low <= 1e-12 && fabs(fMid) <= 1e-11)
+            return 2 * radial(mid);
+        if (fMid > 0) high = mid;
+        else low = mid;
+    }
+    return invalid;
+}
+}
 
 // 单齿轮几何与变位求解；普通版与 ZJ 版算法分别保留。
 
@@ -172,8 +249,8 @@ void CInvoluteGearTAN::CSingleInvoluteTAN::DefineSingleGearGeometryZJ(double Inm
 	IOSingleGearObj.q_min = InOtherSingleGearData[20];//机械加工余量q_min
 	IOSingleGearObj.d_y = InOtherSingleGearData[21];//任意直径
 	IOSingleGearObj.Cutter = InOtherSingleGearData[22];//刀具类型 0齿条刀  1 插齿刀
-	IOSingleGearObj.h_aP0 = InOtherSingleGearData[23];//齿条刀的齿顶高系数
-	IOSingleGearObj.rho_aP0 = InOtherSingleGearData[24];//齿条刀的齿顶圆半径系数
+	IOSingleGearObj.h_aP0 = InOtherSingleGearData[23];//法向基本齿条刀齿顶高/mn
+	IOSingleGearObj.rho_aP0 = InOtherSingleGearData[24];//法向刀尖圆角半径/mn；端面截面为椭圆
 	IOSingleGearObj.z0 = InOtherSingleGearData[25];//插齿刀具参数-插齿刀齿数
 	IOSingleGearObj.a0 = InOtherSingleGearData[26];//插齿刀具参数-插齿刀加工中心距
 	IOSingleGearObj.d_a0 = InOtherSingleGearData[27];//插齿刀具参数-插齿刀具齿顶直径
@@ -237,8 +314,10 @@ void CInvoluteGearTAN::CSingleInvoluteTAN::CalSingleGearBasicGeometryZJ()
 	s_ni = s_n + E_sni;
 	x_Es = x + E_sns / (2 * mn * tan(alpha_n));
 	x_Ei = x + E_sni / (2 * mn * tan(alpha_n));
-	T_sn = E_sni - E_sns;//依据BS ISO 21771:2007的Figure 37
-	T_snv = 2 * (q_max - q_min) / cos(alpha_n) - T_sn; //T_snv不知道是啥！这里依据BS ISO 21771:2007的公式122
+	// ISO 21771:2007, 7.3/7.4: tolerance width is upper minus lower.
+	// From (122), q_max-q_min=(T_sn+T_snv)*cos(alpha_n)/2.
+	T_sn = E_sns - E_sni;
+	T_snv = 2 * (q_max - q_min) / cos(alpha_n) - T_sn;
 	x_EsV = x_Ei + q_max / (mn * sin(alpha_n));
 	x_EiV = x_Es + q_min / (mn * sin(alpha_n));
 	CalEISingleData(x, 0, mSingleData);     //这里计算的是一部分理论值，下面两个是实际值
@@ -253,8 +332,12 @@ void CInvoluteGearTAN::CSingleInvoluteTAN::CalSingleGearBasicGeometryZJ()
 	df = d - 2.0 * IOMeshIndex * h_f;
 	da = d + 2.0 * IOMeshIndex * h_a;
 	rho_fP = Rhf_fPx * mn;
-	h_FaP0 = h_fP - rho_fP * (1 - sin(alpha_n));
-	x_Emin = h_FaP0 / mn - Z * (1 - cos(2 * alpha_t)) / (4 * cos(beta));
+	// ISO 21771:2007 (135): the cutter straight tip flank determines
+	// the undercut limit, not the independent gear basic-rack root data.
+	h_FaP0 = mn * (h_aP0 - rho_aP0 * (1 - sin(alpha_n)));
+	x_Emin = Cutter == 0 && Z > 0
+		? h_FaP0 / mn - Z * (1 - cos(2 * alpha_t)) / (4 * cos(beta))
+		: std::numeric_limits<double>::quiet_NaN();
 	Wk = 2 * x * mn * sin(alpha_n) + (mn * cos(alpha_n) * (Pi * (k - 0.5) + Z * invalpha_t));
 	dm = (da + df) / 2;
 	rb = db / 2;
@@ -297,35 +380,60 @@ double CInvoluteGearTAN::CSingleInvoluteTAN::CalGearParad_FE(double InX_E)
 // 模块职责：按原有刀具及加工条件计算齿根渐开线起始直径。
 double CInvoluteGearTAN::CSingleInvoluteTAN::CalGearParad_Ff(double InX_E)
 {
-	double dFf;
-	if (Angle == 0)
-	{
-		if (Cutter == 0)
-		{
-			dFf = sqrt(pow(d * sin(alpha_t) - 2 * (h_aP0 * mn - InX_E * mn - rho_aP0 * mn * (1 - sin(alpha_n))) / sin(alpha_t), 2) + pow(db, 2));
-		}
-		else if (Cutter == 1)
-		{
-			dFf = sqrt(pow(2 * a0 * sin(alpha_wt0) - sqrt(pow(d_Fa0, 2) - pow(d_b0, 2)) * IOMeshIndex, 2)) + pow(db, 2);
-		}
-	}
-	else if (Angle == 1)
-	{
-		double xi_t;
-		double alpha_Ff;
-		if (Cutter == 0)
-		{
-			xi_t = tan(alpha_t);
-			alpha_Ff = atan(xi_t - 4 * (h_aP0 * mn - rho_aP0 * mn * (1 - sin(alpha_t)) / mn - InX_E) * cos(beta) / (Z * sin(2 * alpha_t)));
-			//d_Ff = sqrt(pow(d * sin(alpha_t) - 2 * (h_aP0 * mn - InX_E * mn - rho_aP0 * mn * (1 - sin(alpha_n))) / sin(alpha_t), 2) + pow(db, 2)); //X_E使用的平均值
-		}
-		else if (Cutter == 1)
-		{
-			double xi_wt0 = 0;
-			alpha_Ff = atan(z0 * (xi_wt0 - tan(acos(d_b0 / d_Fa0))) / fabs(Z) + xi_wt0);
-			//d_Ff = sqrt(pow(2 * a0 * sin(alpha_wt0) - sqrt(pow(d_Fa0, 2) - pow(d_b0, 2)) * IOMeshIndex, 2)) + pow(db, 2);
-		}
-		dFf = db / cos(alpha_Ff);
-	}
-	return dFf;
+    const double invalid = std::numeric_limits<double>::quiet_NaN();
+    if (Angle != 0 && Angle != 1) return invalid;
+    if (Cutter == 0)
+    {
+        if (!(Z > 0 && mn > 0 && d > 0 && db > 0 && alpha_t > 0 && alpha_t < Pi / 2 &&
+              h_aP0 > 0 && rho_aP0 >= 0 && rho_aP0 <= h_aP0 && std::isfinite(InX_E)))
+            return invalid;
+        const double tipCentre = Pi / 4 + (-h_aP0 + rho_aP0) * tan(alpha_n)
+            - rho_aP0 / cos(alpha_n);
+        if (tipCentre < 0) return invalid; // overlapping normal cutter-tip arcs
+        // P0 parameters are the normal basic rack, ISO 21771:2007 4.2.3.
+        // Its corner ends at normal parameter -alpha_n; projecting the
+        // corner to the transverse plane produces an ellipse, not a circle.
+        const double straightHeight = h_aP0 - rho_aP0 * (1.0 - sin(alpha_n));
+        const double twiceRoll = d * sin(alpha_t)
+            - 2.0 * mn * (straightHeight - InX_E) / sin(alpha_t);
+        if (!std::isfinite(twiceRoll)) return invalid;
+        if (twiceRoll < 0)
+        {
+            if (s_pr != 0 || d / 2 + mn * (InX_E - h_aP0) <= 0 ||
+                InX_E - h_aP0 + rho_aP0 >= 0)
+                return invalid; // positive root radius and monotone corner branch
+            // On this rack corner the physical positive-involute crossing
+            // lies between the base crossing and the negative-involute join.
+            // Thus db <= dFf <= hypot(db,twiceRoll). For a minute undercut
+            // this interval can be smaller than the declared numerical
+            // diameter resolution (1e-10 relative). Use its midpoint with
+            // maximum geometric error <=5e-11*db, rather than an ill-
+            // conditioned angular root. This is a bounded approximation,
+            // not a general negative-roll clipping rule.
+            const double upperDiameter = hypot(db, twiceRoll);
+            if (upperDiameter - db <= 1e-10 * db)
+                return db + (upperDiameter - db) / 2;
+            return RackUndercutRootDiameter(d / 2, alpha_t, alpha_n, cos(beta),
+                h_aP0 * mn, rho_aP0 * mn, InX_E * mn);
+        }
+        // Normal-rack projected straight-flank/corner join, without undercut.
+        // A transverse circular-corner model uses different input semantics.
+        if (Angle == 0) return hypot(twiceRoll, db);
+        const double rollAngle = tan(alpha_t)
+            - 4.0 * (straightHeight - InX_E) * cos(beta) / (Z * sin(2.0 * alpha_t));
+        return db / cos(atan(rollAngle));
+    }
+    if (Cutter == 1)
+    {
+        const double twiceRoll = 2.0 * a0 * sin(alpha_wt0)
+            - sqrt(d_Fa0 * d_Fa0 - d_b0 * d_b0) * IOMeshIndex;
+        if (!std::isfinite(twiceRoll) || (Z > 0 && twiceRoll < 0))
+            return invalid; // pinion-cutter undercut envelope not implemented
+        if (Angle == 0) return hypot(twiceRoll, db);
+        const double workingRoll = tan(alpha_wt0);
+        const double tipRoll = tan(acos(d_b0 / d_Fa0));
+        const double rollAngle = z0 / Z * (workingRoll - tipRoll) + workingRoll;
+        return db / cos(atan(rollAngle));
+    }
+    return invalid;
 }

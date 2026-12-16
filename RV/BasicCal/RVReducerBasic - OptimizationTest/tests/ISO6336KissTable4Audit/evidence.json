@@ -1,0 +1,38 @@
+{
+  "status": "measured_and_independently_verified",
+  "executor": "main reviewer; no computer-use and no new DeepSeek delegation",
+  "software": "KISSsoft 2022-SP4",
+  "case_count": 11,
+  "calculation_success_count": 11,
+  "original_project_sha256": "f1c88e6390408f7fc38c5ee40a8d802eb88ab4ba9e70c6a217073633a1ca5349",
+  "files": [
+    {
+      "path": "D:\\Workspace\\softdevelop\\RV\\BasicCal\\RVReducerBasic - OptimizationTest\\tests\\ISO6336KissTable4Audit\\measure-com-sta.ps1",
+      "sha256": "971d01b3eec2dc4a4d210db3618057c2734558bf3b188feed7c2c1135b60ac72"
+    },
+    {
+      "path": "D:\\Workspace\\softdevelop\\RV\\BasicCal\\RVReducerBasic - OptimizationTest\\tests\\ISO6336KissTable4Audit\\actual-com-measurements.json",
+      "sha256": "ec7c288a736a49e1cbbbe4de2fa354cbeeb88280c56a39353719dc6182eebf51"
+    },
+    {
+      "path": "D:\\Workspace\\softdevelop\\RV\\BasicCal\\RVReducerBasic - OptimizationTest\\tests\\ISO6336KissTable4Audit\\analyze.py",
+      "sha256": "9d6cd4e82be2a8b120e77fae779d230cf997e84134fa264bdc0970779f2c7d0d"
+    },
+    {
+      "path": "D:\\Workspace\\softdevelop\\RV\\BasicCal\\RVReducerBasic - OptimizationTest\\tests\\ISO6336KissTable4Audit\\analysis.json",
+      "sha256": "8e599fd51ea35ccdea0d46ee78170f5be814d017af583d3943bc420dd5bbbbf2"
+    },
+    {
+      "path": "D:\\kisssoft2022\\bin\\KISSsoft.exe",
+      "sha256": "50d3398037fbf3da32556b0b97bf9f3641c04a4fa9559c39181e7b14e9cd5fa9"
+    },
+    {
+      "path": "D:\\kisssoft2022\\bin\\KISSsoftCOM2022.exe",
+      "sha256": "328a0a0224bf3e171815994c2fdd9aef06b51b6a4566b9a6ee923991ddd5cac9"
+    },
+    {
+      "path": "D:\\kisssoft2022\\ext\\skript\\oldISO_newISO.skript",
+      "sha256": "9927db2af9288ccf6991494de504d4190fe1e0b547715fe2eb12ef7a70113379"
+    }
+  ]
+}

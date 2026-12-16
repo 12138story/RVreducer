@@ -1,4 +1,4 @@
-﻿using System.ComponentModel;
+using System.ComponentModel;
 using System.Runtime.InteropServices;
 using System.Text;
 using System.Windows;
@@ -255,69 +255,7 @@ namespace RVReducerDesignApp
                     var savedData = AppDataStorage.LoadAllDataFromPath(chosenFile);
                     if (savedData != null)
                     {
-                        // 恢复 Shaft 并绘制
-                        var page = mRVElementSet.mCrankShaftSystem.mCrankShaft.mShaftDesignPage;
-                        page.currentShaft = savedData.ShaftData;
-                        if (page.currentShaft != null)
-                        {
-                            page.currentShaft.RebuildComponentDict();
-                            if (page.Pcanvas.ActualWidth == 0)
-                            {
-                                RoutedEventHandler handler = null;
-                                handler = (s, e) =>
-                                {
-                                    page.currentShaft.DrawShaftWithComponents(
-                                        page.annotationCanvas,
-                                        page.Pcanvas
-                                    );
-                                    page.Pcanvas.Loaded -= handler; // 只执行一次
-                                };
-                                page.Pcanvas.Loaded += handler;
-                            }
-                            else
-                            {
-                                page.currentShaft.DrawShaftWithComponents(
-                                    page.annotationCanvas,
-                                    page.Pcanvas
-                                );
-                            }
-                        }
-                        else
-                        {
-                            MessageBox.Show("读取到的文件中没有 ShaftData，无法恢复曲轴。", "提示", MessageBoxButton.OK, MessageBoxImage.Information);
-                        }
-                        // 恢复页面数据字典
-                        DisplayLoadedData(savedData.PageDictData);
-                        var sys = mRVElementSet.mCrankShaftSystem;
-
-                        // 绑定所有的圆锥滚子轴承
-                        var tapBearings = page.currentShaft.Bearings.Where(b => b.BearingType == "圆锥滚子轴承").OrderBy(b => b.BaseOffsetX).ToList();
-                        var tapered0 = sys.mBearingList.FirstOrDefault(b => b.mTreeViewItem.Header.ToString() == "左侧圆锥滚子轴承");
-                        if (tapered0 != null && tapBearings.Count > 0) tapered0.CanvasGraphic = tapBearings[0];
-
-                        var tapered1 = sys.mBearingList.FirstOrDefault(b => b.mTreeViewItem.Header.ToString() == "右侧圆锥滚子轴承");
-                        if (tapered1 != null && tapBearings.Count > 1) tapered1.CanvasGraphic = tapBearings[1];
-
-                        // 绑定所有的摆线轮
-                        var cycWheels = page.currentShaft.CycloidWheels.OrderBy(c => c.BaseOffsetX).ToList();
-                        var logicCyc0 = sys.mCrankShaftSystemCycloidPinionList.FirstOrDefault(c => c.mTreeViewItem.Header.ToString() == "左侧摆线轮");
-                        if (logicCyc0 != null && cycWheels.Count > 0) logicCyc0.CanvasGraphic = cycWheels[0];
-
-                        var logicCyc1 = sys.mCrankShaftSystemCycloidPinionList.FirstOrDefault(c => c.mTreeViewItem.Header.ToString() == "右侧摆线轮");
-                        if (logicCyc1 != null && cycWheels.Count > 1) logicCyc1.CanvasGraphic = cycWheels[1];
-
-                        // 绑定所有的滚针轴承
-                        var needleBearings = page.currentShaft.Bearings.Where(b => b.BearingType == "滚针轴承").OrderBy(b => b.BaseOffsetX).ToList();
-                        var brg0 = sys.mCrankShaftSystemSlewingBearingList.FirstOrDefault(b => b.mTreeViewItem.Header.ToString() == "左侧摆线轮滚针轴承");
-                        if (brg0 != null && needleBearings.Count > 0) brg0.CanvasGraphic = needleBearings[0];
-
-                        var brg1 = sys.mCrankShaftSystemSlewingBearingList.FirstOrDefault(b => b.mTreeViewItem.Header.ToString() == "右侧摆线轮滚针轴承");
-                        if (brg1 != null && needleBearings.Count > 1) brg1.CanvasGraphic = needleBearings[1];
-
-                        // 绑定齿轮(如有行星轮)
-                        var gears = page.currentShaft.Gears.OrderBy(g => g.BaseOffsetX).ToList();
-                        var logicGear = sys.mCrankShaftSystemGearList.FirstOrDefault(g => g.mTreeViewItem.Header.ToString() == "曲轴行星轮");
-                        if (logicGear != null && gears.Count > 0) logicGear.CanvasGraphic = gears[0];
+                        RestoreProjectData(savedData);
                     }
                     else
                     {
@@ -329,6 +267,78 @@ namespace RVReducerDesignApp
                     MessageBox.Show($"读取失败：{ex.Message}", "错误", MessageBoxButton.OK, MessageBoxImage.Error);
                 }
             }
+        }
+
+        internal void RestoreProjectData(AppSavedData savedData)
+        {
+            ArgumentNullException.ThrowIfNull(savedData);
+            // 页面参数可以独立于曲轴模型保存和恢复。
+            if (savedData.ShaftData == null)
+            {
+                DisplayLoadedData(savedData.PageDictData);
+                return;
+            }
+
+            // 恢复 Shaft 并绘制
+            var page = mRVElementSet.mCrankShaftSystem.mCrankShaft.mShaftDesignPage;
+            var loadedShaft = savedData.ShaftData;
+            page.currentShaft = loadedShaft;
+            if (page.currentShaft != null)
+            {
+                page.currentShaft.RebuildComponentDict();
+                if (page.Pcanvas.ActualWidth == 0)
+                {
+                    RoutedEventHandler handler = null;
+                    handler = (s, e) =>
+                    {
+                        loadedShaft.DrawShaftWithComponents(
+                            page.annotationCanvas,
+                            page.Pcanvas
+                        );
+                        page.Pcanvas.Loaded -= handler; // 只执行一次
+                    };
+                    page.Pcanvas.Loaded += handler;
+                }
+                else
+                {
+                    page.currentShaft.DrawShaftWithComponents(
+                        page.annotationCanvas,
+                        page.Pcanvas
+                    );
+                }
+            }
+            // 恢复页面数据字典
+            DisplayLoadedData(savedData.PageDictData);
+            var sys = mRVElementSet.mCrankShaftSystem;
+
+            // 绑定所有的圆锥滚子轴承
+            var tapBearings = page.currentShaft.Bearings.Where(b => b.BearingType == "圆锥滚子轴承").OrderBy(b => b.BaseOffsetX).ToList();
+            var tapered0 = sys.mBearingList.FirstOrDefault(b => b.mTreeViewItem.Header.ToString() == "左侧圆锥滚子轴承");
+            if (tapered0 != null && tapBearings.Count > 0) tapered0.CanvasGraphic = tapBearings[0];
+
+            var tapered1 = sys.mBearingList.FirstOrDefault(b => b.mTreeViewItem.Header.ToString() == "右侧圆锥滚子轴承");
+            if (tapered1 != null && tapBearings.Count > 1) tapered1.CanvasGraphic = tapBearings[1];
+
+            // 绑定所有的摆线轮
+            var cycWheels = page.currentShaft.CycloidWheels.OrderBy(c => c.BaseOffsetX).ToList();
+            var logicCyc0 = sys.mCrankShaftSystemCycloidPinionList.FirstOrDefault(c => c.mTreeViewItem.Header.ToString() == "左侧摆线轮");
+            if (logicCyc0 != null && cycWheels.Count > 0) logicCyc0.CanvasGraphic = cycWheels[0];
+
+            var logicCyc1 = sys.mCrankShaftSystemCycloidPinionList.FirstOrDefault(c => c.mTreeViewItem.Header.ToString() == "右侧摆线轮");
+            if (logicCyc1 != null && cycWheels.Count > 1) logicCyc1.CanvasGraphic = cycWheels[1];
+
+            // 绑定所有的滚针轴承
+            var needleBearings = page.currentShaft.Bearings.Where(b => b.BearingType == "滚针轴承").OrderBy(b => b.BaseOffsetX).ToList();
+            var brg0 = sys.mCrankShaftSystemSlewingBearingList.FirstOrDefault(b => b.mTreeViewItem.Header.ToString() == "左侧摆线轮滚针轴承");
+            if (brg0 != null && needleBearings.Count > 0) brg0.CanvasGraphic = needleBearings[0];
+
+            var brg1 = sys.mCrankShaftSystemSlewingBearingList.FirstOrDefault(b => b.mTreeViewItem.Header.ToString() == "右侧摆线轮滚针轴承");
+            if (brg1 != null && needleBearings.Count > 1) brg1.CanvasGraphic = needleBearings[1];
+
+            // 绑定齿轮(如有行星轮)
+            var gears = page.currentShaft.Gears.OrderBy(g => g.BaseOffsetX).ToList();
+            var logicGear = sys.mCrankShaftSystemGearList.FirstOrDefault(g => g.mTreeViewItem.Header.ToString() == "曲轴行星轮");
+            if (logicGear != null && gears.Count > 0) logicGear.CanvasGraphic = gears[0];
         }
 
         private void DisplayLoadedData(Dictionary<string, Dictionary<string, double>> bigDict)
@@ -476,6 +486,17 @@ namespace RVReducerDesignApp
             }
 
             // 2. 数据节点已全部恢复，统一且唯一的执行一次数据字典的注入
+            var invGearPair = mRVElementSet.mInvGearPair;
+            double fallbackSunContactSafetyMinimum =
+                invGearPair.mGears[0].mDataStorageDict[CTANInvGearPair.ContactSafetyMinimumKey].Value;
+            double? savedSunContactSafetyMinimum = null;
+            var fallbackSunLoadFactorValues = new Dictionary<string, double>();
+            foreach (string key in CTANInvGearPair.SharedLoadFactorDeclarationKeys)
+            {
+                fallbackSunLoadFactorValues[key] =
+                    invGearPair.mGears[0].mDataStorageDict[key].Value;
+            }
+            var savedSunLoadFactorValues = new Dictionary<string, double>();
             foreach (var kv in bigDict)
             {
                 string pageName = kv.Key;
@@ -485,6 +506,19 @@ namespace RVReducerDesignApp
                     p?.GetDataKey() == pageName || p?.mTreeViewItem?.Header?.ToString() == pageName);
                 if (pageObj != null)
                 {
+                    bool isSunGearPage = ReferenceEquals(pageObj, invGearPair.mGears[0]);
+                    if (isSunGearPage)
+                    {
+                        // 旧工程两列不同时保持原实际计算采用的太阳轮值，不静默改用行星轮列值。
+                        if (dataDict.TryGetValue(CTANInvGearPair.ContactSafetyMinimumKey, out double savedSunValue))
+                            savedSunContactSafetyMinimum = savedSunValue;
+                        // 三项修形/接触区共用声明逐项捕获太阳轮页已保存值；缺项由回退值补齐。
+                        foreach (string key in CTANInvGearPair.SharedLoadFactorDeclarationKeys)
+                        {
+                            if (dataDict.TryGetValue(key, out double savedValue))
+                                savedSunLoadFactorValues[key] = savedValue;
+                        }
+                    }
                     foreach (var dkv in dataDict)
                     {
                         if (pageObj.mDataStorageDict.ContainsKey(dkv.Key))
@@ -494,6 +528,9 @@ namespace RVReducerDesignApp
                     }
                 }
             }
+            // 上述按页直接写 Value 会拆掉两轮公共绑定；末尾按 savedSun ?? 加载前太阳轮值恢复两轮共用与绑定。
+            invGearPair.RebindSharedContactSafetyMinimum(savedSunContactSafetyMinimum, fallbackSunContactSafetyMinimum);
+            invGearPair.RebindSharedLoadFactorDeclarations(savedSunLoadFactorValues, fallbackSunLoadFactorValues);
         }
         private void Help_Click(object sender, RoutedEventArgs e)
         {

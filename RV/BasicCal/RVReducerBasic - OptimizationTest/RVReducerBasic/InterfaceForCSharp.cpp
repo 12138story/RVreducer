@@ -1,5 +1,7 @@
 ﻿#include "InterfaceForCSharp.h"
 #include "BearingCalculators.h"
+#include <cmath>
+#include <limits>
 void CalTotalTorqueAndRPM(double *Indata, double *OutData)
 {
 	ConvertInputDataToRVSetTotalObj(Indata, gRVReducer);
@@ -77,6 +79,76 @@ void CalInvGearTolerence(double *Indata, double *OutData)
 //	}
 //
 // }
+// Report the calculation's geometry contract without silently replacing
+// nominal dimensions by an arbitrarily selected manufacturing limit.
+void GetInvGearGeometryStatus(int* OutStatus)
+{
+    auto& pair = gRVReducer.mFirstGearPair;
+    for (int i = 0; i < 2; ++i) {
+        const auto& g = *pair.mGearPtrList[i];
+        int status = 0;
+        if (g.E_sns != 0 || g.E_sni != 0 || g.Ada_upper != 0 || g.Ada_lower != 0)
+            status |= 1;
+        if (g.Cutter == 0 && g.Z > 0 && g.x < g.x_Emin)
+            status |= 2;
+        if (!std::isfinite(g.mSingleData.d_Ff)) status |= 4;
+        if (!std::isfinite(g.mESingleData.d_Ff) || !std::isfinite(g.mISingleData.d_Ff))
+            status |= 8;
+        if (g.E_sns < g.E_sni || g.Ada_upper < g.Ada_lower) status |= 16;
+        if (g.d_Na < g.d_Fa - 1e-8) status |= 32;
+        if (g.s_pr != 0) status |= 64;
+        OutStatus[i] = status;
+    }
+}
+
+void CalInvGearManufacturingCorners(int* InDivideIndex, double* InInputData,
+    double* OutData, int* OutStatus)
+{
+    const double invalid = std::numeric_limits<double>::quiet_NaN();
+    for (int i = 0; i < 16 * 14; ++i) OutData[i] = invalid;
+    for (int i = 0; i < 16; ++i) OutStatus[i] = 2;
+    // Construct a separate object. Copying the pair would retain gear-pointer
+    // aliases to the original object and could mutate the nominal calculation.
+    CInvoluteGearTAN pair;
+    ConvertInputDataToInvObj(InDivideIndex, InInputData, pair);
+    if (!(pair.mPinion.Z > 0 && pair.mGear.Z > 0 && pair.mn > 0 &&
+          pair.alpha_n > 0 && pair.alpha_n < Pi / 2 && fabs(pair.beta) < Pi / 2)) return;
+    for (const auto* g : pair.mGearPtrList) {
+        if (g->Cutter != 0 || g->s_pr != 0 || g->q_max != 0 || g->q_min != 0)
+            return; // No finished/roughing process ambiguity in this comparison.
+        if (g->E_sns < g->E_sni || g->Ada_upper < g->Ada_lower) {
+            for (int i = 0; i < 16; ++i) OutStatus[i] = 4;
+            return;
+        }
+    }
+    pair.CalGearPairGeometryZJ();
+    for (int row = 0; row < 16; ++row) {
+        double shifts[2];
+        for (int j = 0; j < 2; ++j) {
+            auto& g = *pair.mGearPtrList[j];
+            const bool lowerShift = (row & (1 << (2 * j))) != 0;
+            const bool lowerTip = (row & (1 << (2 * j + 1))) != 0;
+            shifts[j] = lowerShift ? g.x_Ei : g.x_Es;
+            g.CalEISingleData(shifts[j], lowerTip ? g.Ada_lower : g.Ada_upper,
+                g.mSingleData);
+            g.d_Ff = g.mSingleData.d_Ff;
+            g.d_Fa = g.mSingleData.d_Fa;
+        }
+        pair.CalGearPairCommonGeomtryParaZJ();
+        const auto& p = pair.mPinion;
+        const auto& g = pair.mGear;
+        const double values[] = {shifts[0], shifts[1], p.d_Fa, g.d_Fa,
+            p.d_Ff, g.d_Ff, p.d_Nf, g.d_Nf, p.d_Na, g.d_Na,
+            pair.g_alpha, pair.Xi_alpha, pair.alpha_wt, pair.a_w};
+        bool valid = true;
+        for (int k = 0; k < 14; ++k) {
+            OutData[row * 14 + k] = values[k];
+            valid = valid && std::isfinite(values[k]);
+        }
+        OutStatus[row] = valid && pair.g_alpha > 0 ? 0 : 1;
+    }
+}
+
 void CalInvGearStress2(int *InDivideIndex, double *InInputData, double *OutData)
 {
 	ConvertInputDataToInvObj(InDivideIndex, InInputData, gRVReducer.mFirstGearPair);
@@ -447,106 +519,96 @@ void CalGeometry(double *Indata, double *OutData)
 		//{
 		//	gRVReducer.mFirstGearPair.mGear = gRVReducer.mFirstGearPair.mPinion;//!!!!这里貌似全给了！覆盖了
 		// }
-		if (i == 1)
-		{
-			gRVReducer.mFirstGearPair.mPinion = gRVReducer.mFirstGearPair.mGear;
-		}
-		OutData[i * mGearIndex + tempIndex] = gRVReducer.mFirstGearPair.mPinion.d;
-		OutData[i * mGearIndex + tempIndex + 1] = gRVReducer.mFirstGearPair.mPinion.mt;
-		OutData[i * mGearIndex + tempIndex + 2] = gRVReducer.mFirstGearPair.mPinion.m_x;
-		OutData[i * mGearIndex + tempIndex + 3] = gRVReducer.mFirstGearPair.mPinion.p_z;
-		OutData[i * mGearIndex + tempIndex + 4] = gRVReducer.mFirstGearPair.mPinion.beta_b;
-		OutData[i * mGearIndex + tempIndex + 5] = gRVReducer.mFirstGearPair.mPinion.db;
-		OutData[i * mGearIndex + tempIndex + 6] = gRVReducer.mFirstGearPair.mPinion.d_Na;
-		OutData[i * mGearIndex + tempIndex + 7] = gRVReducer.mFirstGearPair.mPinion.beta_y;
-		OutData[i * mGearIndex + tempIndex + 8] = gRVReducer.mFirstGearPair.mPinion.gamma_y;
-		OutData[i * mGearIndex + tempIndex + 9] = gRVReducer.mFirstGearPair.mPinion.alpha_yt;
-		OutData[i * mGearIndex + tempIndex + 10] = gRVReducer.mFirstGearPair.mPinion.d_Nf;
-		OutData[i * mGearIndex + tempIndex + 11] = gRVReducer.mFirstGearPair.mPinion.alpha_yn;
-		OutData[i * mGearIndex + tempIndex + 12] = gRVReducer.mFirstGearPair.mPinion.xi_y;
-		OutData[i * mGearIndex + tempIndex + 13] = gRVReducer.mFirstGearPair.mPinion.rho_y;
-		OutData[i * mGearIndex + tempIndex + 14] = gRVReducer.mFirstGearPair.mPinion.invalpha_yt;
-		OutData[i * mGearIndex + tempIndex + 15] = gRVReducer.mFirstGearPair.mPinion.invalpha_t;
-		OutData[i * mGearIndex + tempIndex + 16] = gRVReducer.mFirstGearPair.mPinion.tau;
-		OutData[i * mGearIndex + tempIndex + 17] = gRVReducer.mFirstGearPair.mPinion.p_t;
-		OutData[i * mGearIndex + tempIndex + 18] = gRVReducer.mFirstGearPair.mPinion.p_n;
-		OutData[i * mGearIndex + tempIndex + 19] = gRVReducer.mFirstGearPair.mPinion.p_yt;
-		OutData[i * mGearIndex + tempIndex + 20] = gRVReducer.mFirstGearPair.mPinion.p_yn;
-		OutData[i * mGearIndex + tempIndex + 21] = gRVReducer.mFirstGearPair.mPinion.p_x;
-		OutData[i * mGearIndex + tempIndex + 22] = gRVReducer.mFirstGearPair.mPinion.p_bt;
-		OutData[i * mGearIndex + tempIndex + 23] = gRVReducer.mFirstGearPair.mPinion.p_bn;
-		OutData[i * mGearIndex + tempIndex + 24] = gRVReducer.mFirstGearPair.mPinion.p_et;
-		OutData[i * mGearIndex + tempIndex + 25] = gRVReducer.mFirstGearPair.mPinion.p_en;
-		OutData[i * mGearIndex + tempIndex + 26] = gRVReducer.mFirstGearPair.mPinion.d_v;
-		OutData[i * mGearIndex + tempIndex + 27] = gRVReducer.mFirstGearPair.mPinion.h_aP;
-		OutData[i * mGearIndex + tempIndex + 28] = gRVReducer.mFirstGearPair.mPinion.h_fP;
-		OutData[i * mGearIndex + tempIndex + 29] = gRVReducer.mFirstGearPair.mPinion.h;
-		OutData[i * mGearIndex + tempIndex + 30] = gRVReducer.mFirstGearPair.mPinion.dw;
-		OutData[i * mGearIndex + tempIndex + 31] = gRVReducer.mFirstGearPair.mPinion.s_yt;
-		OutData[i * mGearIndex + tempIndex + 32] = gRVReducer.mFirstGearPair.mPinion.s_t;
-		OutData[i * mGearIndex + tempIndex + 33] = gRVReducer.mFirstGearPair.mPinion.psi_y;
-		OutData[i * mGearIndex + tempIndex + 34] = gRVReducer.mFirstGearPair.mPinion.psi;
-		OutData[i * mGearIndex + tempIndex + 35] = gRVReducer.mFirstGearPair.mPinion.psi_b;
-		OutData[i * mGearIndex + tempIndex + 36] = gRVReducer.mFirstGearPair.mPinion.e_yt;
-		OutData[i * mGearIndex + tempIndex + 37] = gRVReducer.mFirstGearPair.mPinion.e_t;
-		OutData[i * mGearIndex + tempIndex + 38] = gRVReducer.mFirstGearPair.mPinion.eta_y;
-		OutData[i * mGearIndex + tempIndex + 39] = gRVReducer.mFirstGearPair.mPinion.eta;
-		OutData[i * mGearIndex + tempIndex + 40] = gRVReducer.mFirstGearPair.mPinion.eta_b;
-		OutData[i * mGearIndex + tempIndex + 41] = gRVReducer.mFirstGearPair.mPinion.s_yn;
-		OutData[i * mGearIndex + tempIndex + 42] = gRVReducer.mFirstGearPair.mPinion.s_n;
-		OutData[i * mGearIndex + tempIndex + 43] = gRVReducer.mFirstGearPair.mPinion.e_yn;
-		OutData[i * mGearIndex + tempIndex + 44] = gRVReducer.mFirstGearPair.mPinion.e_n;
-		OutData[i * mGearIndex + tempIndex + 45] = gRVReducer.mFirstGearPair.mPinion.s_ns;
-		OutData[i * mGearIndex + tempIndex + 46] = gRVReducer.mFirstGearPair.mPinion.s_ni;
-		OutData[i * mGearIndex + tempIndex + 47] = gRVReducer.mFirstGearPair.mPinion.x_Es;
-		OutData[i * mGearIndex + tempIndex + 48] = gRVReducer.mFirstGearPair.mPinion.x_Ei;
-		OutData[i * mGearIndex + tempIndex + 49] = gRVReducer.mFirstGearPair.mPinion.Wk;
-		OutData[i * mGearIndex + tempIndex + 50] = gRVReducer.mFirstGearPair.mPinion.x_EsV;
-		OutData[i * mGearIndex + tempIndex + 51] = gRVReducer.mFirstGearPair.mPinion.x_EiV;
-		OutData[i * mGearIndex + tempIndex + 52] = gRVReducer.mFirstGearPair.mPinion.x_Emin;
+		const auto& gear = *gRVReducer.mFirstGearPair.mGearPtrList[i];
+		OutData[i * mGearIndex + tempIndex] = gear.d;
+		OutData[i * mGearIndex + tempIndex + 1] = gear.mt;
+		OutData[i * mGearIndex + tempIndex + 2] = gear.m_x;
+		OutData[i * mGearIndex + tempIndex + 3] = gear.p_z;
+		OutData[i * mGearIndex + tempIndex + 4] = gear.beta_b;
+		OutData[i * mGearIndex + tempIndex + 5] = gear.db;
+		OutData[i * mGearIndex + tempIndex + 6] = gear.d_Na;
+		OutData[i * mGearIndex + tempIndex + 7] = gear.beta_y;
+		OutData[i * mGearIndex + tempIndex + 8] = gear.gamma_y;
+		OutData[i * mGearIndex + tempIndex + 9] = gear.alpha_yt;
+		OutData[i * mGearIndex + tempIndex + 10] = gear.d_Nf;
+		OutData[i * mGearIndex + tempIndex + 11] = gear.alpha_yn;
+		OutData[i * mGearIndex + tempIndex + 12] = gear.xi_y;
+		OutData[i * mGearIndex + tempIndex + 13] = gear.rho_y;
+		OutData[i * mGearIndex + tempIndex + 14] = gear.invalpha_yt;
+		OutData[i * mGearIndex + tempIndex + 15] = gear.invalpha_t;
+		OutData[i * mGearIndex + tempIndex + 16] = gear.tau;
+		OutData[i * mGearIndex + tempIndex + 17] = gear.p_t;
+		OutData[i * mGearIndex + tempIndex + 18] = gear.p_n;
+		OutData[i * mGearIndex + tempIndex + 19] = gear.p_yt;
+		OutData[i * mGearIndex + tempIndex + 20] = gear.p_yn;
+		OutData[i * mGearIndex + tempIndex + 21] = gear.p_x;
+		OutData[i * mGearIndex + tempIndex + 22] = gear.p_bt;
+		OutData[i * mGearIndex + tempIndex + 23] = gear.p_bn;
+		OutData[i * mGearIndex + tempIndex + 24] = gear.p_et;
+		OutData[i * mGearIndex + tempIndex + 25] = gear.p_en;
+		OutData[i * mGearIndex + tempIndex + 26] = gear.d_v;
+		OutData[i * mGearIndex + tempIndex + 27] = gear.h_aP;
+		OutData[i * mGearIndex + tempIndex + 28] = gear.h_fP;
+		OutData[i * mGearIndex + tempIndex + 29] = gear.h;
+		OutData[i * mGearIndex + tempIndex + 30] = gear.dw;
+		OutData[i * mGearIndex + tempIndex + 31] = gear.s_yt;
+		OutData[i * mGearIndex + tempIndex + 32] = gear.s_t;
+		OutData[i * mGearIndex + tempIndex + 33] = gear.psi_y;
+		OutData[i * mGearIndex + tempIndex + 34] = gear.psi;
+		OutData[i * mGearIndex + tempIndex + 35] = gear.psi_b;
+		OutData[i * mGearIndex + tempIndex + 36] = gear.e_yt;
+		OutData[i * mGearIndex + tempIndex + 37] = gear.e_t;
+		OutData[i * mGearIndex + tempIndex + 38] = gear.eta_y;
+		OutData[i * mGearIndex + tempIndex + 39] = gear.eta;
+		OutData[i * mGearIndex + tempIndex + 40] = gear.eta_b;
+		OutData[i * mGearIndex + tempIndex + 41] = gear.s_yn;
+		OutData[i * mGearIndex + tempIndex + 42] = gear.s_n;
+		OutData[i * mGearIndex + tempIndex + 43] = gear.e_yn;
+		OutData[i * mGearIndex + tempIndex + 44] = gear.e_n;
+		OutData[i * mGearIndex + tempIndex + 45] = gear.s_ns;
+		OutData[i * mGearIndex + tempIndex + 46] = gear.s_ni;
+		OutData[i * mGearIndex + tempIndex + 47] = gear.x_Es;
+		OutData[i * mGearIndex + tempIndex + 48] = gear.x_Ei;
+		OutData[i * mGearIndex + tempIndex + 49] = gear.Wk;
+		OutData[i * mGearIndex + tempIndex + 50] = gear.x_EsV;
+		OutData[i * mGearIndex + tempIndex + 51] = gear.x_EiV;
+		OutData[i * mGearIndex + tempIndex + 52] = gear.x_Emin;
 		int tempIndexk = 6; // 下面for循环中数据个数
 		for (int k = 0; k < 3; k++)
 		{
-			if (k == 1)
-			{
-				gRVReducer.mFirstGearPair.mPinion.mSingleData = gRVReducer.mFirstGearPair.mPinion.mESingleData;
-			}
-			else if (k == 2)
-			{
-				gRVReducer.mFirstGearPair.mPinion.mSingleData = gRVReducer.mFirstGearPair.mPinion.mISingleData;
-			}
-			OutData[i * mGearIndex + tempIndex + 53 + k * tempIndexk] = gRVReducer.mFirstGearPair.mPinion.mSingleData.d_a;
-			OutData[i * mGearIndex + tempIndex + 54 + k * tempIndexk] = gRVReducer.mFirstGearPair.mPinion.mSingleData.d_Fa;
-			OutData[i * mGearIndex + tempIndex + 55 + k * tempIndexk] = gRVReducer.mFirstGearPair.mPinion.mSingleData.d_fe;
-			OutData[i * mGearIndex + tempIndex + 56 + k * tempIndexk] = gRVReducer.mFirstGearPair.mPinion.mSingleData.h_a;
-			OutData[i * mGearIndex + tempIndex + 57 + k * tempIndexk] = gRVReducer.mFirstGearPair.mPinion.mSingleData.d_Ff;
-			OutData[i * mGearIndex + tempIndex + 58 + k * tempIndexk] = gRVReducer.mFirstGearPair.mPinion.mSingleData.h_f;
+			const auto& snapshot = k == 0 ? gear.mSingleData : (k == 1 ? gear.mESingleData : gear.mISingleData);
+			OutData[i * mGearIndex + tempIndex + 53 + k * tempIndexk] = snapshot.d_a;
+			OutData[i * mGearIndex + tempIndex + 54 + k * tempIndexk] = snapshot.d_Fa;
+			OutData[i * mGearIndex + tempIndex + 55 + k * tempIndexk] = snapshot.d_fe;
+			OutData[i * mGearIndex + tempIndex + 56 + k * tempIndexk] = snapshot.h_a;
+			OutData[i * mGearIndex + tempIndex + 57 + k * tempIndexk] = snapshot.d_Ff;
+			OutData[i * mGearIndex + tempIndex + 58 + k * tempIndexk] = snapshot.h_f;
 		}
-		OutData[i * mGearIndex + tempIndex + 71] = gRVReducer.mFirstGearPair.mPinion.g_f;
-		OutData[i * mGearIndex + tempIndex + 72] = gRVReducer.mFirstGearPair.mPinion.g_a;
-		OutData[i * mGearIndex + tempIndex + 73] = gRVReducer.mFirstGearPair.mPinion.zn;
-		OutData[i * mGearIndex + tempIndex + 74] = gRVReducer.mFirstGearPair.mPinion.h_fx;
-		OutData[i * mGearIndex + tempIndex + 75] = gRVReducer.mFirstGearPair.mPinion.dm;
-		OutData[i * mGearIndex + tempIndex + 76] = gRVReducer.mFirstGearPair.mPinion.rb;
-		OutData[i * mGearIndex + tempIndex + 77] = gRVReducer.mFirstGearPair.mPinion.rm;
-		OutData[i * mGearIndex + tempIndex + 78] = gRVReducer.mFirstGearPair.mPinion.ra;
-		OutData[i * mGearIndex + tempIndex + 79] = gRVReducer.mFirstGearPair.mPinion.rf;
-		OutData[i * mGearIndex + tempIndex + 80] = gRVReducer.mFirstGearPair.mPinion.c_F;
-		OutData[i * mGearIndex + tempIndex + 81] = gRVReducer.mFirstGearPair.mPinion.T_sn;
-		OutData[i * mGearIndex + tempIndex + 82] = gRVReducer.mFirstGearPair.mPinion.T_snv;
-		OutData[i * mGearIndex + tempIndex + 83] = gRVReducer.mFirstGearPair.mPinion.rho_fP;
-		OutData[i * mGearIndex + tempIndex + 84] = gRVReducer.mFirstGearPair.mPinion.h_FaP0;
-		OutData[i * mGearIndex + tempIndex + 85] = gRVReducer.mFirstGearPair.mPinion.c;
-		OutData[i * mGearIndex + tempIndex + 86] = gRVReducer.mFirstGearPair.mPinion.phi_alpha;
-		OutData[i * mGearIndex + tempIndex + 87] = gRVReducer.mFirstGearPair.mPinion.phi_beta;
-		OutData[i * mGearIndex + tempIndex + 88] = gRVReducer.mFirstGearPair.mPinion.phi_gama;
-		OutData[i * mGearIndex + tempIndex + 89] = gRVReducer.mFirstGearPair.mPinion.phi_j;
-		OutData[i * mGearIndex + tempIndex + 90] = gRVReducer.mFirstGearPair.mPinion.v_gf;
-		OutData[i * mGearIndex + tempIndex + 91] = gRVReducer.mFirstGearPair.mPinion.v_ga;
-		OutData[i * mGearIndex + tempIndex + 92] = gRVReducer.mFirstGearPair.mPinion.K_gf;
-		OutData[i * mGearIndex + tempIndex + 93] = gRVReducer.mFirstGearPair.mPinion.K_ga;
-		OutData[i * mGearIndex + tempIndex + 94] = gRVReducer.mFirstGearPair.mPinion.zeta;
-		OutData[i * mGearIndex + tempIndex + 95] = gRVReducer.mFirstGearPair.mPinion.zeta_f;
+		OutData[i * mGearIndex + tempIndex + 71] = gear.g_f;
+		OutData[i * mGearIndex + tempIndex + 72] = gear.g_a;
+		OutData[i * mGearIndex + tempIndex + 73] = gear.zn;
+		OutData[i * mGearIndex + tempIndex + 74] = gear.h_fx;
+		OutData[i * mGearIndex + tempIndex + 75] = gear.dm;
+		OutData[i * mGearIndex + tempIndex + 76] = gear.rb;
+		OutData[i * mGearIndex + tempIndex + 77] = gear.rm;
+		OutData[i * mGearIndex + tempIndex + 78] = gear.ra;
+		OutData[i * mGearIndex + tempIndex + 79] = gear.rf;
+		OutData[i * mGearIndex + tempIndex + 80] = gear.c_F;
+		OutData[i * mGearIndex + tempIndex + 81] = gear.T_sn;
+		OutData[i * mGearIndex + tempIndex + 82] = gear.T_snv;
+		OutData[i * mGearIndex + tempIndex + 83] = gear.rho_fP;
+		OutData[i * mGearIndex + tempIndex + 84] = gear.h_FaP0;
+		OutData[i * mGearIndex + tempIndex + 85] = gear.c;
+		OutData[i * mGearIndex + tempIndex + 86] = gear.phi_alpha;
+		OutData[i * mGearIndex + tempIndex + 87] = gear.phi_beta;
+		OutData[i * mGearIndex + tempIndex + 88] = gear.phi_gama;
+		OutData[i * mGearIndex + tempIndex + 89] = gear.phi_j;
+		OutData[i * mGearIndex + tempIndex + 90] = gear.v_gf;
+		OutData[i * mGearIndex + tempIndex + 91] = gear.v_ga;
+		OutData[i * mGearIndex + tempIndex + 92] = gear.K_gf;
+		OutData[i * mGearIndex + tempIndex + 93] = gear.K_ga;
+		OutData[i * mGearIndex + tempIndex + 94] = gear.zeta;
+		OutData[i * mGearIndex + tempIndex + 95] = gear.zeta_f;
 	}
 }
 

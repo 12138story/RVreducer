@@ -34,9 +34,10 @@ void CInvoluteGearTAN::CalDynamicFactorKV()
 	N = mPinion.n / n_E1;
 	//在主共振区内的临界转速比N_S
 	//在主共振区内的临界转速比N_S
-	if (F_t * K_A / b < 100)
+	const double lineLoad = K_A * K_gama * F_t / b;
+	if (lineLoad < 100)
 	{
-		N_S = 0.5 + 0.35 * sqrt(F_t * K_A / (100.0 * b));
+		N_S = 0.5 + 0.35 * sqrt(lineLoad / 100.0);
 	}
 	else
 	{
@@ -74,25 +75,44 @@ void CInvoluteGearTAN::CalDynamicFactorKV()
 	}
 	f_pb = max(mPinion.f_pb, mGear.f_pb);
 	f_falpha = max(mPinion.f_falpha, mGear.f_falpha);
-	if (mPinion.MaterialType==mGear.MaterialType)
-	{
-		y_alpha = mPinion.Get_y_alpha(f_pb,Velocity);
-	}
-	else
-	{
-		double y_alpha1 = mPinion.Get_y_alpha(f_pb, Velocity);
-		double y_alpha2 = mGear.Get_y_alpha(f_pb, Velocity);
-		y_alpha = (y_alpha1 + y_alpha2) / 2.0;
-	}
-	//Method A
-	y_p = y_alpha;
-	//存疑
-	y_f = 0.075 * f_falpha;
-	f_pb_eff = f_pb - y_p;
-	f_falpha_eff = f_falpha - y_f;
-	Bp = c_p * f_pb_eff / (K_A * F_t / b);//Bp,Bf,Bk是考虑轮齿偏差及修形对动载荷的影响的无量纲参数
-	Bf = c_p * f_falpha_eff / (K_A * F_t / b);
-	Bk = (1 - c_p * C_a / (K_A * F_t / b));
+    // ISO 6336-1:2019, 6.5.4 and 8.3.6.2: profile running-in uses
+    // the same material/speed rule as pitch running-in, with ffalpha as input.
+    y_p = mPinion.Get_y_alpha(f_pb, Velocity);
+    y_f = mPinion.Get_y_alpha(f_falpha, Velocity);
+    if ((mPinion.MaterialType != mGear.MaterialType || mPinion.sigma_Hlim != mGear.sigma_Hlim))
+    {
+        y_p = 0.5 * (y_p + mGear.Get_y_alpha(f_pb, Velocity));
+        y_f = 0.5 * (y_f + mGear.Get_y_alpha(f_falpha, Velocity));
+    }
+    y_alpha = y_p;
+    f_pb_eff = f_pb - y_p;
+    f_falpha_eff = f_falpha - y_f;
+    Bp = c_p * f_pb_eff / lineLoad;
+    Bf = c_p * f_falpha_eff / lineLoad;
+
+    // Formula (17), including its absolute value and tolerance-class footnote.
+    // If no numerical tip/root relief is supplied, use Table 8's Cay.
+    // IsProfileModification describes deformation compensation (KHalpha),
+    // not whether a numerical relief amount was specified.
+    if (mPinion.ToleranceClass >= 6 || mGear.ToleranceClass >= 6)
+    {
+        Bk = 1.0;
+    }
+    else
+    {
+        double relief = min(mPinion.C_a + mGear.C_f, mGear.C_a + mPinion.C_f);
+        if (mPinion.C_a == 0.0 && mGear.C_a == 0.0 &&
+            mPinion.C_f == 0.0 && mGear.C_f == 0.0)
+        {
+            const auto runningInRelief = [](double limit) {
+                return pow(limit / 97.0 - 18.45, 2) / 18.0 + 1.5;
+            };
+            relief = runningInRelief(mPinion.sigma_Hlim);
+            if ((mPinion.MaterialType != mGear.MaterialType || mPinion.sigma_Hlim != mGear.sigma_Hlim))
+                relief = 0.5 * (relief + runningInRelief(mGear.sigma_Hlim));
+        }
+        Bk = abs(1.0 - c_p * relief / lineLoad);
+    }
 
 	if (N <= N_S)//亚临界区,大多数工业齿轮在此区间内工作
 	{
@@ -111,6 +131,17 @@ void CInvoluteGearTAN::CalDynamicFactorKV()
 	{
 		K_v = Cv5 * Bp + Cv6 * Bf + Cv7 + (Cv1 * Bp + Cv2 * Bf + Cv4 * Bk + 1 - (Cv5 * Bp + Cv6 * Bf + Cv7)) / 0.35 * (1.5 - N);
 	}
+
+    // 6.2.6: outside the main resonance range, use 2 for load capacity
+    // calculations when Method B produces a larger value. Within resonance
+    // retain the calculated result: Method A assessment is still required.
+    if ((N <= N_S || N > 1.15) && K_v > 2.0)
+        K_v = 2.0;
+
+    // 6.3: a calculated factor below unity is replaced by unity. Keep NaN
+    // visible to the caller rather than turning an invalid result into 1.
+    if (K_v < 1.0)
+        K_v = 1.0;
 
 }
 
@@ -178,29 +209,26 @@ void CInvoluteGearTAN::CalFaceLoadFactorsKHbetaKFbeta()
 	{
 		F_beta_x =  1.33 * B1 * f_sh + B2 * f_ma;
 	}
-	else//接触区良好
-	{
-		double F_beta_x_min = 0.005*F_m / b;
-		//有疑问,用的两轮偏差均值
-		double F_beta_x_min2 = 0.5*(mGear.f_Hbeta + mPinion.f_Hbeta);
-		//double F_beta_x_min = 0.005*F_m / b;
-		if (F_beta_x_min < F_beta_x_min2)
-		{
-			F_beta_x_min = F_beta_x_min2;
-		}
-		//double F_beta_x_min = max(0.005*F_m / b, 0.5*f_Hbeta);
-		//double f_Hbeta5 = round(2*(4 + 0.35*sqrt(b)) + 0.05*(sqrt(d_1) + sqrt(d_2)))/2.0;
-		double f_Hbeta5 = round(2 * (4 + 0.35*sqrt(b)) + 0.05*(2*sqrt(d_1))) / 2.0;
-		F_beta_x = abs(1.33*B1*f_sh - f_Hbeta5);
-		//if (F_beta_x < F_beta_x_min)
-		//{
-		//	F_beta_x = F_beta_x_min;
-		//}
-	}
+    else // Verified favourable contact-pattern position.
+    {
+        // ISO 1328-1:2013, 5.3.4.1, class 5, with 5.2.3 rounding.
+        // Preserve this interface's existing pinion-diameter convention.
+        const double rawSlope = 0.05 * sqrt(d_1) + 0.35 * sqrt(b) + 4.0;
+        const double unit = rawSlope > 10.0 ? 1.0 : (rawSlope >= 5.0 ? 0.5 : 0.1);
+        const double f_Hbeta5 = round(rawSlope / unit) * unit;
+        F_beta_x = abs(1.33 * B1 * f_sh - f_Hbeta5);
+    }
+    // ISO 6336-1:2019, (54), (55), (58): both contact-pattern branches
+    // require a minimum initial misalignment. Retain the legacy conservative
+    // two-gear arithmetic-mean convention; it is not a new ISO pairing rule.
+    const double minimum = max(0.005 * F_m / b,
+        0.5 * (mGear.f_Hbeta + mPinion.f_Hbeta));
+    F_beta_x = max(F_beta_x, minimum);
+
 	//F_beta_x = 5.29;
 	double y_beta;
 	double x_beta;
-	if (mPinion.MaterialType==mGear.MaterialType)
+	if (mPinion.MaterialType == mGear.MaterialType && mPinion.sigma_Hlim == mGear.sigma_Hlim)
 	{
 		y_beta = mPinion.Get_y_beta(mPinion.MaterialType, F_beta_x, Velocity);
 		x_beta = mPinion.get_x_beta(mPinion.MaterialType);
@@ -208,8 +236,8 @@ void CInvoluteGearTAN::CalFaceLoadFactorsKHbetaKFbeta()
 	else
 	{
 		y_beta = (mPinion.Get_y_beta(mPinion.MaterialType, F_beta_x, Velocity)+
-			mGear.Get_y_beta(mPinion.MaterialType, F_beta_x, Velocity))/2;
-		x_beta = (mPinion.get_x_beta(mPinion.MaterialType)+ mGear.get_x_beta(mPinion.MaterialType))/2;
+			mGear.Get_y_beta(mGear.MaterialType, F_beta_x, Velocity))/2;
+		x_beta = (mPinion.get_x_beta(mPinion.MaterialType)+ mGear.get_x_beta(mGear.MaterialType))/2;
 	}
 	F_beta_y = F_beta_x - y_beta;//有效当量螺旋线偏啮量
 	//K_Hbeta ISO 6336-1第50页，还有b_cal
@@ -235,19 +263,18 @@ void CInvoluteGearTAN::CalFaceLoadFactorsKHbetaKFbeta()
 void CInvoluteGearTAN::CalFaceLoadFactorsKHalphaKFalpha()
 {
 	F_tH = F_t * K_A * K_v * K_gama * K_Hbeta;//端平面内起决定作用的切向载荷
-	double Tempy_alpha = 0;
-	Tempy_alpha = 0.075*(max(f_pb, f_falpha));
-	double TempCoef = 0;
-	//mPinion.IsProfileModification = 0;
-	//Tempy_alpha
-	if (mPinion.IsProfileModification == 0)//是否进行齿廓修形以补偿变形,0未补偿
-	{
-		TempCoef = f_pb - Tempy_alpha;
-	}
-	else
-	{
-		TempCoef = 0.5*(max(f_pb, f_falpha) - Tempy_alpha);
-	}
+    // 8.3.2: profile form deviation replaces base pitch deviation when larger.
+    // Verified profile compensation permits 50% of the selected tolerance.
+    double deviation = max(f_pb, f_falpha);
+    if (mPinion.IsProfileModification != 0)
+        deviation *= 0.5;
+
+    // 8.3.6: use the selected deviation in the material/speed running-in rule.
+    double allowance = mPinion.Get_y_alpha(deviation, Velocity);
+    if (mPinion.MaterialType != mGear.MaterialType || mPinion.sigma_Hlim != mGear.sigma_Hlim)
+        allowance = 0.5 * (allowance + mGear.Get_y_alpha(deviation, Velocity));
+    const double TempCoef = deviation - allowance;
+
 	if (Xi_Gama <= 2)
 	{
 		K_Falpha = Xi_Gama / 2 * (0.9 + 0.4 * c_gamaalpha * TempCoef / (F_tH / b));
@@ -280,15 +307,17 @@ void CInvoluteGearTAN::Calf_sh()
 {
 	_CiteGearPara
 
-	if (d_1 / d_sh < 1.15)
-	{
-		IsShaftStiffening = 0;
-	}
-	else
-	{
-		IsShaftStiffening = 1;
-	}
-	if (IsShaftStiffening==0)
+	// ISO 6336-1:2019, Figure 13 footnote a (PDF 68/printed 60):
+	// stiffening is assumed for d_1/d_sh >= 1.15, except that scarcely any
+	// or no stiffening is expected for a pinion sliding on a shaft with a
+	// feather key or similar fitting, nor when normally shrink fitted.
+	// IsShaftStiffening is the user's declaration: 0 = no stiffening
+	// (including those exceptions), 1 = stiffening permitted when the
+	// diameter ratio condition is met. Keep the member unchanged so
+	// repeated calculations use the same declaration.
+	const bool effectiveStiffening =
+		IsShaftStiffening != 0 && d_1 / d_sh >= 1.15;
+	if (!effectiveStiffening)
 	{
 		switch (AssembleType)
 		{
@@ -354,5 +383,8 @@ void CInvoluteGearTAN::Calf_sh()
 		Tempk = 100 / static_cast<double>(n_P);
 		B_x = 0.5 + (200 - Tempk) / Tempk;
 	}
-	f_sh = F_m / b * 0.023 * (abs(B_x + TempValue - 0.3) + 0.3) * pow(TempB / d_1, 2);
+	// ISO 6336-1:2019, 7.5.3.5.2 Eq. 59/60 (PDF 65/printed 57):
+	// k_unit = 0.023 for spur/single-helical; Eq. 60 uses 2*k_unit for
+	// double-helical, so apply the local 2x factor only for GearPairType >= 500.
+	f_sh = F_m / b * 0.023 * (abs(B_x + TempValue - 0.3) + 0.3) * pow(TempB / d_1, 2) * (GearPairType<500 ? 1.0 : 2.0);
 }

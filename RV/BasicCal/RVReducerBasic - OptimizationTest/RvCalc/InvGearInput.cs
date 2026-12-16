@@ -44,10 +44,10 @@ namespace RvCalc
         public double[] 行星轮加工 { get; set; } = new double[ManufactureCount];  // [117..124]
 
         // ── 应用 [125..148] ──
-        /// <summary>太阳轮应用 [125..132]：轮齿是否反向弯折,是否对接触区进行控制,螺旋线修形方式,齿廓修形是否能够补偿变形,行星轮个数,齿坯类型,接触最小安全系数,弯曲最小安全系数</summary>
+        /// <summary>太阳轮应用 [125..132]（前 7 槽有效）：轮齿是否反向弯折,是否对接触区进行控制,螺旋线修形方式,齿廓修形是否能够补偿变形,齿坯类型,单轮SHmin[当前公式未使用],弯曲最小安全系数SFmin,预留0</summary>
         public double[] 太阳轮应用 { get; set; } = new double[AppCount];          // [125..132]
         public double[] 行星轮应用 { get; set; } = new double[AppCount];          // [133..140]
-        /// <summary>公共应用 [141..148]：使用系数,均载系数,轴承间距偏移量,润滑油粘度(v40),修形方法,接触最小安全系数,弯曲最小安全系数</summary>
+        /// <summary>公共应用 [141..148]（前 7 槽有效）：使用系数,均载系数,轴承间距偏移量[当前公式未使用],润滑油粘度(v40),修形方法,两轮共用接触最小安全系数,对级SFmin[当前公式未使用],预留0</summary>
         public double[] 公共应用 { get; set; } = new double[AppCount];            // [141..148]
 
         // ── 公差 [149..160] ──
@@ -58,7 +58,7 @@ namespace RvCalc
         // ── 载荷 [161..163]：扭矩, 转速, 预期寿命 ──
         public double[] 载荷 { get; set; } = new double[LoadCount];               // [161..163]
 
-        // ── 装配 [164..169]：安装类型,是否为刚性轴,行星轮个数,太阳轮轴直径,太阳轮齿宽中点至轴承跨距中点距离,轴承跨距 ──
+        // ── 装配 [164..169]（前 5 槽有效）：安装类型,是否为刚性轴,太阳轮轴弯曲变形当量直径[轴直径],太阳轮齿宽中点至轴承跨距中点距离,轴承跨距,预留0 ──
         public double[] 装配 { get; set; } = new double[AssembleCount];           // [164..169]
 
         // ── 定位 [170..173]：定位面距基准面距离, 定位面 ──
@@ -79,8 +79,8 @@ namespace RvCalc
         public double 螺旋角度 { get => 公共几何[2]; set => 公共几何[2] = value; }
         public double 中心距 { get => 公共几何[3]; set => 公共几何[3] = value; }
         public double 齿轮副类型 { get => 公共几何[4]; set => 公共几何[4] = value; }
-        /// <summary>行星轮个数，同步写入公共几何、两齿轮应用段与装配段（UI 中为公共绑定值）</summary>
-        public double 行星轮个数 { get => 公共几何[5]; set { 公共几何[5] = value; 太阳轮应用[4] = value; 行星轮应用[4] = value; 装配[2] = value; } }
+        /// <summary>行星轮个数，仅写入公共几何[5]（应用[4]为齿坯类型，装配[2]为太阳轮轴直径，不得污染）</summary>
+        public double 行星轮个数 { get => 公共几何[5]; set => 公共几何[5] = value; }
         public double 驱动齿轮 { get => 公共几何[6]; set => 公共几何[6] = value; }
         public double 触点间隙j_bn { get => 公共几何[7]; set => 公共几何[7] = value; }
 
@@ -170,7 +170,7 @@ namespace RvCalc
             螺旋角度 = 0;       // 度（ToArray 时转弧度）
             中心距 = 130;
             齿轮副类型 = 1;     // 一般外啮合齿轮副
-            行星轮个数 = 3;     // 同步写 公共几何[5]/应用[4]×2/装配[2]
+            行星轮个数 = 3;     // 仅写公共几何[5]，不写应用/装配
             驱动齿轮 = 0;       // 0=太阳轮(小齿轮) 驱动, 1=行星轮(大齿轮)
             触点间隙j_bn = 0;
             // 公共几何[8]（转速）由 转速 属性写入
@@ -187,7 +187,7 @@ namespace RvCalc
             sunMat[7] = 1080;      // 抗拉强度 (MPa)
 
             double[] sunMfg = 太阳轮加工;
-            sunMfg[0] = 9;         // 材料类型（DLL 内部 +1 → 10）
+            sunMfg[0] = 10;        // 材料类型（native 一基材料编号：9=VCast，10=Eh）
             sunMfg[1] = 1;         // 加工质量
             sunMfg[2] = 60;        // 表面硬度(HRC)
             sunMfg[3] = 30;        // 芯部硬度(HRC)
@@ -204,10 +204,10 @@ namespace RvCalc
             sunApp[1] = 1;         // 是否对接触区进行控制
             sunApp[2] = 1;         // 螺旋线修形方式
             sunApp[3] = 0;         // 齿廓修形是否能够补偿变形
-            sunApp[4] = 3;         // 行星轮个数（与 公共几何[5] 一致）
-            sunApp[5] = 1;         // 齿坯类型
-            sunApp[6] = 1;         // 接触最小安全系数
-            sunApp[7] = 1;         // 弯曲最小安全系数
+            sunApp[4] = 1;         // 齿坯类型（1=实体齿轮；行星轮个数仅存公共几何[5]）
+            sunApp[5] = 1;         // 单轮 SHmin（当前接触公式使用公共应用[5]，此槽未参与公式）
+            sunApp[6] = 1;         // 弯曲最小安全系数 SFmin
+            sunApp[7] = 0;         // 预留0（native 未读取）
             行星轮应用 = (double[])sunApp.Clone();
 
             double[] commonApp = 公共应用;
@@ -217,7 +217,7 @@ namespace RvCalc
             commonApp[3] = 320;    // 润滑油粘度(v40)
             commonApp[4] = 1.0;    // 修形方法
             commonApp[5] = 1.0;    // 接触最小安全系数
-            commonApp[6] = 1.0;    // 弯曲最小安全系数
+            commonApp[6] = 1.0;    // 对级 SFmin（当前弯曲公式使用每轮应用[6]，此槽未参与公式）
             // [7] 未使用，保持 0
 
             // ── 公差 [149..160]（参考 MAIN_TAN.cpp TestAcdataPinion/TestAcdataGear）──
@@ -246,10 +246,10 @@ namespace RvCalc
             double[] asm = 装配;
             asm[0] = 5;            // 安装类型
             asm[1] = 0;            // 是否为刚性轴
-            asm[2] = 3;            // 行星轮个数
-            asm[3] = 17;           // 太阳轮轴直径 (mm)
-            asm[4] = 0;            // 太阳轮齿宽中点至轴承跨距中点距离 (mm)
-            asm[5] = 34;           // 轴承跨距 (mm)
+            asm[2] = 17;           // 太阳轮轴弯曲变形当量直径（轴直径）(mm)
+            asm[3] = 0;            // 太阳轮齿宽中点至轴承跨距中点距离 (mm)
+            asm[4] = 34;           // 轴承跨距 (mm)
+            asm[5] = 0;            // 预留0（native 未读取）
 
             // ── 定位 [170..173]（参考 CTANInvGearPair.TestInput）──
             太阳轮定位[0] = 9;     // 定位面距基准面距离
@@ -288,7 +288,7 @@ namespace RvCalc
             公共几何[7] = outData[7]; // 触点间隙[j_bn]
             公共几何[8] = outData[8]; // 转速
 
-            // 同步行星轮个数（公共几何 → 应用/装配）
+            // 行星轮个数仅由公共几何[5]驱动；应用[4]为齿坯类型、装配[2]为太阳轮轴直径，不随其改写
             行星轮个数 = 公共几何[5];
             // 同步转速（公共几何 → 载荷段）
             if (outData[8] != 0)

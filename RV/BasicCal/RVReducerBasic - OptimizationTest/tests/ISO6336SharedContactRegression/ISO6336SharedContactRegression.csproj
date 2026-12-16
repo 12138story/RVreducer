@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <PlatformTarget>x64</PlatformTarget>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AssemblyName>ISO6336SharedContactRegression</AssemblyName>
+    <AppAssemblyPath Condition="'$(AppAssemblyPath)' == ''">$(MSBuildThisFileDirectory)..\..\RVReducerDesignApp\bin\Debug\net8.0-windows\RVReducerDesignApp.dll</AppAssemblyPath>
+    <RvCalcAssemblyPath Condition="'$(RvCalcAssemblyPath)' == ''">$(MSBuildThisFileDirectory)..\..\RVReducerDesignApp\bin\Debug\net8.0-windows\RvCalc.dll</RvCalcAssemblyPath>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- Explicit real product binaries; never add ProjectReference here (main owner builds externally). -->
+    <Reference Include="RVReducerDesignApp">
+      <HintPath>$(AppAssemblyPath)</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="RvCalc">
+      <HintPath>$(RvCalcAssemblyPath)</HintPath>
+      <Private>true</Private>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <!-- Match the product's System.Text.Json 10.0.3 dependency to avoid assembly version conflicts. -->
+    <PackageReference Include="System.Text.Json" Version="10.0.3" />
+    <PackageReference Include="HandyControl" Version="3.5.1" />
+  </ItemGroup>
+</Project>

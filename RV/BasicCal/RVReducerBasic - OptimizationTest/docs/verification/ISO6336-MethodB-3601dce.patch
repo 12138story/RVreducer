@@ -1,0 +1,241 @@
+diff --git a/RVReducerBasic/InvoluteLoadFactors.cpp b/RVReducerBasic/InvoluteLoadFactors.cpp
+index c472ccf..f793dce 100644
+--- a/RVReducerBasic/InvoluteLoadFactors.cpp
++++ b/RVReducerBasic/InvoluteLoadFactors.cpp
+@@ -34,9 +34,10 @@ void CInvoluteGearTAN::CalDynamicFactorKV()
+ 	N = mPinion.n / n_E1;
+ 	//在主共振区内的临界转速比N_S
+ 	//在主共振区内的临界转速比N_S
+-	if (F_t * K_A / b < 100)
++	const double lineLoad = K_A * K_gama * F_t / b;
++	if (lineLoad < 100)
+ 	{
+-		N_S = 0.5 + 0.35 * sqrt(F_t * K_A / (100.0 * b));
++		N_S = 0.5 + 0.35 * sqrt(lineLoad / 100.0);
+ 	}
+ 	else
+ 	{
+@@ -74,25 +75,44 @@ void CInvoluteGearTAN::CalDynamicFactorKV()
+ 	}
+ 	f_pb = max(mPinion.f_pb, mGear.f_pb);
+ 	f_falpha = max(mPinion.f_falpha, mGear.f_falpha);
+-	if (mPinion.MaterialType==mGear.MaterialType)
+-	{
+-		y_alpha = mPinion.Get_y_alpha(f_pb,Velocity);
+-	}
+-	else
+-	{
+-		double y_alpha1 = mPinion.Get_y_alpha(f_pb, Velocity);
+-		double y_alpha2 = mGear.Get_y_alpha(f_pb, Velocity);
+-		y_alpha = (y_alpha1 + y_alpha2) / 2.0;
+-	}
+-	//Method A
+-	y_p = y_alpha;
+-	//存疑
+-	y_f = 0.075 * f_falpha;
+-	f_pb_eff = f_pb - y_p;
+-	f_falpha_eff = f_falpha - y_f;
+-	Bp = c_p * f_pb_eff / (K_A * F_t / b);//Bp,Bf,Bk是考虑轮齿偏差及修形对动载荷的影响的无量纲参数
+-	Bf = c_p * f_falpha_eff / (K_A * F_t / b);
+-	Bk = (1 - c_p * C_a / (K_A * F_t / b));
++    // ISO 6336-1:2019, 6.5.4 and 8.3.6.2: profile running-in uses
++    // the same material/speed rule as pitch running-in, with ffalpha as input.
++    y_p = mPinion.Get_y_alpha(f_pb, Velocity);
++    y_f = mPinion.Get_y_alpha(f_falpha, Velocity);
++    if ((mPinion.MaterialType != mGear.MaterialType || mPinion.sigma_Hlim != mGear.sigma_Hlim))
++    {
++        y_p = 0.5 * (y_p + mGear.Get_y_alpha(f_pb, Velocity));
++        y_f = 0.5 * (y_f + mGear.Get_y_alpha(f_falpha, Velocity));
++    }
++    y_alpha = y_p;
++    f_pb_eff = f_pb - y_p;
++    f_falpha_eff = f_falpha - y_f;
++    Bp = c_p * f_pb_eff / lineLoad;
++    Bf = c_p * f_falpha_eff / lineLoad;
++
++    // Formula (17), including its absolute value and tolerance-class footnote.
++    // If no numerical tip/root relief is supplied, use Table 8's Cay.
++    // IsProfileModification describes deformation compensation (KHalpha),
++    // not whether a numerical relief amount was specified.
++    if (mPinion.ToleranceClass >= 6 || mGear.ToleranceClass >= 6)
++    {
++        Bk = 1.0;
++    }
++    else
++    {
++        double relief = min(mPinion.C_a + mGear.C_f, mGear.C_a + mPinion.C_f);
++        if (mPinion.C_a == 0.0 && mGear.C_a == 0.0 &&
++            mPinion.C_f == 0.0 && mGear.C_f == 0.0)
++        {
++            const auto runningInRelief = [](double limit) {
++                return pow(limit / 97.0 - 18.45, 2) / 18.0 + 1.5;
++            };
++            relief = runningInRelief(mPinion.sigma_Hlim);
++            if ((mPinion.MaterialType != mGear.MaterialType || mPinion.sigma_Hlim != mGear.sigma_Hlim))
++                relief = 0.5 * (relief + runningInRelief(mGear.sigma_Hlim));
++        }
++        Bk = abs(1.0 - c_p * relief / lineLoad);
++    }
+ 
+ 	if (N <= N_S)//亚临界区,大多数工业齿轮在此区间内工作
+ 	{
+@@ -112,6 +132,17 @@ void CInvoluteGearTAN::CalDynamicFactorKV()
+ 		K_v = Cv5 * Bp + Cv6 * Bf + Cv7 + (Cv1 * Bp + Cv2 * Bf + Cv4 * Bk + 1 - (Cv5 * Bp + Cv6 * Bf + Cv7)) / 0.35 * (1.5 - N);
+ 	}
+ 
++    // 6.2.6: outside the main resonance range, use 2 for load capacity
++    // calculations when Method B produces a larger value. Within resonance
++    // retain the calculated result: Method A assessment is still required.
++    if ((N <= N_S || N > 1.15) && K_v > 2.0)
++        K_v = 2.0;
++
++    // 6.3: a calculated factor below unity is replaced by unity. Keep NaN
++    // visible to the caller rather than turning an invalid result into 1.
++    if (K_v < 1.0)
++        K_v = 1.0;
++
+ }
+ 
+ // 模块职责：考虑轴变形与齿向误差，计算齿向载荷分布系数。
+diff --git a/RVReducerBasic/InvoluteSingleGearStrength.cpp b/RVReducerBasic/InvoluteSingleGearStrength.cpp
+index 019f311..74b54ee 100644
+--- a/RVReducerBasic/InvoluteSingleGearStrength.cpp
++++ b/RVReducerBasic/InvoluteSingleGearStrength.cpp
+@@ -3,91 +3,31 @@
+ // 单齿轮齿根弯曲强度、安全系数及相关影响系数。
+ 
+ // 模块职责：按材料、速度和误差计算齿廓跑合影响量。
+-double CInvoluteGearTAN::CSingleInvoluteTAN::Get_y_alpha(double In_f_pb,double InV)
++double CInvoluteGearTAN::CSingleInvoluteTAN::Get_y_alpha(double In_f_pb, double InV)
+ {
+-	double y_alpha = 0.;
+-	if (MaterialType == 1 || MaterialType == 2 || MaterialType == 3 || MaterialType == 4 || MaterialType == 5 || MaterialType == 8 || MaterialType == 9)//条件1，1
+-	{
+-		if (InV <= 5)
+-		{
+-			y_alpha = 160.0 / sigma_Hlim * In_f_pb;//跑合量
+-		}
+-		if (5 < InV && InV <= 10)
+-		{
+-			double y_alpha_fpb_1 = 0.;
+-			if (In_f_pb > 80)
+-			{
+-				y_alpha_fpb_1 = 80.0;
+-			}
+-			y_alpha = 160.0 / sigma_Hlim * y_alpha_fpb_1;//更新跑合量
+-			if (y_alpha > 12800 / sigma_Hlim)
+-			{
+-				y_alpha = 12800.0 / sigma_Hlim;
+-			}
+-		}
+-		if (InV > 10)
+-		{
+-			double y_alpha_fpb_2 = 0.;
+-			if (In_f_pb > 40)
+-			{
+-				y_alpha_fpb_2 = 40.0;
+-			}
+-			y_alpha = 160.0 / sigma_Hlim * y_alpha_fpb_2;//更新跑合量
+-			if (y_alpha > 6400 / sigma_Hlim)
+-			{
+-				y_alpha = 6400.0 / sigma_Hlim;
+-			}
+-		}
+-	}
+-	else if (MaterialType == 6 || MaterialType == 7)//条件2
+-	{
+-		if (InV <= 5)
+-		{
+-			y_alpha = 0.275 * In_f_pb;
+-		}
+-		if (5 < InV && InV <= 10)
+-		{
+-			double y_alpha_fpb_3 = 0.;
+-			if (In_f_pb > 80)
+-			{
+-				y_alpha_fpb_3 = 80.0;
+-			}
+-			y_alpha = 0.275 * y_alpha_fpb_3;//更新跑合量
+-			if (y_alpha > 22)
+-			{
+-				y_alpha = 22.0;
+-			}
+-		}
+-		if (InV > 10)
+-		{
+-			double y_alpha_fpb_4 = 0.;
+-			if (In_f_pb > 40)
+-			{
+-				y_alpha_fpb_4 = 40.0;
+-			}
+-			y_alpha = 0.275 * y_alpha_fpb_4;
+-			if (y_alpha > 11)
+-			{
+-				y_alpha = 11.0;
+-			}
+-		}
+-	}
+-	else if (MaterialType == 10 || MaterialType == 11 || MaterialType == 12 || MaterialType == 13 || MaterialType == 14)//条件3
+-	{
+-		double y_alpha_fpb_5 = 0.;
+-		if (In_f_pb > 40)
+-		{
+-			y_alpha_fpb_5 = 40.0;
+-		}
+-		y_alpha = 0.075 * y_alpha_fpb_5;//更新跑合量
+-		if (y_alpha > 3)
+-		{
+-			y_alpha = 3.0;
+-		}
+-		y_alpha = 0.075 * In_f_pb;
+-	}
+-
+-	return y_alpha;
++    // ISO 6336-1:2019, 8.3.6.2, Formulae (77)-(79).
++    // The speed-dependent bounds cap the allowance; smaller deviations remain
++    // proportional to their actual value rather than becoming zero.
++    if (MaterialType == SteelSt || MaterialType == SteelStCast ||
++        MaterialType == SteelV || MaterialType == SteelVCast ||
++        MaterialType == SteelGGGperl || MaterialType == SteelGGGbai ||
++        MaterialType == SteelGTSperl)
++    {
++        const double deviation = InV <= 5 ? In_f_pb : min(In_f_pb, InV <= 10 ? 80.0 : 40.0);
++        return 160.0 / sigma_Hlim * deviation;
++    }
++    if (MaterialType == SteelGG || MaterialType == SteelGGGferr)
++    {
++        const double deviation = InV <= 5 ? In_f_pb : min(In_f_pb, InV <= 10 ? 80.0 : 40.0);
++        return 0.275 * deviation;
++    }
++    if (MaterialType == SteelEh || MaterialType == SteelIF ||
++        MaterialType == SteelNTnitr || MaterialType == SteelNVnitr ||
++        MaterialType == SteelNVnitrcar)
++    {
++        return min(0.075 * In_f_pb, 3.0);
++    }
++    return 0.0;
+ }
+ 
+ // 模块职责：按材料、速度和误差计算齿向跑合影响量。
+diff --git a/RVReducerBasic/TANInvoluteGear.cpp b/RVReducerBasic/TANInvoluteGear.cpp
+index 6188a7e..b28d7b7 100644
+--- a/RVReducerBasic/TANInvoluteGear.cpp
++++ b/RVReducerBasic/TANInvoluteGear.cpp
+@@ -74,7 +74,7 @@ void CInvoluteGearTAN::DefineLoadPara(double InTorque, double InRPM, double InDe
+ void CInvoluteGearTAN::DefineGearPairMaterial(double * InPinionPhysicalData, double * InPinionManufactureData, double * InGearPhysicalData, double * InGearManufactureData)
+ {
+ 	mPinion.DefineMaterial(InPinionPhysicalData, InPinionManufactureData);
+-	mGear.DefineMaterial(InPinionPhysicalData, InPinionManufactureData);
++	mGear.DefineMaterial(InGearPhysicalData, InGearManufactureData);
+ }
+ 
+ void CInvoluteGearTAN::DefineGearPairApplicationData(double * InPinionData, double * InGearData, double* InCommonData)
+@@ -128,7 +128,7 @@ void CInvoluteGearTAN::CalBasicFactors()
+ 	//mGear.C_B= (1.0 + 0.5 * (1.2 - h_fP1 / mn)) * (1.0 - 0.02 * (20.0*Degree - alpha_Pn));
+ 	C_B = (mPinion.C_B + mGear.C_B) / 2;
+ 	c_p = c_thp * C_M*C_R*C_B*cos(beta);
+-	double TempValue = K_A * F_t / b / 100;
++	double TempValue = K_A * K_gama * F_t / b / 100;
+ 	if (TempValue<1.0)
+ 	{
+ 		c_p = c_p * pow(TempValue, 0.25);

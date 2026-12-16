@@ -1,0 +1,1065 @@
+{
+  "meta": {
+    "task": "Local authoritative example evidence for ISO 6336-3 Table 4 rho' interpolation/selection",
+    "source_pdfs": {
+      "ISO6336-3-2019.pdf": {
+        "path": "C:\\Users\\Administrator\\Desktop\\机械设计ISO\\ISO6336-3-2019.pdf",
+        "sha256": "873b9bbe3290e2d3f29e9eb7cadff8470563c0f2d9fed07ca02e0f7487bbcb20"
+      },
+      "ISOTR6336-30-2022.pdf": {
+        "path": "C:\\Users\\Administrator\\Desktop\\机械设计ISO\\ISOTR6336-30-2022.pdf",
+        "sha256": "d478caacc1d7c4c64edb86ba64fae49669c028eb5ed0d3cd815a5c54541fee52"
+      }
+    },
+    "checked_pdf_pages": {
+      "ISO6336-3-2019.pdf": [
+        41,
+        42
+      ],
+      "ISOTR6336-30-2022.pdf": [
+        16,
+        17,
+        20,
+        21,
+        24,
+        25,
+        28,
+        29,
+        32,
+        33,
+        36,
+        37,
+        40,
+        41,
+        44,
+        45,
+        49,
+        65,
+        66
+      ]
+    }
+  },
+  "standard_rule": {
+    "source": "ISO 6336-3:2019, 13.3.2.1",
+    "pdf_page": 41,
+    "printed_page": 33,
+    "formula_75": "YdeltarelT = (1 + sqrt(rho'*chi*)) / (1 + sqrt(rho'*chi_T*))",
+    "formula_76": "chi* = chi_P* * (1 + 2*qs)",
+    "formula_77": "chi_P* = 1/5",
+    "qs_T": 2.5,
+    "chi_T": 1.2000000000000002,
+    "table4_title": "Table 4 — Values for slip layer thickness rho'",
+    "table4_row_count": 10,
+    "table4_rounding": "rho' printed with 4 decimal places (half-unit 0.00005 mm)",
+    "footnote_a_text": "For the same category of material the given values of rho' can be interpolated for other values of sigma_B, sigma_S or sigma_0,2.",
+    "footnote_finding": "Permits interpolation within the same material category for other values of the named indicator; does not prescribe linear, logarithmic or step selection and gives no rule for cross-indicator or out-of-range values.",
+    "static_factor_distinction": "13.3.2.2 (PDF42/printed34) uses the same symbol YdeltarelT for static stress via Eq.(78)-(83)/Figure 13; TR 6336-30 output values and Annex A A.10.2 are reference-stress values from Eq.(75), not static factors."
+  },
+  "table4_rows": [
+    {
+      "item": 1,
+      "material": "GG",
+      "indicator": "sigmaB",
+      "value": 150.0,
+      "rho": 0.3124,
+      "rho_rounding_interval": [
+        0.31235,
+        0.31245
+      ]
+    },
+    {
+      "item": 2,
+      "material": "GG, GGG (ferr.)",
+      "indicator": "sigmaB",
+      "value": 300.0,
+      "rho": 0.3095,
+      "rho_rounding_interval": [
+        0.30945,
+        0.30955
+      ]
+    },
+    {
+      "item": 3,
+      "material": "NT, NV",
+      "indicator": "constant",
+      "value": null,
+      "rho": 0.1005,
+      "rho_rounding_interval": [
+        0.10045000000000001,
+        0.10055
+      ]
+    },
+    {
+      "item": 4,
+      "material": "St",
+      "indicator": "sigmaS",
+      "value": 300.0,
+      "rho": 0.0833,
+      "rho_rounding_interval": [
+        0.08325,
+        0.08335
+      ]
+    },
+    {
+      "item": 5,
+      "material": "St",
+      "indicator": "sigmaS",
+      "value": 400.0,
+      "rho": 0.0445,
+      "rho_rounding_interval": [
+        0.044449999999999996,
+        0.04455
+      ]
+    },
+    {
+      "item": 6,
+      "material": "V, GTS, GGG (perl. bai.)",
+      "indicator": "sigmaS",
+      "value": 500.0,
+      "rho": 0.0281,
+      "rho_rounding_interval": [
+        0.02805,
+        0.02815
+      ]
+    },
+    {
+      "item": 7,
+      "material": "V, GTS, GGG (perl. bai.)",
+      "indicator": "sigmaS",
+      "value": 600.0,
+      "rho": 0.0194,
+      "rho_rounding_interval": [
+        0.01935,
+        0.019450000000000002
+      ]
+    },
+    {
+      "item": 8,
+      "material": "V, GTS, GGG (perl. bai.)",
+      "indicator": "sigma02",
+      "value": 800.0,
+      "rho": 0.0064,
+      "rho_rounding_interval": [
+        0.006350000000000001,
+        0.00645
+      ]
+    },
+    {
+      "item": 9,
+      "material": "V, GTS, GGG (perl. bai.)",
+      "indicator": "sigma02",
+      "value": 1000.0,
+      "rho": 0.0014,
+      "rho_rounding_interval": [
+        0.00135,
+        0.00145
+      ]
+    },
+    {
+      "item": 10,
+      "material": "Eh, IF (root)",
+      "indicator": "constant",
+      "value": null,
+      "rho": 0.003,
+      "rho_rounding_interval": [
+        0.00295,
+        0.00305
+      ]
+    }
+  ],
+  "adjacent_same_indicator_pairs": [
+    {
+      "material": "GG",
+      "indicator": "sigmaB",
+      "left_item": 1,
+      "left_value": 150.0,
+      "left_rho": 0.3124,
+      "right_item": 2,
+      "right_value": 300.0,
+      "right_rho": 0.3095
+    },
+    {
+      "material": "St",
+      "indicator": "sigmaS",
+      "left_item": 4,
+      "left_value": 300.0,
+      "left_rho": 0.0833,
+      "right_item": 5,
+      "right_value": 400.0,
+      "right_rho": 0.0445
+    },
+    {
+      "material": "V, GTS, GGG (perl. bai.)",
+      "indicator": "sigmaS",
+      "left_item": 6,
+      "left_value": 500.0,
+      "left_rho": 0.0281,
+      "right_item": 7,
+      "right_value": 600.0,
+      "right_rho": 0.0194
+    },
+    {
+      "material": "V, GTS, GGG (perl. bai.)",
+      "indicator": "sigma02",
+      "left_item": 8,
+      "left_value": 800.0,
+      "left_rho": 0.0064,
+      "right_item": 9,
+      "right_value": 1000.0,
+      "right_rho": 0.0014
+    }
+  ],
+  "candidate_method_definitions": {
+    "step_lower_node": "hold lower adjacent node rho0 for x0 < x < x1",
+    "step_upper_node": "hold upper adjacent node rho1 for x0 < x < x1",
+    "nearest_node_tie_lower": "use nearer node, lower node on exact tie",
+    "linear_rho_in_x": "rho = rho0 + (rho1-rho0)*(x-x0)/(x1-x0)",
+    "log_rho_in_x": "ln(rho) linear in x: rho = rho0*(rho1/rho0)^t, t=(x-x0)/(x1-x0)",
+    "linear_rho_in_ln_x": "rho linear in ln(x): rho = rho0 + (rho1-rho0)*(ln x - ln x0)/(ln x1 - ln x0)",
+    "log_rho_in_ln_x": "ln(rho) linear in ln(x): rho = rho0*(rho1/rho0)^((ln x - ln x0)/(ln x1 - ln x0))"
+  },
+  "coincidence_note": "All candidate rules coincide exactly at an adjacent table node and for constant-rho rows; they differ only strictly inside an adjacent same-indicator interval. No example in ISO/TR 6336-30 falls strictly inside such an interval.",
+  "examples": [
+    {
+      "example": 1,
+      "section": "4.3",
+      "title": "Single helical case carburized gear pair",
+      "input_table": "Table 3",
+      "input_pdf_page": 16,
+      "input_printed_page": 11,
+      "output_table": "Table 4",
+      "output_pdf_page": 17,
+      "output_printed_page": 12,
+      "gears": [
+        {
+          "gear": "pinion",
+          "material": "Eh",
+          "stress_label": "sigmaS/sigma0,2",
+          "stress_input": null,
+          "table_item": 10,
+          "rho": 0.003,
+          "rho_mode": "constant",
+          "y_summary": 0.99,
+          "y_annex_a": 0.99183,
+          "rho_rounding_interval": [
+            0.00295,
+            0.00305
+          ],
+          "table4_material": "Eh, IF (root)",
+          "table4_indicator": "constant",
+          "table4_value": null,
+          "candidate_rho": {
+            "step_lower_node": 0.003,
+            "step_upper_node": 0.003,
+            "nearest_node_tie_lower": 0.003,
+            "linear_rho_in_x": 0.003,
+            "log_rho_in_x": 0.003,
+            "linear_rho_in_ln_x": 0.003,
+            "log_rho_in_ln_x": 0.003
+          },
+          "candidate_spread": 0.0,
+          "qualifying_bracket": null,
+          "diagnostic_implied_qs_from_rounded_summary_Y": [
+            1.1206750000000019,
+            1.9934083333333303
+          ]
+        },
+        {
+          "gear": "wheel",
+          "material": "Eh",
+          "stress_label": "sigmaS/sigma0,2",
+          "stress_input": null,
+          "table_item": 10,
+          "rho": 0.003,
+          "rho_mode": "constant",
+          "y_summary": 1.0,
+          "y_annex_a": 0.99862,
+          "rho_rounding_interval": [
+            0.00295,
+            0.00305
+          ],
+          "table4_material": "Eh, IF (root)",
+          "table4_indicator": "constant",
+          "table4_value": null,
+          "candidate_rho": {
+            "step_lower_node": 0.003,
+            "step_upper_node": 0.003,
+            "nearest_node_tie_lower": 0.003,
+            "linear_rho_in_x": 0.003,
+            "log_rho_in_x": 0.003,
+            "linear_rho_in_ln_x": 0.003,
+            "log_rho_in_ln_x": 0.003
+          },
+          "candidate_spread": 0.0,
+          "qualifying_bracket": null,
+          "diagnostic_implied_qs_from_rounded_summary_Y": [
+            1.9934083333333303,
+            3.0534083333333237
+          ]
+        }
+      ],
+      "extra_pages": [
+        "Annex A Table A.3 PDF49/printed44 (material Eh, sigmaS=500 N/mm2 entry)",
+        "Annex A A.10.2 PDF65-66/printed60-61 (chi*, qsT, rho, Eq75 Y)"
+      ],
+      "qs_output_status": "not printed directly; Annex A prints chi1*=0.87871, chi2*=1.14235 and qsT=2.5, so qs1=1.696775 and qs2=2.355875 are algebraically recoverable",
+      "y_output_status": "summary 2 decimals plus Annex A exact 5 decimals (reference stress, Eq75)",
+      "qualifying_non_anchor": false,
+      "cannot_distinguish_reason": "Eh is Table 4 item 10 (constant rho 0.0030 for all hardness); no stress interpolation applies and qs!=2.5 cannot separate methods",
+      "can_distinguish_methods": false
+    },
+    {
+      "example": 2,
+      "section": "4.4",
+      "title": "Single helical through-hardened gear pair",
+      "input_table": "Table 5",
+      "input_pdf_page": 20,
+      "input_printed_page": 15,
+      "output_table": "Table 6",
+      "output_pdf_page": 21,
+      "output_printed_page": 16,
+      "gears": [
+        {
+          "gear": "pinion",
+          "material": "V (alloy steel)",
+          "stress_label": "sigmaS/sigma0,2",
+          "stress_input": 500.0,
+          "table_item": 6,
+          "rho": 0.0281,
+          "rho_mode": "anchor",
+          "y_summary": 0.98,
+          "y_annex_a": null,
+          "rho_rounding_interval": [
+            0.02805,
+            0.02815
+          ],
+          "table4_material": "V, GTS, GGG (perl. bai.)",
+          "table4_indicator": "sigmaS",
+          "table4_value": 500.0,
+          "candidate_rho": {
+            "step_lower_node": 0.0281,
+            "step_upper_node": 0.0281,
+            "nearest_node_tie_lower": 0.0281,
+            "linear_rho_in_x": 0.0281,
+            "log_rho_in_x": 0.0281,
+            "linear_rho_in_ln_x": 0.0281,
+            "log_rho_in_ln_x": 0.0281
+          },
+          "candidate_spread": 0.0,
+          "qualifying_bracket": null,
+          "diagnostic_implied_qs_from_rounded_summary_Y": [
+            1.6110417645651531,
+            1.947928704747147
+          ]
+        },
+        {
+          "gear": "wheel",
+          "material": "V (alloy steel)",
+          "stress_label": "sigmaS/sigma0,2",
+          "stress_input": 500.0,
+          "table_item": 6,
+          "rho": 0.0281,
+          "rho_mode": "anchor",
+          "y_summary": 1.0,
+          "y_annex_a": null,
+          "rho_rounding_interval": [
+            0.02805,
+            0.02815
+          ],
+          "table4_material": "V, GTS, GGG (perl. bai.)",
+          "table4_indicator": "sigmaS",
+          "table4_value": 500.0,
+          "candidate_rho": {
+            "step_lower_node": 0.0281,
+            "step_upper_node": 0.0281,
+            "nearest_node_tie_lower": 0.0281,
+            "linear_rho_in_x": 0.0281,
+            "log_rho_in_x": 0.0281,
+            "linear_rho_in_ln_x": 0.0281,
+            "log_rho_in_ln_x": 0.0281
+          },
+          "candidate_spread": 0.0,
+          "qualifying_bracket": null,
+          "diagnostic_implied_qs_from_rounded_summary_Y": [
+            2.3097441169184005,
+            2.6964880010789076
+          ]
+        }
+      ],
+      "qs_output_status": "not printed in example output table; root notch parameter qs absent",
+      "y_output_status": "summary 2 decimals only (reference stress)",
+      "qualifying_non_anchor": false,
+      "cannot_distinguish_reason": "500 is exactly the Table 4 item 6 sigma_S anchor (rho 0.0281); if read as sigma_0,2 it is below the sigma_0,2 rows and still not between two same-indicator points",
+      "can_distinguish_methods": false
+    },
+    {
+      "example": 3,
+      "section": "4.5",
+      "title": "Spur through-hardened gear pair",
+      "input_table": "Table 7",
+      "input_pdf_page": 24,
+      "input_printed_page": 19,
+      "output_table": "Table 8",
+      "output_pdf_page": 25,
+      "output_printed_page": 20,
+      "gears": [
+        {
+          "gear": "pinion",
+          "material": "V (alloy steel)",
+          "stress_label": "sigmaS/sigma0,2",
+          "stress_input": 500.0,
+          "table_item": 6,
+          "rho": 0.0281,
+          "rho_mode": "anchor",
+          "y_summary": 0.98,
+          "y_annex_a": null,
+          "rho_rounding_interval": [
+            0.02805,
+            0.02815
+          ],
+          "table4_material": "V, GTS, GGG (perl. bai.)",
+          "table4_indicator": "sigmaS",
+          "table4_value": 500.0,
+          "candidate_rho": {
+            "step_lower_node": 0.0281,
+            "step_upper_node": 0.0281,
+            "nearest_node_tie_lower": 0.0281,
+            "linear_rho_in_x": 0.0281,
+            "log_rho_in_x": 0.0281,
+            "linear_rho_in_ln_x": 0.0281,
+            "log_rho_in_ln_x": 0.0281
+          },
+          "candidate_spread": 0.0,
+          "qualifying_bracket": null,
+          "diagnostic_implied_qs_from_rounded_summary_Y": [
+            1.6110417645651531,
+            1.947928704747147
+          ]
+        },
+        {
+          "gear": "wheel",
+          "material": "V (alloy steel)",
+          "stress_label": "sigmaS/sigma0,2",
+          "stress_input": 500.0,
+          "table_item": 6,
+          "rho": 0.0281,
+          "rho_mode": "anchor",
+          "y_summary": 0.99,
+          "y_annex_a": null,
+          "rho_rounding_interval": [
+            0.02805,
+            0.02815
+          ],
+          "table4_material": "V, GTS, GGG (perl. bai.)",
+          "table4_indicator": "sigmaS",
+          "table4_value": 500.0,
+          "candidate_rho": {
+            "step_lower_node": 0.0281,
+            "step_upper_node": 0.0281,
+            "nearest_node_tie_lower": 0.0281,
+            "linear_rho_in_x": 0.0281,
+            "log_rho_in_x": 0.0281,
+            "linear_rho_in_ln_x": 0.0281,
+            "log_rho_in_ln_x": 0.0281
+          },
+          "candidate_spread": 0.0,
+          "qualifying_bracket": null,
+          "diagnostic_implied_qs_from_rounded_summary_Y": [
+            1.947928704747147,
+            2.3097441169184005
+          ]
+        }
+      ],
+      "qs_output_status": "not printed in example output table; root notch parameter qs absent",
+      "y_output_status": "summary 2 decimals only (reference stress)",
+      "qualifying_non_anchor": false,
+      "cannot_distinguish_reason": "500 is exactly the Table 4 item 6 sigma_S anchor (rho 0.0281); same indicator caveat as Example 2",
+      "can_distinguish_methods": false
+    },
+    {
+      "example": 4,
+      "section": "4.6",
+      "title": "Spur case carburized gear pair",
+      "input_table": "Table 9",
+      "input_pdf_page": 28,
+      "input_printed_page": 23,
+      "output_table": "Table 10",
+      "output_pdf_page": 29,
+      "output_printed_page": 24,
+      "gears": [
+        {
+          "gear": "pinion",
+          "material": "Eh",
+          "stress_label": "sigmaS/sigma0,2",
+          "stress_input": null,
+          "table_item": 10,
+          "rho": 0.003,
+          "rho_mode": "constant",
+          "y_summary": 0.99,
+          "y_annex_a": null,
+          "rho_rounding_interval": [
+            0.00295,
+            0.00305
+          ],
+          "table4_material": "Eh, IF (root)",
+          "table4_indicator": "constant",
+          "table4_value": null,
+          "candidate_rho": {
+            "step_lower_node": 0.003,
+            "step_upper_node": 0.003,
+            "nearest_node_tie_lower": 0.003,
+            "linear_rho_in_x": 0.003,
+            "log_rho_in_x": 0.003,
+            "linear_rho_in_ln_x": 0.003,
+            "log_rho_in_ln_x": 0.003
+          },
+          "candidate_spread": 0.0,
+          "qualifying_bracket": null,
+          "diagnostic_implied_qs_from_rounded_summary_Y": [
+            1.1206750000000019,
+            1.9934083333333303
+          ]
+        },
+        {
+          "gear": "wheel",
+          "material": "Eh",
+          "stress_label": "sigmaS/sigma0,2",
+          "stress_input": null,
+          "table_item": 10,
+          "rho": 0.003,
+          "rho_mode": "constant",
+          "y_summary": 1.0,
+          "y_annex_a": null,
+          "rho_rounding_interval": [
+            0.00295,
+            0.00305
+          ],
+          "table4_material": "Eh, IF (root)",
+          "table4_indicator": "constant",
+          "table4_value": null,
+          "candidate_rho": {
+            "step_lower_node": 0.003,
+            "step_upper_node": 0.003,
+            "nearest_node_tie_lower": 0.003,
+            "linear_rho_in_x": 0.003,
+            "log_rho_in_x": 0.003,
+            "linear_rho_in_ln_x": 0.003,
+            "log_rho_in_ln_x": 0.003
+          },
+          "candidate_spread": 0.0,
+          "qualifying_bracket": null,
+          "diagnostic_implied_qs_from_rounded_summary_Y": [
+            1.9934083333333303,
+            3.0534083333333237
+          ]
+        }
+      ],
+      "qs_output_status": "not printed in example output table; root notch parameter qs absent",
+      "y_output_status": "summary 2 decimals only (reference stress)",
+      "qualifying_non_anchor": false,
+      "cannot_distinguish_reason": "Eh is Table 4 item 10 constant rho 0.0030",
+      "can_distinguish_methods": false
+    },
+    {
+      "example": 5,
+      "section": "4.7",
+      "title": "Spur gear pair with induction hardened pinion and through-hardened cast gear",
+      "input_table": "Table 11",
+      "input_pdf_page": 32,
+      "input_printed_page": 27,
+      "output_table": "Table 12",
+      "output_pdf_page": 33,
+      "output_printed_page": 28,
+      "gears": [
+        {
+          "gear": "pinion",
+          "material": "IF",
+          "stress_label": "sigmaS/sigma0,2",
+          "stress_input": null,
+          "table_item": 10,
+          "rho": 0.003,
+          "rho_mode": "constant",
+          "y_summary": 0.99,
+          "y_annex_a": null,
+          "rho_rounding_interval": [
+            0.00295,
+            0.00305
+          ],
+          "table4_material": "Eh, IF (root)",
+          "table4_indicator": "constant",
+          "table4_value": null,
+          "candidate_rho": {
+            "step_lower_node": 0.003,
+            "step_upper_node": 0.003,
+            "nearest_node_tie_lower": 0.003,
+            "linear_rho_in_x": 0.003,
+            "log_rho_in_x": 0.003,
+            "linear_rho_in_ln_x": 0.003,
+            "log_rho_in_ln_x": 0.003
+          },
+          "candidate_spread": 0.0,
+          "qualifying_bracket": null,
+          "diagnostic_implied_qs_from_rounded_summary_Y": [
+            1.1206750000000019,
+            1.9934083333333303
+          ]
+        },
+        {
+          "gear": "wheel",
+          "material": "St (cast)",
+          "stress_label": "sigmaS/sigma0,2",
+          "stress_input": 400.0,
+          "table_item": 5,
+          "rho": 0.0445,
+          "rho_mode": "anchor",
+          "y_summary": 1.0,
+          "y_annex_a": null,
+          "rho_rounding_interval": [
+            0.044449999999999996,
+            0.04455
+          ],
+          "table4_material": "St",
+          "table4_indicator": "sigmaS",
+          "table4_value": 400.0,
+          "candidate_rho": {
+            "step_lower_node": 0.0445,
+            "step_upper_node": 0.0445,
+            "nearest_node_tie_lower": 0.0445,
+            "linear_rho_in_x": 0.0445,
+            "log_rho_in_x": 0.0445,
+            "linear_rho_in_ln_x": 0.0445,
+            "log_rho_in_ln_x": 0.0445
+          },
+          "candidate_spread": 0.0,
+          "qualifying_bracket": null,
+          "diagnostic_implied_qs_from_rounded_summary_Y": [
+            2.342305911143259,
+            2.661951304588005
+          ]
+        }
+      ],
+      "qs_output_status": "not printed in example output table; root notch parameter qs absent",
+      "y_output_status": "summary 2 decimals only (reference stress)",
+      "qualifying_non_anchor": false,
+      "cannot_distinguish_reason": "IF pinion is item 10 constant rho 0.0030; St(cast) wheel stress 400 is exactly the St item 5 sigma_S anchor (rho 0.0445)",
+      "can_distinguish_methods": false
+    },
+    {
+      "example": 6,
+      "section": "4.8",
+      "title": "Spur internal through-hardened gear pair",
+      "input_table": "Table 13",
+      "input_pdf_page": 36,
+      "input_printed_page": 31,
+      "output_table": "Table 14",
+      "output_pdf_page": 37,
+      "output_printed_page": 32,
+      "gears": [
+        {
+          "gear": "pinion",
+          "material": "V",
+          "stress_label": "sigmaS/sigma0,2",
+          "stress_input": 500.0,
+          "table_item": 6,
+          "rho": 0.0281,
+          "rho_mode": "anchor",
+          "y_summary": 0.99,
+          "y_annex_a": null,
+          "rho_rounding_interval": [
+            0.02805,
+            0.02815
+          ],
+          "table4_material": "V, GTS, GGG (perl. bai.)",
+          "table4_indicator": "sigmaS",
+          "table4_value": 500.0,
+          "candidate_rho": {
+            "step_lower_node": 0.0281,
+            "step_upper_node": 0.0281,
+            "nearest_node_tie_lower": 0.0281,
+            "linear_rho_in_x": 0.0281,
+            "log_rho_in_x": 0.0281,
+            "linear_rho_in_ln_x": 0.0281,
+            "log_rho_in_ln_x": 0.0281
+          },
+          "candidate_spread": 0.0,
+          "qualifying_bracket": null,
+          "diagnostic_implied_qs_from_rounded_summary_Y": [
+            1.947928704747147,
+            2.3097441169184005
+          ]
+        },
+        {
+          "gear": "wheel",
+          "material": "V",
+          "stress_label": "sigmaS/sigma0,2",
+          "stress_input": 500.0,
+          "table_item": 6,
+          "rho": 0.0281,
+          "rho_mode": "anchor",
+          "y_summary": 1.1,
+          "y_annex_a": null,
+          "rho_rounding_interval": [
+            0.02805,
+            0.02815
+          ],
+          "table4_material": "V, GTS, GGG (perl. bai.)",
+          "table4_indicator": "sigmaS",
+          "table4_value": 500.0,
+          "candidate_rho": {
+            "step_lower_node": 0.0281,
+            "step_upper_node": 0.0281,
+            "nearest_node_tie_lower": 0.0281,
+            "linear_rho_in_x": 0.0281,
+            "log_rho_in_x": 0.0281,
+            "linear_rho_in_ln_x": 0.0281,
+            "log_rho_in_ln_x": 0.0281
+          },
+          "candidate_spread": 0.0,
+          "qualifying_bracket": null,
+          "diagnostic_implied_qs_from_rounded_summary_Y": [
+            7.298964198040239,
+            7.934992802093344
+          ]
+        }
+      ],
+      "qs_output_status": "not printed in example output table; root notch parameter qs absent",
+      "y_output_status": "summary 2 decimals only (reference stress); wheel Y=1.10>1 is consistent with qs>2.5 but qs is not printed",
+      "qualifying_non_anchor": false,
+      "cannot_distinguish_reason": "500 is exactly the Table 4 item 6 sigma_S anchor (rho 0.0281); even though wheel Y=1.10 implies qs>2.5, anchored rho makes all candidate rules identical",
+      "can_distinguish_methods": false
+    },
+    {
+      "example": 7,
+      "section": "4.9",
+      "title": "Double helical through-hardened wrought gear pair",
+      "input_table": "Table 15",
+      "input_pdf_page": 40,
+      "input_printed_page": 35,
+      "output_table": "Table 16",
+      "output_pdf_page": 41,
+      "output_printed_page": 36,
+      "gears": [
+        {
+          "gear": "pinion",
+          "material": "V (alloy steel)",
+          "stress_label": "sigmaS/sigma0,2",
+          "stress_input": 1000.0,
+          "table_item": 9,
+          "rho": 0.0014,
+          "rho_mode": "anchor_if_sigma02",
+          "y_summary": 1.0,
+          "y_annex_a": null,
+          "rho_rounding_interval": [
+            0.00135,
+            0.00145
+          ],
+          "table4_material": "V, GTS, GGG (perl. bai.)",
+          "table4_indicator": "sigma02",
+          "table4_value": 1000.0,
+          "candidate_rho": {
+            "step_lower_node": 0.0014,
+            "step_upper_node": 0.0014,
+            "nearest_node_tie_lower": 0.0014,
+            "linear_rho_in_x": 0.0014,
+            "log_rho_in_x": 0.0014,
+            "linear_rho_in_ln_x": 0.0014,
+            "log_rho_in_ln_x": 0.0014
+          },
+          "candidate_spread": 0.0,
+          "qualifying_bracket": null,
+          "diagnostic_implied_qs_from_rounded_summary_Y": [
+            1.7864524277050084,
+            3.3103025371277948
+          ]
+        },
+        {
+          "gear": "wheel",
+          "material": "V (alloy steel)",
+          "stress_label": "sigmaS/sigma0,2",
+          "stress_input": 1000.0,
+          "table_item": 9,
+          "rho": 0.0014,
+          "rho_mode": "anchor_if_sigma02",
+          "y_summary": 1.0,
+          "y_annex_a": null,
+          "rho_rounding_interval": [
+            0.00135,
+            0.00145
+          ],
+          "table4_material": "V, GTS, GGG (perl. bai.)",
+          "table4_indicator": "sigma02",
+          "table4_value": 1000.0,
+          "candidate_rho": {
+            "step_lower_node": 0.0014,
+            "step_upper_node": 0.0014,
+            "nearest_node_tie_lower": 0.0014,
+            "linear_rho_in_x": 0.0014,
+            "log_rho_in_x": 0.0014,
+            "linear_rho_in_ln_x": 0.0014,
+            "log_rho_in_ln_x": 0.0014
+          },
+          "candidate_spread": 0.0,
+          "qualifying_bracket": null,
+          "diagnostic_implied_qs_from_rounded_summary_Y": [
+            1.7864524277050084,
+            3.3103025371277948
+          ]
+        }
+      ],
+      "indicator_ambiguity": "TR 6336-30 labels the input sigma_S/sigma_0,2 with 1000.0; if it is sigma_0,2 it equals item 9 anchor (rho 0.0014), while if it is sigma_S it lies above the sigma_S items 6-7 (500/600) and has no same-indicator bracket. Rows 7 and 9 must not be mixed across indicators.",
+      "qs_output_status": "not printed in example output table; root notch parameter qs absent",
+      "y_output_status": "summary 2 decimals only (reference stress)",
+      "qualifying_non_anchor": false,
+      "cannot_distinguish_reason": "1000 is not between two sigma_S points; under the sigma_0,2 reading it is exactly item 9 anchor. No cross-indicator pairing is allowed",
+      "can_distinguish_methods": false
+    },
+    {
+      "example": 8,
+      "section": "4.10",
+      "title": "Single helical case carburized gear pair (residual protuberance)",
+      "input_table": "Table 17",
+      "input_pdf_page": 44,
+      "input_printed_page": 39,
+      "output_table": "Table 18",
+      "output_pdf_page": 45,
+      "output_printed_page": 40,
+      "gears": [
+        {
+          "gear": "pinion",
+          "material": "Eh",
+          "stress_label": "sigmaS/sigma0,2",
+          "stress_input": 689.5,
+          "table_item": 10,
+          "rho": 0.003,
+          "rho_mode": "constant",
+          "y_summary": 1.0,
+          "y_annex_a": null,
+          "rho_rounding_interval": [
+            0.00295,
+            0.00305
+          ],
+          "table4_material": "Eh, IF (root)",
+          "table4_indicator": "constant",
+          "table4_value": null,
+          "candidate_rho": {
+            "step_lower_node": 0.003,
+            "step_upper_node": 0.003,
+            "nearest_node_tie_lower": 0.003,
+            "linear_rho_in_x": 0.003,
+            "log_rho_in_x": 0.003,
+            "linear_rho_in_ln_x": 0.003,
+            "log_rho_in_ln_x": 0.003
+          },
+          "candidate_spread": 0.0,
+          "qualifying_bracket": null,
+          "diagnostic_implied_qs_from_rounded_summary_Y": [
+            1.9934083333333303,
+            3.0534083333333237
+          ]
+        },
+        {
+          "gear": "wheel",
+          "material": "Eh",
+          "stress_label": "sigmaS/sigma0,2",
+          "stress_input": 689.5,
+          "table_item": 10,
+          "rho": 0.003,
+          "rho_mode": "constant",
+          "y_summary": 1.0,
+          "y_annex_a": null,
+          "rho_rounding_interval": [
+            0.00295,
+            0.00305
+          ],
+          "table4_material": "Eh, IF (root)",
+          "table4_indicator": "constant",
+          "table4_value": null,
+          "candidate_rho": {
+            "step_lower_node": 0.003,
+            "step_upper_node": 0.003,
+            "nearest_node_tie_lower": 0.003,
+            "linear_rho_in_x": 0.003,
+            "log_rho_in_x": 0.003,
+            "linear_rho_in_ln_x": 0.003,
+            "log_rho_in_ln_x": 0.003
+          },
+          "candidate_spread": 0.0,
+          "qualifying_bracket": null,
+          "diagnostic_implied_qs_from_rounded_summary_Y": [
+            1.9934083333333303,
+            3.0534083333333237
+          ]
+        }
+      ],
+      "qs_output_status": "not printed in example output table; root notch parameter qs absent",
+      "y_output_status": "summary 2 decimals only (reference stress)",
+      "qualifying_non_anchor": false,
+      "cannot_distinguish_reason": "Eh is Table 4 item 10 constant rho 0.0030 despite the stress value 689.5",
+      "can_distinguish_methods": false
+    }
+  ],
+  "annex_a_example_1": {
+    "location": "ISO/TR 6336-30:2022 Annex A A.10.2, PDF66/printed61 (chi and qsT on PDF65/printed60)",
+    "material": "Eh",
+    "table4_item": 10,
+    "rho_table4": 0.003,
+    "formula_75": "YdeltarelT = (1 + sqrt(rho'*chi*)) / (1 + sqrt(rho'*chi_T*))",
+    "formula_76_77": "chi* = 0.2*(1 + 2*qs); chi_T* = 0.2*(1 + 2*2.5) = 1.2",
+    "inversion": "rho' = ((1-Y)/(Y*sqrt(chi_T*)-sqrt(chi*)))^2",
+    "qs_t": 2.5,
+    "chi_t": 1.2000000000000002,
+    "gears": [
+      {
+        "gear": "pinion",
+        "chi_printed": 0.87871,
+        "chi_rounding_interval": [
+          0.878705,
+          0.878715
+        ],
+        "qs_from_chi": 1.6967749999999997,
+        "qs_rounding_interval": [
+          1.6967624999999997,
+          1.6967875000000001
+        ],
+        "rho_table4": 0.003,
+        "rho_table4_rounding_interval": [
+          0.00295,
+          0.00305
+        ],
+        "y_printed": 0.99183,
+        "y_rounding_interval": [
+          0.991825,
+          0.991835
+        ],
+        "y_calculated_from_rho_chi": 0.9918332609590746,
+        "y_calc_minus_printed": 3.260959074657954e-06,
+        "y_calculated_within_printed_half_unit": true,
+        "y_forward_interval_from_rounding": [
+          0.9917692134809583,
+          0.991897901924447
+        ],
+        "y_printed_contained_in_forward_interval": true,
+        "rho_inverted_from_printed_y_chi": 0.003002540130865791,
+        "rho_inversion_interval_from_rounding": [
+          0.0029985385922611956,
+          0.0030065447750115912
+        ],
+        "rho_table4_contained_in_inversion_interval": true,
+        "candidate_rho_all_methods": {
+          "step_lower_node": 0.003,
+          "step_upper_node": 0.003,
+          "nearest_node_tie_lower": 0.003,
+          "linear_rho_in_x": 0.003,
+          "log_rho_in_x": 0.003,
+          "linear_rho_in_ln_x": 0.003,
+          "log_rho_in_ln_x": 0.003
+        },
+        "candidate_spread": 0.0
+      },
+      {
+        "gear": "wheel",
+        "chi_printed": 1.14235,
+        "chi_rounding_interval": [
+          1.142345,
+          1.142355
+        ],
+        "qs_from_chi": 2.3558749999999997,
+        "qs_rounding_interval": [
+          2.3558624999999997,
+          2.3558874999999997
+        ],
+        "rho_table4": 0.003,
+        "rho_table4_rounding_interval": [
+          0.00295,
+          0.00305
+        ],
+        "y_printed": 0.99862,
+        "y_rounding_interval": [
+          0.9986149999999999,
+          0.998625
+        ],
+        "y_calculated_from_rho_chi": 0.9986235955335921,
+        "y_calc_minus_printed": 3.595533592193334e-06,
+        "y_calculated_within_printed_half_unit": true,
+        "y_forward_interval_from_rounding": [
+          0.9986127027087552,
+          0.9986345868480393
+        ],
+        "y_printed_contained_in_forward_interval": true,
+        "rho_inverted_from_printed_y_chi": 0.0030166396208847275,
+        "rho_inversion_interval_from_rounding": [
+          0.0029929570802080274,
+          0.003040430314960043
+        ],
+        "rho_table4_contained_in_inversion_interval": true,
+        "candidate_rho_all_methods": {
+          "step_lower_node": 0.003,
+          "step_upper_node": 0.003,
+          "nearest_node_tie_lower": 0.003,
+          "linear_rho_in_x": 0.003,
+          "log_rho_in_x": 0.003,
+          "linear_rho_in_ln_x": 0.003,
+          "log_rho_in_ln_x": 0.003
+        },
+        "candidate_spread": 0.0
+      }
+    ],
+    "summary_y_rounding_check": [
+      {
+        "gear": "pinion",
+        "summary_y": 0.99,
+        "summary_interval": [
+          0.985,
+          0.995
+        ],
+        "annex_y": 0.99183,
+        "contained": true
+      },
+      {
+        "gear": "wheel",
+        "summary_y": 1.0,
+        "summary_interval": [
+          0.995,
+          1.005
+        ],
+        "annex_y": 0.99862,
+        "contained": true
+      }
+    ],
+    "qualifying_non_anchor": false,
+    "conclusion": "Annex A proves Eq.(75)-(77) arithmetic and rho inversion for qs!=2.5, but Eh uses constant rho 0.0030; it cannot separate interpolation rules."
+  },
+  "auxiliary_local_software_output": {
+    "source_type": "software_output_not_authoritative",
+    "source": "D:\\Workspace\\iso6336_review\\kiss_report.txt (KISSsoft Release 2022-SP4 report)",
+    "material": "18CrNiMo7-6 case-hardened (ISO 6336-5 Fig 9/10 MQ), Eh-type",
+    "sigmaB": 1200.0,
+    "sigmaS": 850.0,
+    "qs": [
+      1.697,
+      2.356
+    ],
+    "YdrelT": [
+      0.992,
+      0.999
+    ],
+    "geometry_note": "same qs values as TR 6336-30 Example 1 geometry",
+    "qualifying_non_anchor": false,
+    "reason": "case-hardened Eh maps to Table 4 item 10 constant rho 0.0030 for all hardness; sigmaB/sigmaS values do not invoke interpolation. Also software output, not an authoritative standard example."
+  },
+  "conclusion": {
+    "qualifying_non_anchor_example_count": 0,
+    "qualifying_pairs": [],
+    "can_local_examples_determine_implementation": false,
+    "candidate_methods_distinguishable_by_local_examples": false,
+    "summary": "No ISO/TR 6336-30 example provides an intermediate non-anchor stress value for a variable-rho material (all are exact Table 4 anchors or constant-rho rows); therefore linear-in-rho, log variants, lower/upper/nearest steps all give identical rho on every available example. Local authoritative examples are insufficient to decide the intermediate-strength selection rule.",
+    "limitations": [
+      "7 of 8 examples do not print qs (or chi*/sFn/rhoF); only Annex A Example 1 prints chi* and qsT allowing qs recovery.",
+      "Summary output YdeltarelT is printed to 2 decimals only (half-unit 0.005), too coarse to invert rho accurately even if qs were known.",
+      "Example 1/Annex A is Eh constant rho 0.0030; Annex A Table A.3 also prints sigmaS=500 while Example 1 Table 3 leaves it blank (summary blank and appendix supplies a value; not by itself a contradiction), but material Eh still selects constant item 10 and does not create a St bracket.",
+      "Example 7 input label sigmaS/sigma0,2=1000 does not separate yield and proof stress: under sigma0,2 it is item 9 anchor; under sigmaS it exceeds the sigmaS items 6-7 and has no same-indicator bracket. Cross-indicator pairing is not used.",
+      "Example 5 St(cast) at 400 is an exact item 5 anchor; IF pinion is constant item 10.",
+      "Footnote a permits interpolation but does not specify linear/logarithmic/step method; this absence of prescription is not evidence for any particular step fallback."
+    ]
+  }
+}

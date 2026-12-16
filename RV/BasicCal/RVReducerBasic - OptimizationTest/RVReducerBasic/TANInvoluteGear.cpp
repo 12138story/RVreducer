@@ -41,25 +41,25 @@ void CInvoluteGearTAN::DefineLoadPara(double InTorque, double InRPM, double InDe
 	{
 		mGear.T = abs(InTorque);
 		mGear.TorqueDirect = NSTanBasiceFunction::Fsign(InTorque);
-		mPinion.T = mPinion.Z / static_cast<double>(mGear.Z)*InTorque;
+		mPinion.T = abs(mPinion.Z / static_cast<double>(mGear.Z)*InTorque);
 		mPinion.TorqueDirect = (mGear.IOMeshIndex)*mGear.TorqueDirect;
 	}
 	else
 	{
 		mPinion.T = abs(InTorque);
 		mPinion.TorqueDirect =- NSTanBasiceFunction::Fsign(InTorque);
-		mGear.T = mGear.Z / static_cast<double>(mPinion.Z)*InTorque;
+		mGear.T = abs(mGear.Z / static_cast<double>(mPinion.Z)*InTorque);
 		mGear.TorqueDirect = (mGear.IOMeshIndex)*mPinion.TorqueDirect;
 	}
 	if (InRPMIndex)
 	{
 		mGear.n = abs(InRPM);
-		mPinion.n = mGear.Z / static_cast<double>(mPinion.Z)*mGear.n;
+		mPinion.n = abs(mGear.Z / static_cast<double>(mPinion.Z)*mGear.n);
 	}
 	else
 	{
 		mPinion.n = abs(InRPM);
-		mGear.n = mPinion.Z / static_cast<double>(mGear.Z)*mPinion.n;
+		mGear.n = abs(mPinion.Z / static_cast<double>(mGear.Z)*mPinion.n);
 	}
 	mPinion.Lh = InDesignLife;
 	mGear.Lh = InDesignLife;
@@ -74,7 +74,7 @@ void CInvoluteGearTAN::DefineLoadPara(double InTorque, double InRPM, double InDe
 void CInvoluteGearTAN::DefineGearPairMaterial(double * InPinionPhysicalData, double * InPinionManufactureData, double * InGearPhysicalData, double * InGearManufactureData)
 {
 	mPinion.DefineMaterial(InPinionPhysicalData, InPinionManufactureData);
-	mGear.DefineMaterial(InPinionPhysicalData, InPinionManufactureData);
+	mGear.DefineMaterial(InGearPhysicalData, InGearManufactureData);
 }
 
 void CInvoluteGearTAN::DefineGearPairApplicationData(double * InPinionData, double * InGearData, double* InCommonData)
@@ -109,7 +109,9 @@ void CInvoluteGearTAN::DefineGearPairAssembleData(double * InData)
 void CInvoluteGearTAN::CalBasicFactors()
 {
 	_CiteGearPara
-	Z_epsilon = sqrt(1 / Xi_alpha);
+	// Use the same ISO 6336-2 contact-ratio factor in KHalpha and stress.
+	CalZXi();
+	Z_epsilon = Z_Xi;
 	F_t = 2000 * mPinion.T / mPinion.d/ mPinion.N_m;
 	//F_r = F_t * alpha_n / cos(beta);
 	//F_a = F_t * tan(beta);
@@ -119,7 +121,11 @@ void CInvoluteGearTAN::CalBasicFactors()
 	z_n1 = z1 /  (pow(cos(beta_b),2)* cos(beta));
 	z_n2 = u * z_n1;
 	using namespace NSInvoluteStaticArrary;
-	q_p = C1 + C2 / z_n1 + C3 / z_n2 + C4 * x1 + C5 * x1 / z_n1 + C6 * x2 + C7 * x2 / z_n2 + C8 * x1 * x1 + C9 * x2 * x2;
+	// ISO 6336-1:2019, 9.3.2.6 b: use zn2 -> infinity in stiffness only.
+	// Keep the actual finite wheel zn for geometry and subsequent calculations.
+	const double wheelToothCompliance = z2 < 0 ? 0.0 : C3 / z_n2;
+	const double wheelShiftCompliance = z2 < 0 ? 0.0 : C7 * x2 / z_n2;
+	q_p = C1 + C2 / z_n1 + wheelToothCompliance + C4 * x1 + C5 * x1 / z_n1 + C6 * x2 + wheelShiftCompliance + C8 * x1 * x1 + C9 * x2 * x2;
 	c_thp = 1 / q_p;
 	C_M = 0.8;
 	C_R = 1.0;
@@ -128,7 +134,35 @@ void CInvoluteGearTAN::CalBasicFactors()
 	//mGear.C_B= (1.0 + 0.5 * (1.2 - h_fP1 / mn)) * (1.0 - 0.02 * (20.0*Degree - alpha_Pn));
 	C_B = (mPinion.C_B + mGear.C_B) / 2;
 	c_p = c_thp * C_M*C_R*C_B*cos(beta);
-	double TempValue = K_A * F_t / b / 100;
+	// ISO 6336-1:2019, 9.3.2.6 c), Eq. (90)/(91), PDF84 / printed page 76:
+	// material combinations other than steel/steel: (E/ESt) = 0,74 for
+	// steel/grey cast iron and 0,59 for grey cast iron/grey cast iron.
+	// Apply only these explicitly listed ratios to c_p; c_thp remains the
+	// theoretical steel baseline. GTS/GGG (3..6) and all other uncovered
+	// combinations keep the current result (ratio 1.0) and are not claimed
+	// as supported; steel/steel is unchanged. Applied once before low-load
+	// Eq. (92) and propagated through c_p to c_gamaalpha/c_gama_beta.
+	auto isExplicitSteelClass = [](int materialType) {
+		return materialType == SteelSt || materialType == SteelStCast ||
+			materialType == SteelV || materialType == SteelVCast ||
+			materialType == SteelEh || materialType == SteelIF ||
+			materialType == SteelNTnitr || materialType == SteelNVnitr ||
+			materialType == SteelNVnitrcar;
+	};
+	const int pinionMaterialType = mPinion.MaterialType;
+	const int gearMaterialType = mGear.MaterialType;
+	double materialRatio = 1.0;
+	if (pinionMaterialType == SteelGG && gearMaterialType == SteelGG)
+	{
+		materialRatio = 0.59;
+	}
+	else if ((pinionMaterialType == SteelGG && isExplicitSteelClass(gearMaterialType)) ||
+		(gearMaterialType == SteelGG && isExplicitSteelClass(pinionMaterialType)))
+	{
+		materialRatio = 0.74;
+	}
+	c_p = c_p * materialRatio;
+	double TempValue = K_A * K_gama * F_t / b / 100;
 	if (TempValue<1.0)
 	{
 		c_p = c_p * pow(TempValue, 0.25);
@@ -180,12 +214,31 @@ void CInvoluteGearTAN::CalSurfaceDurability()
 	double TempVar = Z_L * Z_v * Z_R * Z_X / S_Hmin;
 	mPinion.sigma_HP = mPinion.sigma_Hlim*mPinion.Z_NT*mPinion.Z_W*TempVar;
 	mGear.sigma_HP = mGear.sigma_Hlim*mGear.Z_NT*mGear.Z_W*TempVar;
-	mPinion.S_H = mPinion.sigma_HP * S_Hmin / mPinion.sigma_H;
-	mGear.S_H = mGear.sigma_HP * S_Hmin / mGear.sigma_H;
+	// Safety is evaluated below, after complete-endpoint life interpolation.
+	// Safety is evaluated below, after complete-endpoint life interpolation.
 	//静态接触强度-没校核
 	TempVar = Z_LStatic * Z_vStatic * Z_RStatic * Z_X / S_Hmin;
 	mPinion.sigma_HPStatic = mPinion.sigma_Hlim*mPinion.Z_NTStatic*mPinion.Z_WStatic*TempVar;
 	mGear.sigma_HPStatic = mGear.sigma_Hlim*mGear.Z_NTStatic*mGear.Z_WStatic*TempVar;
+	// ISO 6336-2:2019, 5.4.4.1/.2: map the existing Table 5 log-log
+	// life curve between the complete static and reference stress endpoints.
+	// Normalizing log(Z_NT) retains its permitted-pitting two-slope shape.
+	auto applyContactLife = [&](CSingleInvoluteTAN& gear) {
+		if (gear.Z_NT > 1.0)
+		{
+			if (gear.Z_NT >= gear.Z_NTStatic)
+				gear.sigma_HP = gear.sigma_HPStatic;
+			else
+			{
+				const double referenceHP = gear.sigma_Hlim * Z_L * Z_v * Z_R * gear.Z_W * Z_X / S_Hmin;
+				const double weight = log(gear.Z_NT) / log(gear.Z_NTStatic);
+				gear.sigma_HP = referenceHP * pow(gear.sigma_HPStatic / referenceHP, weight);
+			}
+		}
+		gear.S_H = gear.sigma_HP * S_Hmin / gear.sigma_H;
+	};
+	applyContactLife(mPinion);
+	applyContactLife(mGear);
 	mPinion.S_HStatic = mPinion.sigma_HPStatic * S_Hmin / mPinion.sigma_H;
 	mGear.S_HStatic = mGear.sigma_HPStatic * S_Hmin / mGear.sigma_H;
 }
@@ -209,9 +262,9 @@ void CInvoluteGearTAN::CalToothBendingStrength()
 	double UnitForce = F_t / mPinion.b_eff;
 	//double UnitForce = F_t / b;
 	double TotalK = K_A * K_gama*K_v*K_Fbeta*K_Falpha;
-	mPinion.CalBendingStress(UnitForce, TotalK, Xi_alpha, Xi_beta, Xi_alphan);
+	mPinion.CalBendingStress(UnitForce, TotalK, Xi_alpha, Xi_beta, Xi_alphan, mGear.ToleranceClass);
 	UnitForce=F_t / mGear.b_eff;
-	mGear.CalBendingStress(UnitForce, TotalK, Xi_alpha, Xi_beta, Xi_alphan);
+	mGear.CalBendingStress(UnitForce, TotalK, Xi_alpha, Xi_beta, Xi_alphan, mPinion.ToleranceClass);
 
 }
 

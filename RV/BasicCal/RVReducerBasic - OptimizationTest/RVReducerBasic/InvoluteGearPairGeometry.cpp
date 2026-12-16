@@ -1,5 +1,6 @@
 ﻿#include "TANInvoluteGear.h"
 #include "InvoluteGearParameterAliases.h"
+#include <limits>
 
 // 普通版齿轮副几何、啮合线及中心距与变位换算。
 
@@ -63,6 +64,51 @@ void CInvoluteGearTAN::CalGearPairCommonGeomtryPara()
 void CInvoluteGearTAN::CalContactPathLength()
 {
 	_CiteGearPara
+    if (mGear.IOMeshIndex > 0)
+    {
+        // ISO 6336-2:2019, 8.3.1: intersect the existing ordinary
+        // geometry boundaries on one signed line of action. Uses the
+        // direct d_Fa/d_Ff members, not ZJ manufacturing snapshots.
+        // Squaring a negative root roll coordinate reflects it onto the wrong
+        // branch and can overestimate the active contact length.
+        const double rb1 = d_b1 / 2.0;
+        const double rb2 = d_b2 / 2.0;
+        const double span = a_w * sin(alpha_wt);
+        const auto roll = [](double diameter, double base, bool tip) {
+            if (!std::isfinite(diameter) || !std::isfinite(base) || diameter <= 0 || base <= 0)
+                return std::numeric_limits<double>::quiet_NaN();
+            if (diameter < base)
+                return tip ? std::numeric_limits<double>::quiet_NaN() : 0.0;
+            return sqrt((diameter - base) * (diameter + base)) / 2.0;
+        };
+        const double tip1 = roll(d_Fa1, d_b1, true);
+        const double tip2 = roll(d_Fa2, d_b2, true);
+        const double root1 = roll(d_Ff1, d_b1, false);
+        const double root2 = roll(d_Ff2, d_b2, false);
+        double lower = std::numeric_limits<double>::quiet_NaN();
+        double upper = lower;
+        if (std::isfinite(span) && std::isfinite(tip1) && std::isfinite(tip2) &&
+            std::isfinite(root1) && std::isfinite(root2))
+        {
+            lower = max(root1, max(0.0, span - tip2));
+            upper = min(tip1, min(span, span - root2));
+        }
+        if (!std::isfinite(lower) || !std::isfinite(upper) || upper <= lower)
+        {
+            d_Na1 = d_Na2 = d_Nf1 = d_Nf2 = g_alpha = Xi_alpha = Xi_beta = Xi_Gama =
+                std::numeric_limits<double>::quiet_NaN();
+            return;
+        }
+        d_Nf1 = 2.0 * hypot(rb1, lower);
+        d_Na1 = 2.0 * hypot(rb1, upper);
+        d_Nf2 = 2.0 * hypot(rb2, span - upper);
+        d_Na2 = 2.0 * hypot(rb2, span - lower);
+        g_alpha = upper - lower;
+        Xi_alpha = g_alpha / pet;
+        Xi_beta = b * sin(beta) / (mn * Pi);
+        Xi_Gama = Xi_alpha + Xi_beta;
+        return;
+    }
 	//double& d_a1 = mPinion.da;
 	//double& d_a2 = mGear.da;
 	//double& d_b1 = mPinion.db;

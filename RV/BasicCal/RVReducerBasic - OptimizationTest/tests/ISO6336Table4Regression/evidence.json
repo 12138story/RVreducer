@@ -1,0 +1,50 @@
+{
+  "factor_cases": 60,
+  "unchanged_factor_cases": 256,
+  "public_cases": 8,
+  "fixture_cases": 4,
+  "errors": 0,
+  "before_regression_exit": 1,
+  "after_regression_exit": 0,
+  "installed_regression_exit": 0,
+  "builds": [
+    "observer Debug/x64 exit0",
+    "product Debug/x64 exit0"
+  ],
+  "deployment_manifest": "D:\\Workspace\\iso6336_review\\part3_followup_dec16\\deployment.json",
+  "scope": "High-strength Table4 comparison field only; F03/material/physical premises not fully accepted.",
+  "files": [
+    {
+      "path": "D:\\Workspace\\iso6336_review\\part3_followup_dec16\\verified.json",
+      "sha256": "630de3018d3938c3920f084bc5f3e9b42a0db5c706d0aaa6bcab2f2903f793b5"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\part3_followup_dec16\\installed-verified.json",
+      "sha256": "630de3018d3938c3920f084bc5f3e9b42a0db5c706d0aaa6bcab2f2903f793b5"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\part3_followup_dec16\\main-conditional-review.json",
+      "sha256": "e37a3d0d21ec14001259a4682cf6562aefbeb7b30646c95b7e76105e43ee0b0c"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\part3_followup_dec16\\main-table4-before.json",
+      "sha256": "7a1e283900db1601fc26f2351cf4874687d8760121ceb316e3627763163492e5"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\part3_followup_dec16\\main-premises.json",
+      "sha256": "31e59c57ee5cf080bcf06f75bcdcab70d43ac7ef7d96e40daf5cee9da36bc152"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\part3_followup_dec16\\product\\RVReducerBasic.dll",
+      "sha256": "15c4517a5a6657a7b20ea14aadf25adab07018d0cc2a2a0e53fc96f5d5a269f0"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\part3_followup_dec16\\probe\\bin\\ExistingCodeProbe.dll",
+      "sha256": "80a2ea4e5a73112e959d70a12a03fabba62024bca29009bf088b808738351d42"
+    },
+    {
+      "path": "D:\\Workspace\\softdevelop\\RV\\BasicCal\\RVReducerBasic - OptimizationTest\\RVReducerBasic\\InvoluteSingleGearStrength.cpp",
+      "sha256": "c7ff1a41944aaa2b1ce9f7afc8c0abde49c4cb6a79526b95880bda771c0f5176"
+    }
+  ]
+}

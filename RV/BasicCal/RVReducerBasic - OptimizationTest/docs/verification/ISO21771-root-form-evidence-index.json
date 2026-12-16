@@ -1,0 +1,56 @@
+{
+  "baseline_commit": "2f02b3a",
+  "source_sha256": "46acb318e96b47ddef2b3289b8053445548f384d14b33f43c8072bedfce8adc1",
+  "files": [
+    {
+      "path": "D:\\Workspace\\iso6336_review\\root_form\\before.json",
+      "bytes": 306956,
+      "sha256": "ed4bbb8998eaf61b8947651dc73d761cc4e546655e89e5922dd35a8e3b54ab3e"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\root_form\\installed.json",
+      "bytes": 243514,
+      "sha256": "e016efda76a420e950788358b91a3ff6e434c6b53258fac7de2348cf63f7690f"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\root_form\\contact-installed.json",
+      "bytes": 1530296,
+      "sha256": "1832169ce45b5043f28b32cd2469fbff52ee2640ae93a8c0789955d204dedf10"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\root_form\\applicability-installed.json",
+      "bytes": 607841,
+      "sha256": "b4c2e1256574ebfb64063ee917feedee7913dd0a122c929e78ce56212558e67a"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\root_form\\method-b-results.json",
+      "bytes": 2247235,
+      "sha256": "2412b8e4e7e2f2902c7488f904b730f23eb5f09ed80db9ab36288db7d95ea095"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\root_form\\load-results.json",
+      "bytes": 2553272,
+      "sha256": "cb07fe9720be924c9eae5098bfe31f72e8af3666158e87e2afb7ab1af394c09b"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\root_form\\favorable-results.json",
+      "bytes": 727194,
+      "sha256": "307aa43280f427e3b8d39c1acd9fc93bdbb204b257445b8fa13b9e64323a709c"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\root_form\\shaft-results.json",
+      "bytes": 82355,
+      "sha256": "024170eb76323d954414734218a855ac15b9b5c5e0d3d50aece678b38b0b349f"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\root_form\\deployment.json",
+      "bytes": 1142,
+      "sha256": "d6f62f32d6cc9893b0279b78f2482e7325c34c78326ea8631f1c573cf050a439"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\root_form\\RootFormProbe-before.dll",
+      "bytes": 151408128,
+      "sha256": "d982086ed7ddd6aa7a60dc7b73b35bc2797242a24223a54c141e040bb9c22767"
+    }
+  ]
+}

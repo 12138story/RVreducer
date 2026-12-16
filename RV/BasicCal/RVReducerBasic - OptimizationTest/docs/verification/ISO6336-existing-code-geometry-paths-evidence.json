@@ -1,0 +1,279 @@
+{
+  "date": "2026-12-13",
+  "baseline": "c647272",
+  "source_commit": "d507424d8549189d3c654df19ea0493f8acb128d",
+  "issue": "EC-10",
+  "fixed_scope": "existing external effective-tip bending geometry",
+  "ordinary_geometry": "16 nominal untruncated external cases only",
+  "internal": "12 diagnostic inputs; unsupported rack-root and missing internal bending model; no internal strength acceptance",
+  "before_single_gear_differences": 384,
+  "after_single_gear_differences": 0,
+  "installed_validation": "passed; detailed counts in deployment.json",
+  "files": [
+    {
+      "path": "D:\\Workspace\\iso6336_review\\geometry_paths_dec13\\bending-final.json",
+      "sha256": "c88a5ccd4d704bedf3cef809b95cc6d2effb424f96ec7b30bd40f71ad4029e1d",
+      "bytes": 1013959
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\geometry_paths_dec13\\deployment-pending.json",
+      "sha256": "6f1efbd7af79ee4f61c9d87ddd374b2ec197bb9606cb84a5203e9d37a5a15c33",
+      "bytes": 1392
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\geometry_paths_dec13\\deployment.json",
+      "sha256": "7042f863d72831b8eab094c402fe72a3edd55f53a79bb8b26accb6194831fe69",
+      "bytes": 1850
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\geometry_paths_dec13\\finite-life-final.json",
+      "sha256": "0956845e33a5d0afe3c06d6a4bba22de9f834836ffdfc53d363e06777cee2c27",
+      "bytes": 2640713
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\geometry_paths_dec13\\geometry-final.json",
+      "sha256": "a589488163e94b9dd65faebbab9b7fba0a0155a49a8c7ec188ce2e111cc0c8ab",
+      "bytes": 221528
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\geometry_paths_dec13\\geometry-installed.json",
+      "sha256": "a589488163e94b9dd65faebbab9b7fba0a0155a49a8c7ec188ce2e111cc0c8ab",
+      "bytes": 221528
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\geometry_paths_dec13\\results.json",
+      "sha256": "a589488163e94b9dd65faebbab9b7fba0a0155a49a8c7ec188ce2e111cc0c8ab",
+      "bytes": 221528
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\geometry_paths_dec13\\tip-after-final.json",
+      "sha256": "85db3823bdbab6334d0fa586246703fd8c48dbe26674037492e9705f30fb5283",
+      "bytes": 6054051
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\geometry_paths_dec13\\tip-after.json",
+      "sha256": "9d646ab72c21fd4953142b696bdc0297a5d7f258223ecf1a00469f69c248fd43",
+      "bytes": 1470430
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\geometry_paths_dec13\\tip-before-final.json",
+      "sha256": "4dca1c1e54d55b8989429b1c6545333842377bf9be566a056e22cfb353171296",
+      "bytes": 6180736
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\geometry_paths_dec13\\tip-before.json",
+      "sha256": "92aa9de1b6519aa5b9b447f38f3a09e54e8e2706b136b7feb68224893254cb69",
+      "bytes": 1486679
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\geometry_paths_dec13\\tip-installed.json",
+      "sha256": "85db3823bdbab6334d0fa586246703fd8c48dbe26674037492e9705f30fb5283",
+      "bytes": 6054051
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\geometry_paths_dec13\\bending-final.log",
+      "sha256": "c440a8937a5dca0fde606fe8a18b90ceec071e055f8ade98b75553d6a19ed4e5",
+      "bytes": 80
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\geometry_paths_dec13\\build-after.log",
+      "sha256": "c9241063edeb605476d9ac2da26fd8c14aef2b8cef00ab73264ee7192e0eff23",
+      "bytes": 189
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\geometry_paths_dec13\\build-product.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\geometry_paths_dec13\\build.log",
+      "sha256": "0184f468d8663e914226efa61599d1920201c7fa4aa1ef663dffcc05f2af0820",
+      "bytes": 858
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\geometry_paths_dec13\\example1-final.log",
+      "sha256": "3794db68cb394c4f9f36a921006407b7e90df1ae86b38ff15fb4f7744ed7a99e",
+      "bytes": 81
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\geometry_paths_dec13\\example1-installed.log",
+      "sha256": "3794db68cb394c4f9f36a921006407b7e90df1ae86b38ff15fb4f7744ed7a99e",
+      "bytes": 81
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\geometry_paths_dec13\\finite-life-final.log",
+      "sha256": "35ac7bab9eb09ba7a6560723e2ec2265a76b6b519614972a066883402f440699",
+      "bytes": 65
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\geometry_paths_dec13\\geometry-final.log",
+      "sha256": "e3e5f0fa228939d74120cc4ff122e46bf9b10eb07900f919da4c4834bcd7b22b",
+      "bytes": 2977
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\geometry_paths_dec13\\geometry-installed.log",
+      "sha256": "e3e5f0fa228939d74120cc4ff122e46bf9b10eb07900f919da4c4834bcd7b22b",
+      "bytes": 2977
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\geometry_paths_dec13\\run.log",
+      "sha256": "e3e5f0fa228939d74120cc4ff122e46bf9b10eb07900f919da4c4834bcd7b22b",
+      "bytes": 2977
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\geometry_paths_dec13\\tip-before-final.log",
+      "sha256": "aac49c2eaf0fd6950df5ea8384c78037b3b56d083e722d2a6f3b02f35ae26f41",
+      "bytes": 128
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\geometry_paths_dec13\\tip-installed.log",
+      "sha256": "3202e1b66e6cbd8b22a74dc7bd3329f7ddcca6f54f745764dfcb599c9c443f12",
+      "bytes": 128
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\geometry_paths_dec13\\bending-26.png",
+      "sha256": "d8ab7ad60344a577a5c77ea20d7eb68dfdab652346f4b4f718b2c5766d2b7481",
+      "bytes": 145970
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\geometry_paths_dec13\\bending-27.png",
+      "sha256": "0b814ec17538b7f8b91f028b6d3504dce05f26787e971ac5686d6be1bd7a7e33",
+      "bytes": 153097
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\geometry_paths_dec13\\internal-32.png",
+      "sha256": "138596bc1da651526c7cd846eb5be246e1d4a363d6d1743d186ebc19b4a36f6d",
+      "bytes": 226570
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\geometry_paths_dec13\\source-before.cpp",
+      "sha256": "b038e5215a6ff7ea8f7d2677dd890f6e4bd43077d701287e20ee0d6a7a8079c4",
+      "bytes": 18167
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\geometry_paths_dec13\\source-after.cpp",
+      "sha256": "83558ba0d55542960049a7ea101c1a5fdc3609962fa124f4de3377ad8e5198a1",
+      "bytes": 19221
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\geometry_paths_dec13\\deploy.py",
+      "sha256": "d838e4c418947598385428ecfaad313afd913b5c46d57c62b5822c67210f2453",
+      "bytes": 2579
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\geometry_paths_dec13\\build.py",
+      "sha256": "2d0f2567dd51c881df4075ddd590d5ee7b81ebb5e47db0a5132b941f255054fa",
+      "bytes": 640
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\geometry_paths_dec13\\verify.py",
+      "sha256": "4e3088de911a117c37860ceef36e3873ebf70c49708f114d13cb55b581068e0b",
+      "bytes": 1789
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\geometry_paths_dec13\\ExistingCodeProbe-before.dll",
+      "sha256": "3bb2366ed083b5a940feef3207e2541814655727c01ae2f7fa5fc6ed2d0d5c91",
+      "bytes": 151437312
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\geometry_paths_dec13\\probe\\ExistingCodeProbe.vcxproj",
+      "sha256": "40a4eb90b020322ec4c7d16035179280f90940e8c43a844c920db46065a727f4",
+      "bytes": 19634
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\geometry_paths_dec13\\probe\\RVReducerDesignApp\\bin\\Debug\\net8.0-windows\\ExistingCodeProbe.dll",
+      "sha256": "de69c9aa1eed33c509bb7fef4bac22832c1a9b12d6ffc187e24503d2c4a6f094",
+      "bytes": 151437312
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\geometry_paths_dec13\\product\\RVReducerBasic.dll",
+      "sha256": "4e0e23d1523bfa46b155a76abb8610490aee0006815214d7caed9385a140d933",
+      "bytes": 151418368
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\geometry_paths_dec13\\product\\RVReducerBasic.pdb",
+      "sha256": "928326c99bf29f42b833941da06ce629cc072ce4d81f05b2d63302dda7006f23",
+      "bytes": 12603392
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\geometry_paths_dec13\\original-app-backup\\RVReducerBasic.dll",
+      "sha256": "2c17c2c65cc6624adb58d9f9730e0c1193fa33cc81c91fc47fc8e09bf08ef3cf",
+      "bytes": 151418368
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\geometry_paths_dec13\\original-app-backup\\RVReducerBasic.pdb",
+      "sha256": "63e61b8ea4cb2e2f5c9363071ee4c2525055adc361d06b36c3210170fabd9eeb",
+      "bytes": 12603392
+    },
+    {
+      "path": "D:\\Workspace\\softdevelop\\RV\\BasicCal\\RVReducerBasic - OptimizationTest\\RVReducerBasic\\InvoluteSingleGearStrength.cpp",
+      "sha256": "83558ba0d55542960049a7ea101c1a5fdc3609962fa124f4de3377ad8e5198a1",
+      "bytes": 19221
+    },
+    {
+      "path": "D:\\Workspace\\softdevelop\\RV\\BasicCal\\RVReducerBasic - OptimizationTest\\RVReducerBasic\\InvoluteSingleGearGeometry.cpp",
+      "sha256": "e9f41878ac9acd737d0ba8a3cf46e99d42aed19c28bb93169f7f9923580bcd0a",
+      "bytes": 20549
+    },
+    {
+      "path": "D:\\Workspace\\softdevelop\\RV\\BasicCal\\RVReducerBasic - OptimizationTest\\RVReducerBasic\\InvoluteGearPairGeometry.cpp",
+      "sha256": "f81676a405b890c75e015af72ffd859cc684c0a65ae4a345320aabdf7cd30eed",
+      "bytes": 6372
+    },
+    {
+      "path": "D:\\Workspace\\softdevelop\\RV\\BasicCal\\RVReducerBasic - OptimizationTest\\RVReducerBasic\\InvoluteGearPairGeometryZJ.cpp",
+      "sha256": "f7044ec1cb57b71e2b0010c12e036d816dd6f1115400be19e55a4f91d948bf6f",
+      "bytes": 12395
+    },
+    {
+      "path": "D:\\Workspace\\softdevelop\\RV\\BasicCal\\RVReducerBasic - OptimizationTest\\RVReducerBasic\\InvoluteGeometryRecommendation.cpp",
+      "sha256": "fb8b87a25c1adee032634dc13ab1313fae9c156b24d2f0841e77124e9e33a167",
+      "bytes": 9503
+    },
+    {
+      "path": "D:\\Workspace\\softdevelop\\RV\\BasicCal\\RVReducerBasic - OptimizationTest\\RVReducerBasic\\InterfaceForCSharp.cpp",
+      "sha256": "292a779918da82ede7a6820c561d5d94a501c78279a365fffb2769501105a1fa",
+      "bytes": 89959
+    },
+    {
+      "path": "D:\\Workspace\\softdevelop\\RV\\BasicCal\\RVReducerBasic - OptimizationTest\\tests\\ISO6336ExistingCodeAudit\\prepare.py",
+      "sha256": "931cbcca2121f03506ae04ff83bb77fcc28581c0434a606aa6ed035a1dcef18b",
+      "bytes": 1694
+    },
+    {
+      "path": "D:\\Workspace\\softdevelop\\RV\\BasicCal\\RVReducerBasic - OptimizationTest\\tests\\ISO6336ExistingCodeAudit\\geometry_paths.cpp",
+      "sha256": "058f939ae0654641a0f47403f6229a5d79569f4f2de35fb1a6ebb6e5feb5b872",
+      "bytes": 1655
+    },
+    {
+      "path": "D:\\Workspace\\softdevelop\\RV\\BasicCal\\RVReducerBasic - OptimizationTest\\tests\\ISO6336ExistingCodeAudit\\geometry_paths.py",
+      "sha256": "599502ca64e79ffce324087e372055bf09a16e6aec5ac4070cfb4e37ff2e61c1",
+      "bytes": 5943
+    },
+    {
+      "path": "D:\\Workspace\\softdevelop\\RV\\BasicCal\\RVReducerBasic - OptimizationTest\\tests\\ISO6336ExistingCodeAudit\\effective_tip.py",
+      "sha256": "50edd9a3f530dc353232f2b4dfde3b252337d90aa303081691be2924d6be176b",
+      "bytes": 8093
+    },
+    {
+      "path": "D:\\Workspace\\softdevelop\\RV\\BasicCal\\RVReducerBasic - OptimizationTest\\RVReducerDesignApp\\bin\\Debug\\net8.0-windows\\RVReducerBasic.dll",
+      "sha256": "4e0e23d1523bfa46b155a76abb8610490aee0006815214d7caed9385a140d933",
+      "bytes": 151418368
+    },
+    {
+      "path": "D:\\Workspace\\softdevelop\\RV\\BasicCal\\RVReducerBasic - OptimizationTest\\RVReducerDesignApp\\bin\\Debug\\net8.0-windows\\RVReducerBasic.pdb",
+      "sha256": "928326c99bf29f42b833941da06ce629cc072ce4d81f05b2d63302dda7006f23",
+      "bytes": 12603392
+    },
+    {
+      "path": "D:\\Workspace\\softdevelop\\RV\\BasicCal\\RVReducerBasic - OptimizationTest\\RVReducerDesignApp\\bin\\Debug\\net8.0-windows\\RVReducerDesignApp.dll",
+      "sha256": "aecfe0c0553e98f3b6ba888e8b08272b297cc9001ea9c3671d8e3c8382006f04",
+      "bytes": 5145088
+    },
+    {
+      "path": "C:\\Users\\Administrator\\Desktop\\机械设计ISO\\ISO6336-3-2019.pdf",
+      "sha256": "873b9bbe3290e2d3f29e9eb7cadff8470563c0f2d9fed07ca02e0f7487bbcb20",
+      "bytes": 3567371
+    }
+  ]
+}

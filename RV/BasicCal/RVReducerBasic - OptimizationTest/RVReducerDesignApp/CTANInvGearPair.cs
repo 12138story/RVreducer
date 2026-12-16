@@ -1,4 +1,4 @@
-﻿using HandyControl.Controls;
+using HandyControl.Controls;
 using System;
 using System.Collections.Generic;
 using System.Configuration;
@@ -659,13 +659,24 @@ namespace RVReducerDesignApp
             tmpCorrentSetInputStringList = mApplicationParaText;
             mInputGridList[tmpGridIndex].SetStandartDisplayText(mHeadText, tmpCorrentSetInputStringList, tmpDisplayColumnCount);
             mInputGridList[tmpGridIndex].SetGridControlByCreateComboBox("修形方法", tmpInputColumnIndex, [1, 2, 3], ["基于3维接触分析进行适当修形", "基于经验进行修形", "不修形"]);
-            mInputGridList[tmpGridIndex].SetGridControlByCreateComboBox("螺旋线修形方式", tmpInputColumnIndex,
-                [1, 3, 4, 5, 6], ["不修形", "仅中心鼓形修形", "仅螺旋线修正", "螺旋线修正且中心鼓形修形", "齿端修薄"]);
-            mInputGridList[tmpGridIndex].SetGridControlByCreateComboBox("是否对接触区进行控制", tmpInputColumnIndex, ["不控制", "接触区控制良好"]);
-            mInputGridList[tmpGridIndex].SetGridControlByCreateComboBox("齿廓修形是否能够补偿变形", tmpInputColumnIndex, ["否", "是"]);
+            CTANComboBox tmpHelixModificationCombo = mInputGridList[tmpGridIndex].SetGridControlByCreateComboBox("螺旋线修形方式", tmpInputColumnIndex,
+                [1, 3, 4, 5, 6],
+                ["不修形",
+                 "仅中心鼓形修形（Cβ=0.5(fma+fsh)）",
+                 "仅螺旋线修正（按分析扭矩匹配，B1=0.1仅最佳制造实践）",
+                 "螺旋线修正且中心鼓形修形（中心鼓形Cβ=0.5fma，B1=0.1仅最佳制造实践）",
+                 "齿端修薄（适当修薄量见附录B）"]);
+            tmpHelixModificationCombo.ToolTip = CTANInvGearPair.HelixModificationToolTip;
+            CTANComboBox tmpContactPatternCombo = mInputGridList[tmpGridIndex].SetGridControlByCreateComboBox("是否对接触区进行控制", tmpInputColumnIndex,
+                ["未验证良好接触区位置", "已验证良好接触区位置"]);
+            tmpContactPatternCombo.ToolTip = CTANInvGearPair.ContactPatternToolTip;
+            CTANComboBox tmpProfileModificationCombo = mInputGridList[tmpGridIndex].SetGridControlByCreateComboBox("齿廓修形是否能够补偿变形", tmpInputColumnIndex, ["否", "是"]);
+            tmpProfileModificationCombo.ToolTip = CTANInvGearPair.ProfileModificationToolTip;
             tmpInputRowCount = tmpCorrentSetInputStringList.Length / 2;
             tmpInputTextRangeTalbe[1] = tmpInputRowCount;
             mInputGridList[tmpGridIndex].SetStandartInputTextAndBingdingToDict("应用参数", tmpInputTextRangeTalbe, tmpCorrentSetInputStringList, tmpBindingKeyIncre, mDataStorageDict);
+            SetSharedContactSafetyMinimumPresentation();
+            CTANInvGearPair.ApplySharedLoadFactorDeclarationsPresentation(mInputGridList[4]);
             ////精度参数
             tmpGridIndex++;
             tmpCorrentSetInputStringList = mTolerenceParaText;
@@ -681,7 +692,8 @@ namespace RVReducerDesignApp
             tmpCorrentSetInputStringList = mAssembleParaText;
             mInputGridList[tmpGridIndex].SetStandartDisplayText(mHeadText, tmpCorrentSetInputStringList, tmpDisplayColumnCount);
             mInputGridList[tmpGridIndex].SetGridControlByCreateComboBox("安装类型", tmpInputColumnIndex, [1, 2, 3, 4, 5], ["A", "B", "C", "D", "E"]);
-            mInputGridList[tmpGridIndex].SetGridControlByCreateComboBox("是否为刚性轴", tmpInputColumnIndex, [0, 1], ["否", "是"]);
+            CTANComboBox tmpRigidShaftCombo = mInputGridList[tmpGridIndex].SetGridControlByCreateComboBox("是否为刚性轴", tmpInputColumnIndex, [0, 1], ["否", "是"]);
+            tmpRigidShaftCombo.ToolTip = "按 ISO 6336-1:2019 图13脚注a：否=无强化（键连接、滑配、普通热套等连接按此选择）；是=强化（仅当 d1/dsh ≥ 1.15 时可用强化，d1/dsh < 1.15 按无强化）。";
             tmpInputRowCount = tmpCorrentSetInputStringList.Length / 2;
             tmpInputTextRangeTalbe[1] = tmpInputRowCount;
             mInputGridList[tmpGridIndex].SetStandartInputTextAndBingdingToDict("安装参数", tmpInputTextRangeTalbe, tmpCorrentSetInputStringList, tmpBindingKeyIncre, mDataStorageDict);
@@ -696,6 +708,29 @@ namespace RVReducerDesignApp
 
             SetInputContentInnerTabControlContent();
             InitSomePara();
+        }
+        private void SetSharedContactSafetyMinimumPresentation()
+        {
+            var appGrid = mInputGridList[4];
+            if (appGrid?.mControlTable == null ||
+                !appGrid.mRowNameToIndex.TryGetValue(CTANInvGearPair.ContactSafetyMinimumKey, out int row) ||
+                row < 0 || row >= appGrid.mControlTable.Length)
+                return;
+
+            var rowControls = appGrid.mControlTable[row];
+            if (rowControls == null || rowControls.Length == 0)
+                return;
+
+            if (rowControls[0]?.mObject is CTANTextBox label)
+            {
+                label.Text = CTANInvGearPair.ContactSafetyMinimumLabel;
+                label.ToolTip = CTANInvGearPair.ContactSafetyMinimumToolTip;
+            }
+            for (int col = 1; col < rowControls.Length; col++)
+            {
+                if (rowControls[col]?.mObject is FrameworkElement element)
+                    element.ToolTip = CTANInvGearPair.ContactSafetyMinimumToolTip;
+            }
         }
         //private void SetInputPage()
         //{
@@ -1050,6 +1085,19 @@ namespace RVReducerDesignApp
             ref int InDividIndexList,
             ref double InInputData,
             ref double OutData);
+        [DllImport(@"RVReducerBasic.dll", EntryPoint = "GetInvGearGeometryStatus", CallingConvention = CallingConvention.Cdecl)]
+        private static extern void GetInvGearGeometryStatus([Out] int[] status);
+        [DllImport(@"RVReducerBasic.dll", EntryPoint = "CalInvGearManufacturingCorners", CallingConvention = CallingConvention.Cdecl)]
+        private static extern void CalInvGearManufacturingCorners(ref int division, ref double input,
+            [Out] double[] output, [Out] int[] status);
+        private string mManufacturingCornerNotice = "";
+        private readonly TextBlock mGeometryNotice = new TextBlock
+        {
+            TextWrapping = TextWrapping.Wrap,
+            Margin = new Thickness(8),
+            Text = "几何工况：名义尺寸（x）。加工上下限另列；弯曲齿根采用最小加工变位。"
+        };
+
         public CTANRVSet mBelongedSet;//所属的RV减速器
         static int sGearParaStartIndex = 2;
         //public static int[] mDivisionIndexList = new int[] {123,12,//总输入量和输出量
@@ -1061,7 +1109,7 @@ namespace RVReducerDesignApp
         //                                                    6,1,6,119,
         //                                                    2,2,4,123,//通过渐开线参数分割索引表定义,输入序列29个
         //                                                    6,2,12,12};//输出序列4个
-        public static int[] mDivisionIndexList = new int[] {174,280,//总输入量和输出量
+        public static int[] mDivisionIndexList = new int[] {174,284,//总输入量和输出量
                                                             31,3,93,93,
                                                             8,4,32,125,
                                                             8,3,24,149,
@@ -1073,6 +1121,91 @@ namespace RVReducerDesignApp
 
 
         public CTANInvGear[] mGears = new CTANInvGear[2] { new(), new() };
+        internal const string ContactSafetyMinimumKey = "接触最小安全系数";
+        internal const string ContactSafetyMinimumLabel = "接触最小安全系数（两轮共用）";
+        internal const string ContactSafetyMinimumToolTip = "太阳轮与行星轮共用同一接触最小安全系数。旧工程两列数值不同时，沿用原计算采用的太阳轮值并统一显示；请复核共用要求。弯曲最小安全系数仍按两轮独立输入。";
+        internal const string HelixModificationKey = "螺旋线修形方式";
+        internal const string ContactPatternKey = "是否对接触区进行控制";
+        internal const string ProfileModificationKey = "齿廓修形是否能够补偿变形";
+        internal const string HelixModificationLabel = "螺旋线修形方式（两轮共用）";
+        internal const string ContactPatternLabel = "是否对接触区进行控制（两轮共用）";
+        internal const string ProfileModificationLabel = "齿廓修形是否能够补偿变形（两轮共用）";
+        internal const string HelixModificationToolTip =
+            "螺旋线修形方式是太阳轮与行星轮两轮共用的齿轮副级分析选择声明，并非表示两轮物理修形相同，也不表示两轮可各自独立选取。\n"
+            + "旧工程两列数值不同时，沿用原计算采用的太阳轮值并统一显示；请复核两轮共用要求。\n"
+            + "按 ISO 6336-1:2019 7.5.3.4 表12：\n"
+            + "3 仅中心鼓形修形：Cβ=0.5(fma+fsh)，适当鼓形量见附录B；\n"
+            + "4 仅螺旋线修正：修形形状按所分析扭矩匹配，主要用于恒定载荷工况；B1=0.1仅适用于最佳制造实践，否则应取更高值；\n"
+            + "5 螺旋线修正且中心鼓形修形：中心鼓形Cβ=0.5fma并加相应螺旋线修正（表12项2+项4）；B1=0.1同样仅适用于最佳制造实践，否则应取更高值；\n"
+            + "6 齿端修薄：须采用适当修薄量，见附录B。";
+        internal const string ContactPatternToolTip =
+            "是否对接触区进行控制是太阳轮与行星轮两轮共用的齿轮副级分析选择声明，并非表示两轮物理修形相同，也不表示两轮接触区状态可各自独立声明。\n"
+            + "未验证良好接触区位置：按 ISO 6336-1:2019 7.5.3.4 式(54)（接触区位置与适用性未验证、承载斑点不完善）；\n"
+            + "已验证良好接触区位置：按式(55)（例如通过齿面修形或轴承调整验证接触区位置良好）。\n"
+            + "注：脚注7要求滚动轴承工作游隙很小，大游隙会显著增加等效偏啮量；脚注8指出良好接触区位置下弹性变形与制造偏差相互补偿。该选择仅为用户声明，不能证明实际接触区已满足标准前提。\n"
+            + "旧工程两列数值不同时，沿用原计算采用的太阳轮值并统一显示；请复核两轮共用要求。";
+        internal const string ProfileModificationToolTip =
+            "齿廓修形是否能够补偿变形是太阳轮与行星轮两轮共用的齿轮副级分析选择声明，并非表示两轮物理修形相同，也不表示单轮独立开关。\n"
+            + "按 ISO 6336-1:2019 8.3.2 式(73)/(74) 的 fpb 定义：仅当齿廓修形在实际载荷水平下补偿轮齿变形时，才允许采用该副选定偏差（fpb 或较大的 ffα）的 50%；原文为“may be used”，属于用户声明而非数值修形量输入。选择“否”时不采用50%折减；不能仅凭单轮“有修形”即推断满足本条件。\n"
+            + "旧工程两列数值不同时，沿用原计算采用的太阳轮值并统一显示；请复核两轮共用要求。";
+        internal static readonly string[] SharedLoadFactorDeclarationKeys =
+            { HelixModificationKey, ProfileModificationKey, ContactPatternKey };
+        internal static string GetSharedLoadFactorLabel(string key)
+        {
+            return key switch
+            {
+                HelixModificationKey => HelixModificationLabel,
+                ContactPatternKey => ContactPatternLabel,
+                ProfileModificationKey => ProfileModificationLabel,
+                _ => key,
+            };
+        }
+        internal static string GetSharedLoadFactorToolTip(string key)
+        {
+            return key switch
+            {
+                HelixModificationKey => HelixModificationToolTip,
+                ContactPatternKey => ContactPatternToolTip,
+                ProfileModificationKey => ProfileModificationToolTip,
+                _ => "",
+            };
+        }
+        internal static void ApplySharedLoadFactorDeclarationsPresentation(CTANGridWithControl? appGrid)
+        {
+            if (appGrid?.mControlTable == null)
+                return;
+
+            for (int row = 0; row < appGrid.mControlTable.Length; row++)
+            {
+                var rowControls = appGrid.mControlTable[row];
+                if (rowControls == null || rowControls.Length == 0)
+                    continue;
+                if (rowControls[0]?.mObject is not CTANTextBox label)
+                    continue;
+
+                string? matchedKey = null;
+                foreach (string key in SharedLoadFactorDeclarationKeys)
+                {
+                    if (label.Text == key || label.Text == GetSharedLoadFactorLabel(key))
+                    {
+                        matchedKey = key;
+                        break;
+                    }
+                }
+                if (matchedKey == null)
+                    continue;
+
+                string sharedLabel = GetSharedLoadFactorLabel(matchedKey);
+                string toolTip = GetSharedLoadFactorToolTip(matchedKey);
+                label.Text = sharedLabel;
+                label.ToolTip = toolTip;
+                for (int col = 1; col < rowControls.Length; col++)
+                {
+                    if (rowControls[col]?.mObject is FrameworkElement element)
+                        element.ToolTip = toolTip;
+                }
+            }
+        }
         //public CTANControlGrid[] mContentGrid = new CTANControlGrid[6]; 
         public CTANTorque mTorque = new CTANTorque();
         private static string[] mHeadText = new string[] { "名称", "单位", "太阳轮", "行星轮" };
@@ -1103,6 +1236,11 @@ namespace RVReducerDesignApp
 
             mGears[1].mDataStorageDict["名义接触应力"].Value = 100;
             TestInput();
+            RebindSharedContactSafetyMinimum(null, mGears[0].mDataStorageDict[ContactSafetyMinimumKey].Value);
+            var fallbackSunLoadFactorValues = new Dictionary<string, double>();
+            foreach (string key in SharedLoadFactorDeclarationKeys)
+                fallbackSunLoadFactorValues[key] = mGears[0].mDataStorageDict[key].Value;
+            RebindSharedLoadFactorDeclarations(null, fallbackSunLoadFactorValues);
 
         }
         private void SetInputPage()
@@ -1123,6 +1261,8 @@ namespace RVReducerDesignApp
                 mInputGridList[i].CopyRowStyle(mGears[0].mInputGridList[i]);                
             }
             SetInputContentInnerTabControlContent();
+            SetSharedContactSafetyMinimumPresentation();
+            ApplySharedLoadFactorDeclarationsPresentation(mInputGridList[4]);
 
             // 将内层TabControl放入mInputPageGrid中
             mInputPageGrid.Children.Clear();
@@ -1366,7 +1506,12 @@ namespace RVReducerDesignApp
             BindingGearCommonData("均载系数");
             BindingGearCommonData("润滑油粘度(v40)");
             BindingGearCommonData("行星轮个数");
-            BindingGearCommonData("是否对接触区进行控制");
+            // 螺旋线修形方式、齿廓修形补偿声明、接触区验证状态均为齿轮副级共用声明，两轮共用。
+            BindingGearCommonData(ContactPatternKey);
+            BindingGearCommonData(HelixModificationKey);
+            BindingGearCommonData(ProfileModificationKey);
+            // 接触最小安全系数按对级公共要求处理，两轮共用；弯曲最小安全系数仍按两轮独立。
+            BindingGearCommonData("接触最小安全系数");
 
             BindingGearCommonData("齿轮副类型");
             BindingGearCommonData("驱动齿轮");
@@ -1386,6 +1531,57 @@ namespace RVReducerDesignApp
             mGears[0].mDataStorageDict[InDataName].SetDataBingingToTANDouble(mGears[1].mDataStorageDict[InDataName]);
             //BindingOperations.SetBinding(mGears[0].mDataStorageDict[InDataName], CTANDouble.ValueProperty,
             //    new Binding("Value") { Source = mGears[1].mDataStorageDict[InDataName],Mode= BindingMode.TwoWay });
+        }
+        internal void RebindSharedContactSafetyMinimum(double? savedSunSHmin, double fallbackSunSHmin)
+        {
+            double sharedValue = savedSunSHmin ?? fallbackSunSHmin;
+            mGears[0].mDataStorageDict[ContactSafetyMinimumKey].Value = sharedValue;
+            mGears[1].mDataStorageDict[ContactSafetyMinimumKey].Value = sharedValue;
+            BindingGearCommonData(ContactSafetyMinimumKey);
+        }
+        internal void RebindSharedLoadFactorDeclarations(
+            IReadOnlyDictionary<string, double>? savedSunValues,
+            IReadOnlyDictionary<string, double>? fallbackSunValues)
+        {
+            foreach (string key in SharedLoadFactorDeclarationKeys)
+            {
+                double sharedValue;
+                if (savedSunValues != null && savedSunValues.TryGetValue(key, out double savedValue))
+                    sharedValue = savedValue;
+                else if (fallbackSunValues != null && fallbackSunValues.TryGetValue(key, out double fallbackValue))
+                    sharedValue = fallbackValue;
+                else
+                    sharedValue = mGears[0].mDataStorageDict[key].Value;
+
+                mGears[0].mDataStorageDict[key].Value = sharedValue;
+                mGears[1].mDataStorageDict[key].Value = sharedValue;
+                BindingGearCommonData(key);
+            }
+        }
+        private void SetSharedContactSafetyMinimumPresentation()
+        {
+            var appGrid = mInputGridList[4];
+            if (appGrid?.mControlTable == null)
+                return;
+
+            for (int row = 0; row < appGrid.mControlTable.Length; row++)
+            {
+                var rowControls = appGrid.mControlTable[row];
+                if (rowControls == null || rowControls.Length == 0)
+                    continue;
+                if (rowControls[0]?.mObject is CTANTextBox label &&
+                    (label.Text == ContactSafetyMinimumKey || label.Text == ContactSafetyMinimumLabel))
+                {
+                    label.Text = ContactSafetyMinimumLabel;
+                    label.ToolTip = ContactSafetyMinimumToolTip;
+                    for (int col = 1; col < rowControls.Length; col++)
+                    {
+                        if (rowControls[col]?.mObject is FrameworkElement element)
+                            element.ToolTip = ContactSafetyMinimumToolTip;
+                    }
+                    break;
+                }
+            }
         }
         private void TestInput()
         {
@@ -1879,10 +2075,11 @@ namespace RVReducerDesignApp
                 IODllInputData[tmpStartIndex + 1] = mGears[i].mDataStorageDict["是否对接触区进行控制"].Value;
                 IODllInputData[tmpStartIndex + 2] = mGears[i].mDataStorageDict["螺旋线修形方式"].Value;
                 IODllInputData[tmpStartIndex + 3] = mGears[i].mDataStorageDict["齿廓修形是否能够补偿变形"].Value;
-                IODllInputData[tmpStartIndex + 4] = mGears[i].mDataStorageDict["行星轮个数"].Value;
-                IODllInputData[tmpStartIndex + 5] = mGears[i].mDataStorageDict["齿坯类型"].Value;
-                IODllInputData[tmpStartIndex + 6] = mGears[i].mDataStorageDict["接触最小安全系数"].Value;
-                IODllInputData[tmpStartIndex + 7] = mGears[i].mDataStorageDict["弯曲最小安全系数"].Value;
+                // Match CSingleInvoluteTAN::DefineApplicationData; mesh count belongs to geometry.
+                IODllInputData[tmpStartIndex + 4] = mGears[i].mDataStorageDict["齿坯类型"].Value;
+                IODllInputData[tmpStartIndex + 5] = mGears[i].mDataStorageDict["接触最小安全系数"].Value;
+                IODllInputData[tmpStartIndex + 6] = mGears[i].mDataStorageDict["弯曲最小安全系数"].Value;
+                IODllInputData[tmpStartIndex + 7] = 0; // reserved
                 tmpStartIndex = tmpStartIndex + tmpColumnCount;
             }
             IODllInputData[tmpStartIndex + 0] = mGears[0].mDataStorageDict["使用系数"].Value;
@@ -1921,10 +2118,11 @@ namespace RVReducerDesignApp
             int tmpStartIndex = InStartIndex;
             IODllInputData[tmpStartIndex + 0] = mGears[0].mDataStorageDict["安装类型"].Value;
             IODllInputData[tmpStartIndex + 1] = mGears[0].mDataStorageDict["是否为刚性轴"].Value;
-            IODllInputData[tmpStartIndex + 2] = mGears[0].mDataStorageDict["行星轮个数"].Value;
-            IODllInputData[tmpStartIndex + 3] = mGears[0].mDataStorageDict["太阳轮轴直径"].Value;
-            IODllInputData[tmpStartIndex + 4] = mGears[0].mDataStorageDict["太阳轮齿宽中点至轴承跨距中点距离"].Value;
-            IODllInputData[tmpStartIndex + 5] = mGears[0].mDataStorageDict["轴承跨距"].Value;
+            // Match CInvoluteGearTAN::DefineGearPairAssembleData.
+            IODllInputData[tmpStartIndex + 2] = mGears[0].mDataStorageDict["太阳轮轴直径"].Value;
+            IODllInputData[tmpStartIndex + 3] = mGears[0].mDataStorageDict["太阳轮齿宽中点至轴承跨距中点距离"].Value;
+            IODllInputData[tmpStartIndex + 4] = mGears[0].mDataStorageDict["轴承跨距"].Value;
+            IODllInputData[tmpStartIndex + 5] = 0; // reserved
         }
         void ConvertLocInput(int InStartIndex, double[] IODllInputData)
         {
@@ -1995,6 +2193,62 @@ namespace RVReducerDesignApp
                 ref mBelongedSet.mInputDoubleDataStorage[mBelongedSet.mDivisionIndexList[1, 1]], 
                 ref mBelongedSet.mOutputDoubleDataStorage[mBelongedSet.mDivisionIndexList[1, 2]]);
             UpdateDllOutputDoubleList();
+            UpdateManufacturingCornerNotice();
+            UpdateGeometryNotice();
+        }
+
+        private void UpdateManufacturingCornerNotice()
+        {
+            var values = new double[16 * 14];
+            var status = new int[16];
+            CalInvGearManufacturingCorners(
+                ref mBelongedSet.mPartsDivisionIndexList[mBelongedSet.mDivisionIndexList[1, 0]],
+                ref mBelongedSet.mInputDoubleDataStorage[mBelongedSet.mDivisionIndexList[1, 1]], values, status);
+            mManufacturingCornerNotice = FormatManufacturingCorners(values, status);
+        }
+
+        private static string FormatManufacturingCorners(double[] values, int[] status)
+        {
+            if (status.Any(s => s == 4)) return "加工端点比较未完成：公差上下限顺序错误。";
+            if (status.Any(s => s == 2)) return "加工端点比较尚不支持当前加工条件；仅支持无挖根、无预留加工余量的外齿条刀模型。";
+            int valid = status.Count(s => s == 0);
+            if (valid == 0) return "16组加工端点组合均未得到有效接触区间。";
+            var lengths = Enumerable.Range(0, 16).Where(i => status[i] == 0).Select(i => values[i * 14 + 10]);
+            var ratios = Enumerable.Range(0, 16).Where(i => status[i] == 0).Select(i => values[i * 14 + 11]);
+            return $"加工端点比较：{valid}/16组区间有效，啮合线长{lengths.Min():G8}～{lengths.Max():G8} mm，端面重合度{ratios.Min():G8}～{ratios.Max():G8}。端点按齿厚和齿顶偏差独立组合；未验收实际工艺耦合、连续公差区间或最不利应力。";
+        }
+
+        private void UpdateGeometryNotice()
+        {
+            var status = new int[2];
+            GetInvGearGeometryStatus(status);
+            var notes = new List<string>
+            {
+                "几何工况：名义尺寸（x）。加工上下限另列，当前结果未覆盖成品公差包络；弯曲齿根采用最小加工变位。",
+                "齿条刀参数按法向基本齿条解释：齿顶高及刀尖圆角半径系数均以法向模数为基准。"
+            };
+            for (int i = 0; i < status.Length; ++i)
+            {
+                string gear = i == 0 ? "小轮" : "大轮";
+                if ((status[i] & 4) != 0)
+                    notes.Add($"{gear}名义齿廓无有效结果：可能属于未支持的根切加工条件、无效几何或求交未收敛，对应应力不可用于验算。");
+                else if ((status[i] & 2) != 0)
+                    notes.Add($"{gear}存在根切，齿根成形直径已按法向齿条刀具投影包络确定；相应接触强度分支仍待验收。");
+                if ((status[i] & 8) != 0)
+                    notes.Add($"{gear}加工极限齿廓含未支持的根切条件或无效几何，名义结果不覆盖这些加工工况。");
+                if ((status[i] & 16) != 0)
+                    notes.Add($"{gear}公差上下限顺序错误，请检查齿厚及齿顶圆偏差。");
+                if ((status[i] & 64) != 0)
+                    notes.Add($"{gear}存在挖根加工量，该根部成形条件尚未完成核验。");
+                if ((status[i] & 32) != 0)
+                    notes.Add($"{gear}有效齿顶被配对齿根或基圆限制，该接触强度工况尚未完成核验。");
+            }
+            var strengthError = RvCalc.GearStrengthResultStatus.InvalidReason(
+                mBelongedSet.mOutputDoubleDataStorage, mBelongedSet.mDivisionIndexList[1, 2]);
+            if (strengthError != null) notes.Add(strengthError);
+            if (!string.IsNullOrEmpty(mManufacturingCornerNotice)) notes.Add(mManufacturingCornerNotice);
+            mGeometryNotice.Text = string.Join(Environment.NewLine, notes);
+            mGeometryNotice.Foreground = (strengthError != null || status.Any(s => (s & 126) != 0)) ? Brushes.DarkRed : Brushes.DimGray;
         }
         private void SetOutputPage()
         {

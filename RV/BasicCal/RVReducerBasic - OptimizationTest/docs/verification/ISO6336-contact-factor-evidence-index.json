@@ -1,0 +1,65 @@
+{
+  "baseline_commit": "d4de1fa",
+  "files": [
+    {
+      "path": "D:\\Workspace\\iso6336_review\\contact_factors\\audit.json",
+      "bytes": 1554074,
+      "sha256": "d321ba95c4a5f27ba41aa91581229b762014764771f3ef4a1408501621007367"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\contact_factors\\installed.json",
+      "bytes": 1530161,
+      "sha256": "3f77b386ead47e8eba61984e92d6b70d0c3f83193e7c3ea6e7fdd45d5cc46533"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\contact_factors\\method-b-results.json",
+      "bytes": 2247265,
+      "sha256": "d99967f2a89ac24269132613142d16658ec1669aea7a14bb007d8050e139f39c"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\contact_factors\\load-results.json",
+      "bytes": 2553308,
+      "sha256": "457dbc7884464e447d556621502e3e1095a48832c531fbb3532f904c75492c07"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\contact_factors\\favorable-results.json",
+      "bytes": 727138,
+      "sha256": "5533dd9e8524ba9abde9378cd7a5f85576ba80c70942cdb06212b12de8105f01"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\contact_factors\\shaft-results.json",
+      "bytes": 82355,
+      "sha256": "024170eb76323d954414734218a855ac15b9b5c5e0d3d50aece678b38b0b349f"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\contact_factors\\deployment.json",
+      "bytes": 1166,
+      "sha256": "bb25a0ce7b3960e5b02e7404cd2b891a1deb8228e56029084dbb4320e02def9b"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\contact_factors\\ContactFactorProbe-before.dll",
+      "bytes": 151408128,
+      "sha256": "64b376a1a7e664879ab4f2ca11b19045d8463ed08d49e85687d5a6c7154c6fca"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\contact_factors\\current-app-observation.json",
+      "bytes": 4061,
+      "sha256": "a0233755391d9db7eb7734a8434c51d6d40db2295d3733f77b14fb4db2aa3894"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\contact_factors\\current-app-verified.json",
+      "bytes": 1530161,
+      "sha256": "73fbd1ba9e8de84999a8fa22363dfa4fe9f87870ab6f7a9c9f3c256da3b840e0"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\contact_factors\\observed-current-app\\RVReducerBasic.dll",
+      "bytes": 151406080,
+      "sha256": "33b9798b8be3508d0fe8bf7457c036e89afc53ff43fc703cd9092a27ecf1da5e"
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\contact_factors\\observed-current-app\\RVReducerBasic.pdb",
+      "bytes": 17362944,
+      "sha256": "99b6b7b437a6894079138ecd9315f22c310af9d13e2d566b41f5725fcc8dddf4"
+    }
+  ]
+}

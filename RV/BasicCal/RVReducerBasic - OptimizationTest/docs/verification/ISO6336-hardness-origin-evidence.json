@@ -1,0 +1,121 @@
+{
+  "date": "2026-12-13",
+  "source_baseline": "9cfc401",
+  "activity": "NC-14 historical provenance investigation; product unchanged",
+  "snapshots": [
+    {
+      "revision": "b7a63d5",
+      "file": "RVReducerBasic/TANInvoluteGear.cpp",
+      "snapshot": "D:\\Workspace\\iso6336_review\\nc14_origin_dec13\\b7a63d5-TANInvoluteGear.cpp",
+      "sha256": "87023a6167df4adf73ba3a4f05de3ffe261911331b6671545fdb1de14a64c0bf"
+    },
+    {
+      "revision": "b7a63d5",
+      "file": "RVReducerBasic/TANInvoluteGear.h",
+      "snapshot": "D:\\Workspace\\iso6336_review\\nc14_origin_dec13\\b7a63d5-TANInvoluteGear.h",
+      "sha256": "23d08aa4bbf812fc9257114b596602e85560479c1cc6578d966d4cee0b5547fb"
+    },
+    {
+      "revision": "c2df158",
+      "file": "RVReducerDesignApp/CTANInvGearPair.cs",
+      "snapshot": "D:\\Workspace\\iso6336_review\\nc14_origin_dec13\\c2df158-CTANInvGearPair.cs",
+      "sha256": "902380616c4a9594091278c0940606bfb484aea606a2b24bad762eaa67ff425d"
+    },
+    {
+      "revision": "09cc449",
+      "file": "RVReducerBasic/InvoluteContactFactors.cpp",
+      "snapshot": "D:\\Workspace\\iso6336_review\\nc14_origin_dec13\\09cc449-InvoluteContactFactors.cpp",
+      "sha256": "2367d348a1a15f72824b861d161e67f98950cfd4008ab7d8d8e0f169392544f0"
+    },
+    {
+      "command": [
+        "git",
+        "log",
+        "--follow",
+        "--format=%h %ad %s",
+        "--date=short",
+        "-S",
+        "32.25",
+        "--",
+        "RVReducerBasic/TANInvoluteGear.cpp"
+      ],
+      "snapshot": "D:\\Workspace\\iso6336_review\\nc14_origin_dec13\\history-1.txt",
+      "sha256": "3a4374b26db8b8ea7b4cd5d9a9bb75bf25de90bd3a1b66f989a0323a9112a82d"
+    },
+    {
+      "command": [
+        "git",
+        "log",
+        "--follow",
+        "--format=%h %ad %s",
+        "--date=short",
+        "-S",
+        "表面硬度(HRC)",
+        "--",
+        "RVReducerDesignApp/CTANInvGearPair.cs"
+      ],
+      "snapshot": "D:\\Workspace\\iso6336_review\\nc14_origin_dec13\\history-2.txt",
+      "sha256": "bcdaf752a73a798a4c6f8ca1b5cda61f0eea2feb12982e0adace3d8722a3070d"
+    },
+    {
+      "command": [
+        "git",
+        "show",
+        "--format=fuller",
+        "--no-patch",
+        "b7a63d5"
+      ],
+      "snapshot": "D:\\Workspace\\iso6336_review\\nc14_origin_dec13\\history-3.txt",
+      "sha256": "a28a5ff277d8ffa4d3cb7366ab3a568e9e51eada798f585443589bd7070fd82f"
+    },
+    {
+      "command": [
+        "git",
+        "show",
+        "--format=fuller",
+        "--no-patch",
+        "09cc449"
+      ],
+      "snapshot": "D:\\Workspace\\iso6336_review\\nc14_origin_dec13\\history-4.txt",
+      "sha256": "9f594a4c8d63ef36955039cab2a2a4df7f543e7c6c88280ffeca54f58cf72292"
+    }
+  ],
+  "diagnostic": [
+    {
+      "HRC": 25,
+      "legacy_HB": -73.97959183673468
+    },
+    {
+      "HRC": 30,
+      "legacy_HB": -22.959183673469386
+    },
+    {
+      "HRC": 32,
+      "legacy_HB": -2.5510204081632653
+    },
+    {
+      "HRC": 33,
+      "legacy_HB": 7.653061224489796
+    },
+    {
+      "HRC": 40,
+      "legacy_HB": 79.08163265306122
+    },
+    {
+      "HRC": 50,
+      "legacy_HB": 181.12244897959184
+    },
+    {
+      "HRC": 60,
+      "legacy_HB": 283.1632653061224
+    }
+  ],
+  "findings": [
+    "earliest available source commit b7a63d5 already has all three legacy conversions",
+    "earliest source header marks CaseHardness HRC",
+    "c2df158 UI labels hardness HRC and passes value unchanged",
+    "09cc449 moved existing formula into extracted module",
+    "no formula citation, fit data or material/range justification identified in inspected history and local references",
+    "exact coefficient web searches returned no relevant authoritative formula origin; this is not proof no external source exists"
+  ]
+}

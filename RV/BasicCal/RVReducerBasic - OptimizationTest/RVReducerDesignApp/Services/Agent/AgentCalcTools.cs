@@ -124,20 +124,20 @@ public static class AgentCalcTools
         data[64] = helixAngle * Degree;     // 螺旋角（弧度）
         data[65] = centerDist;              // 中心距
         data[66] = 1;                       // 齿轮副类型（一般外啮合）
-        data[67] = planetCount;             // 行星轮个数
+        data[67] = planetCount;             // 行星轮个数（仅公共几何[67]，不写入应用/装配）
         data[68] = 0;                       // 驱动齿轮（0=太阳轮）
         data[69] = 0;                       // 触点间隙
         data[70] = speed;                   // 转速
 
-        // ── 材料+加工 [93..124]（20CrMnTi 类默认）──
+        // ── 材料+加工 [93..124]（默认材料编号 10=SteelEh，与 InvGearInput 一致）──
         Copy(new double[] { 206000, 0.3, 500, 7.83e-6, 1500, 500, 500, 1080 }, data, 93);  // 太阳轮材料
-        Copy(new double[] { 9, 1, 60, 30, 0, 0, 0, 0 }, data, 101);                        // 太阳轮加工
+        Copy(new double[] { 10, 1, 60, 30, 0, 0, 0, 0 }, data, 101);                       // 太阳轮加工
         Copy(new double[] { 206000, 0.3, 500, 7.83e-6, 1500, 500, 500, 1080 }, data, 109); // 行星轮材料
-        Copy(new double[] { 9, 1, 60, 30, 0, 0, 0, 0 }, data, 117);                        // 行星轮加工
+        Copy(new double[] { 10, 1, 60, 30, 0, 0, 0, 0 }, data, 117);                       // 行星轮加工
 
-        // ── 应用 [125..148] ──
-        Copy(new double[] { 0, 1, 1, 0, planetCount, 1, 1, 1 }, data, 125);  // 太阳轮应用
-        Copy(new double[] { 0, 1, 1, 0, planetCount, 1, 1, 1 }, data, 133);  // 行星轮应用
+        // ── 应用 [125..148]（单轮 8 槽仅前 7 有效：reverse,favorable,helix,profile,blank,SHmin,SFmin,reserved0）──
+        Copy(new double[] { 0, 1, 1, 0, 1, 1, 1, 0 }, data, 125);  // 太阳轮应用
+        Copy(new double[] { 0, 1, 1, 0, 1, 1, 1, 0 }, data, 133);  // 行星轮应用
         Copy(new double[] { 1.25, 1.0, 0.0, 320, 1.0, 1.0, 1.0, 0 }, data, 141); // 公共应用
 
         // ── 公差 [149..160] ──
@@ -149,8 +149,8 @@ public static class AgentCalcTools
         data[162] = speed;  // 转速 (r/min)
         data[163] = life;   // 预期寿命 (h)
 
-        // ── 装配 [164..169] ──
-        Copy(new double[] { 5, 0, planetCount, 17, 0, 34 }, data, 164);
+        // ── 装配 [164..169]（6 槽仅前 5 有效：type,stiffFlag,dsh,offset,span,reserved0）──
+        Copy(new double[] { 5, 0, 17, 0, 34, 0 }, data, 164);
 
         // ── 定位 [170..173] ──
         data[170] = 9;
@@ -186,6 +186,8 @@ public static class AgentCalcTools
     {
         // output[i*142+j]：i=0 太阳轮, i=1 行星轮
         var sb = new StringBuilder();
+        if (RvCalc.GearStrengthResultStatus.InvalidReason(output) is { } strengthError)
+            sb.AppendLine("⚠️ " + strengthError);
 
         for (int g = 0; g < 2; g++)
         {

@@ -597,8 +597,8 @@ namespace RVReducerDesignApp
     }
     public class AppSavedData
     {
-        public Shaft ShaftData { get; set; }
-        public Dictionary<string, Dictionary<string, double>> PageDictData { get; set; }
+        public Shaft? ShaftData { get; set; }
+        public Dictionary<string, Dictionary<string, double>> PageDictData { get; set; } = new();
     }
 
     public static class AppDataStorage
@@ -608,7 +608,7 @@ namespace RVReducerDesignApp
         //public static readonly string AppDataPath = Path.Combine("D:\\Workspace\\softdevelop\\RV\\BasicCal\\RVReducerBasic - OptimizationTest\\RVReducerDesignApp\\Properties");
 
         public static void SaveAllData(
-            Shaft shaft,
+            Shaft? shaft,
             IEnumerable<CTANBasicContentPageObj> allPages,
             string fileName = "AllData.json")
         {
@@ -668,7 +668,7 @@ namespace RVReducerDesignApp
             return bigDict;
         }
 
-        private static void SaveAllDataToPath(Shaft shaft, IEnumerable<CTANBasicContentPageObj> allPages, string filePath)
+        private static void SaveAllDataToPath(Shaft? shaft, IEnumerable<CTANBasicContentPageObj> allPages, string filePath)
         {
             var bigDict = CollectPageData(allPages);
 
@@ -684,10 +684,26 @@ namespace RVReducerDesignApp
             if (!string.IsNullOrEmpty(dir))
                 Directory.CreateDirectory(dir);
 
-            File.WriteAllText(filePath, json);
+            // Write beside the destination, then replace it only after a complete write.
+            // A serialization/write failure must not truncate the previous project.
+            string destination = Path.GetFullPath(filePath);
+            string temporary = destination + "." + Guid.NewGuid().ToString("N") + ".tmp";
+            try
+            {
+                File.WriteAllText(temporary, json);
+                if (File.Exists(destination))
+                    File.Replace(temporary, destination, null);
+                else
+                    File.Move(temporary, destination);
+            }
+            finally
+            {
+                if (File.Exists(temporary))
+                    File.Delete(temporary);
+            }
         }
 
-        private static void SaveAllDataAsPdfToPath(Shaft shaft, IEnumerable<CTANBasicContentPageObj> allPages, string filePath)
+        private static void SaveAllDataAsPdfToPath(Shaft? shaft, IEnumerable<CTANBasicContentPageObj> allPages, string filePath)
         {
             // Ensure codepage provider is registered (required under .NET Core/.NET 5+ for some font encodings)
             Encoding.RegisterProvider(CodePagesEncodingProvider.Instance);
@@ -1013,7 +1029,14 @@ namespace RVReducerDesignApp
                 throw new NotSupportedException("当前版本不支持从 PDF 恢复数据，请使用 JSON 文件。");
 
             string json = File.ReadAllText(filePath);
-            return JsonConvert.DeserializeObject<AppSavedData>(json);
+            var savedData = JsonConvert.DeserializeObject<AppSavedData>(json);
+            if (savedData == null)
+                return null;
+            // Older and shaft-only projects may omit the page dictionary.
+            savedData.PageDictData ??= new Dictionary<string, Dictionary<string, double>>();
+            if (savedData.PageDictData.Any(page => page.Value == null))
+                throw new InvalidDataException("工程文件包含空的页面参数集合，请检查文件内容。");
+            return savedData;
         }
     }
 }

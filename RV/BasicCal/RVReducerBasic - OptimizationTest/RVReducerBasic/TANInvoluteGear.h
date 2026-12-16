@@ -423,13 +423,13 @@ public:
 		void Get_YS();//存在挖根量tg时的程序未编写
 		void Get_Ybeta(double InXi_beta);//存在挖根量tg时的程序未编写
 		void Get_YB();
-		void Get_YDT(double InXi_alpha_n);
+		void Get_YDT(double InXi_alpha_n, int InMatingToleranceClass = 0);
 		void Get_YdeltarefT();
 		void Get_YRrefT();
 		void Get_YX();
 		void Get_YNT();
 		//单齿弯曲应力计算
-		void CalBendingStress(double InUnitiF,double InTotalK,double InXi_alpha, double InXi_beta, double InXi_alphan);
+		void CalBendingStress(double InUnitiF,double InTotalK,double InXi_alpha, double InXi_beta, double InXi_alphan, int InMatingToleranceClass = 0);
 		void CalSafetyCoef();
 		//void CalVirtualTooth(double InXi_alpha,double InXi_beta);
 		//该函数目前只与轴的受力分解有关，与齿轮工作齿宽计算无关

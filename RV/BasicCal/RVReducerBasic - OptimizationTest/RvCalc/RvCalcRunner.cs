@@ -376,6 +376,10 @@ public sealed class RvCalcRunner : IDisposable
         else if (desc.Outputs.Count == 0)
             result.Warnings.Add("该接口未在注册表中声明输出字段，请查看原始数组");
 
+        if (desc.Name == "CalInvGearStress2" && raw.Doubles.TryGetValue("out", out var strengthOutput)
+            && GearStrengthResultStatus.InvalidReason(strengthOutput) is { } strengthError)
+            result.Errors.Add(strengthError);
+
         result.Ok = result.Errors.Count == 0;
         return result;
     }

@@ -1,0 +1,70 @@
+{
+  "status": "verified_for_scoped_external_ZR_strength_branches",
+  "product_changed": false,
+  "build": false,
+  "deployment": false,
+  "main_cases": 648,
+  "main_errors": 0,
+  "reference_product_cases": 36,
+  "reference_product_errors": 0,
+  "max_scaled_absolute_difference": 8.128387813152046e-16,
+  "delegation": {
+    "job": "dsh-mxpt9783-hwk-2",
+    "session": "session-dee991cc-b9c3-425e-b0be-4fd4ee5f79f3",
+    "role": "standard/source review and arithmetic reference; no DLL execution by delegate"
+  },
+  "observed_hashes": {
+    "D:\\Workspace\\iso6336_review\\eq60_fix\\after\\bin\\Probe.dll": "80983a023c1f284ea0fe6e5430db60d7f7f89234f1b5db509ac69872f3f6863c",
+    "RVReducerDesignApp\\bin\\Debug\\net8.0-windows\\RVReducerBasic.dll": "99694b75004704f17ba0ed0a8185a32efe0cbbf22face6c7f597178821c34716",
+    "D:\\Workspace\\softdevelop\\RV\\BasicCal\\RVReducerBasic - OptimizationTest\\RVReducerBasic\\InvoluteContactFactors.cpp": "81b08ff3c9148951a2a3f7ac1b36d841249584d6ca54d3c59415695aa9910118",
+    "D:\\Workspace\\softdevelop\\RV\\BasicCal\\RVReducerBasic - OptimizationTest\\RVReducerBasic\\TANInvoluteGear.cpp": "1c1420b240dd60bdc0e15b607556d6b455df9792c53ec68716ddd2ab8a3d761e"
+  },
+  "files": [
+    {
+      "path": "D:\\Workspace\\iso6336_review\\zr_dec16\\main-results.json",
+      "sha256": "f5e7bc4e632e634ef120ca299682522a96bbb78519515f17d6f89df12baea7fe",
+      "size": 1001723
+    },
+    {
+      "path": "D:\\Workspace\\iso6336_review\\zr_dec16\\reference-product.json",
+      "sha256": "5dea6da4888e8b7a3a8af5acfe6d69450a16c11764a32d69b2b22d394b5b03d8",
+      "size": 10945
+    },
+    {
+      "path": "D:\\Workspace\\softdevelop\\RV\\BasicCal\\RVReducerBasic - OptimizationTest\\tests\\ISO6336ZRRegression\\verify.py",
+      "sha256": "76419f625e6740fa0feead92f4f6c0bea5cb6b9166ff770143dca3217e3109de",
+      "size": 6083
+    },
+    {
+      "path": "D:\\Workspace\\softdevelop\\RV\\BasicCal\\RVReducerBasic - OptimizationTest\\tests\\ISO6336ZRRegression\\reference_product.py",
+      "sha256": "dea02206e99d3f71698cb6e39fe94e32ce56e64b7b16d4d76a99cca14e29c480",
+      "size": 3231
+    },
+    {
+      "path": "D:\\Workspace\\softdevelop\\RV\\BasicCal\\RVReducerBasic - OptimizationTest\\tests\\ISO6336ExistingCodeAudit\\dsh_zr_dec16\\reference.py",
+      "sha256": "6f44f73bdb002127f3e4447f4b77ce76896b2479fda2b45b44131dbd109fb03a",
+      "size": 8671
+    },
+    {
+      "path": "D:\\Workspace\\softdevelop\\RV\\BasicCal\\RVReducerBasic - OptimizationTest\\tests\\ISO6336ExistingCodeAudit\\dsh_zr_dec16\\reference.json",
+      "sha256": "66cda701aaba07ac90d9b25bbaefef0c343e33a9fae00c82a5c92e254bd4efcf",
+      "size": 14506
+    },
+    {
+      "path": "D:\\Workspace\\softdevelop\\RV\\BasicCal\\RVReducerBasic - OptimizationTest\\tests\\ISO6336ExistingCodeAudit\\dsh_zr_dec16\\report.md",
+      "sha256": "41626fc77099734013ec6808d38b4960cd29e7aae66ad28fc72146fa75d8a065",
+      "size": 9091
+    },
+    {
+      "path": "C:\\Users\\Administrator\\Desktop\\机械设计ISO\\ISO6336-2-2019.pdf",
+      "sha256": "7c06ddbc8b6c3cf3b876b64a45d38f2032471f418a872a11845758ccb59793dc",
+      "size": 1682153
+    }
+  ],
+  "limitations": [
+    "External baseline and same material enum10 controls only",
+    "ZL/Zv and actual contact stress used as observed conditions for transmission; not recertified",
+    "No material-library, hardness/ZW, manufacturing-process or internal-gear full-chain acceptance",
+    "Synthetic factor/controlled cases are not independent complete engineering cases"
+  ]
+}
