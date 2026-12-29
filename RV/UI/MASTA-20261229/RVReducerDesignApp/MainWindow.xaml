@@ -1,0 +1,1202 @@
+<Window x:Class="RVReducerDesignApp.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:RVReducerDesignApp"
+        xmlns:views="clr-namespace:RVReducerDesignApp.Views"
+        xmlns:hc="https://handyorg.github.io/handycontrol"
+        mc:Ignorable="d"
+        WindowStartupLocation="CenterScreen"
+        Title="摆线针轮行星减速器设计系统"
+        Width="1338" Height="909"
+        MinWidth="1120" MinHeight="720"
+        Background="{DynamicResource ShellBgBrush}"
+        Foreground="{DynamicResource ShellInkBrush}"
+        FontFamily="{StaticResource ShellFontFamily}"
+        FontSize="{DynamicResource ShellBaseFontSize}"
+        UseLayoutRounding="True"
+        SnapsToDevicePixels="True"
+        PreviewKeyDown="RecommendationDrawer_PreviewKeyDown"
+        PreviewMouseDown="MainWindow_PreviewMouseDown"
+        Deactivated="MainWindow_Deactivated"
+        TextOptions.TextFormattingMode="Display"
+        TextOptions.TextRenderingMode="ClearType">
+    <Window.CommandBindings>
+        <CommandBinding Command="ApplicationCommands.Save" Executed="SaveCurrentProject_Click"/>
+    </Window.CommandBindings>
+    <Grid Name="MainWindowGridTop">
+        <Grid.Resources>
+            <!-- 仅作用于主窗口内旧页面白色数据岛的局部控件样式，不改动 App 级全局隐式样式 -->
+            <Style TargetType="{x:Type TextBox}" BasedOn="{StaticResource ShellIslandTextBoxStyle}"/>
+            <Style TargetType="{x:Type ComboBox}" BasedOn="{StaticResource ShellIslandComboBoxStyle}"/>
+            <Style TargetType="{x:Type DataGrid}" BasedOn="{StaticResource ShellIslandDataGridStyle}"/>
+            <Style TargetType="{x:Type DataGridColumnHeader}" BasedOn="{StaticResource ShellIslandDataGridColumnHeaderStyle}"/>
+        </Grid.Resources>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- 工作区内的推荐面板保留原 IsOpen 接口与表单宿主。 -->
+        <local:RecommendationDrawer x:Name="DrawerTopInContainer" Grid.Row="2" Panel.ZIndex="100">
+            <Grid>
+                <Border Background="{DynamicResource ShellOverlayMaskBrush}" MouseDown="RecommendationMask_MouseDown"/>
+                <Border Background="{DynamicResource ShellSurfaceBrush}" Height="520"
+                        MaxHeight="{Binding ActualHeight, ElementName=MainWindowContentLayOutGrid}"
+                        VerticalAlignment="Top" BorderBrush="{DynamicResource ShellLineStrongBrush}" BorderThickness="0,0,0,1">
+                    <Grid>
+                        <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+                        <DockPanel Margin="14,8">
+                            <Button DockPanel.Dock="Right" Content="关闭 ×" Click="CloseGearRecommendation_Click"
+                                    ToolTip="关闭齿轮推荐（Esc）" AutomationProperties.Name="关闭齿轮推荐"
+                                    Style="{StaticResource ShellToolButtonStyle}"/>
+                            <TextBlock Text="齿轮推荐" Foreground="{DynamicResource ShellInkBrush}"
+                                       VerticalAlignment="Center" FontSize="{DynamicResource ShellSectionTitleFontSize}" FontWeight="SemiBold"/>
+                        </DockPanel>
+                        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto" Padding="12,0,12,12">
+                            <Border Background="{DynamicResource ShellDataIslandBrush}"
+                                    BorderBrush="{DynamicResource ShellLineBrush}" BorderThickness="1" CornerRadius="6" Padding="8"
+                                    TextElement.Foreground="{DynamicResource ShellDataIslandInkBrush}"
+                                    TextElement.FontSize="{DynamicResource ShellParamLabelFontSize}">
+                                <ContentControl x:Name="DrawerContentHost"/>
+                            </Border>
+                        </ScrollViewer>
+                    </Grid>
+                </Border>
+            </Grid>
+        </local:RecommendationDrawer>
+        <local:RecommendationDrawer x:Name="DrawerTopInContainerShaft" Grid.Row="2" Panel.ZIndex="100">
+            <Grid>
+                <Border Background="{DynamicResource ShellOverlayMaskBrush}" MouseDown="RecommendationMask_MouseDown"/>
+                <Border Background="{DynamicResource ShellSurfaceBrush}" Height="360"
+                        MaxHeight="{Binding ActualHeight, ElementName=MainWindowContentLayOutGrid}"
+                        VerticalAlignment="Top" BorderBrush="{DynamicResource ShellLineStrongBrush}" BorderThickness="0,0,0,1">
+                    <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+                        <DockPanel Margin="14,8">
+                            <Button DockPanel.Dock="Right" Content="关闭 ×" Click="CloseShaftRecommendation_Click"
+                                    ToolTip="关闭轴推荐（Esc）" AutomationProperties.Name="关闭轴推荐"
+                                    Style="{StaticResource ShellToolButtonStyle}"/>
+                            <TextBlock Text="轴推荐" Foreground="{DynamicResource ShellInkBrush}"
+                                       VerticalAlignment="Center" FontSize="{DynamicResource ShellSectionTitleFontSize}" FontWeight="SemiBold"/>
+                        </DockPanel>
+                        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto" Padding="12,0,12,12">
+                            <Border Background="{DynamicResource ShellDataIslandBrush}"
+                                    BorderBrush="{DynamicResource ShellLineBrush}" BorderThickness="1" CornerRadius="6" Padding="8"
+                                    TextElement.Foreground="{DynamicResource ShellDataIslandInkBrush}"
+                                    TextElement.FontSize="{DynamicResource ShellParamLabelFontSize}">
+                                <ContentControl x:Name="DrawerContentHostShaft"/>
+                            </Border>
+                        </ScrollViewer>
+                    </Grid>
+                </Border>
+            </Grid>
+        </local:RecommendationDrawer>
+
+        <!-- 保留对象文字桥接；主命令与搜索统一放入单行工具栏。 -->
+        <Border Name="TopBarBorder" Grid.Row="0" Visibility="Collapsed">
+            <TextBlock x:Name="ShellHeaderObjectText" Text="未选择对象"/>
+        </Border>
+
+        <!-- 命令栏：移除重复文字分组，以本地矢量图标与分隔保持克制分组；大字号可换行增高，全部原入口保留 -->
+        <Border Name="MyToolbar" Grid.Row="1" Background="{DynamicResource ShellToolbarBrush}"
+                BorderBrush="{DynamicResource ShellToolbarBorderBrush}" BorderThickness="0,0,0,1"
+                MinHeight="36" Padding="8,2">
+            <DockPanel LastChildFill="True">
+                <Button DockPanel.Dock="Right" Content="计算" Name="CalButton" Click="CalButton_Click"
+                        Style="{StaticResource ShellPrimaryButtonStyle}"
+                        hc:FloatingBlock.Content="计算" VerticalAlignment="Center" Margin="12,0,0,0"/>
+                <Button DockPanel.Dock="Right" x:Name="AppearanceButton" Click="AppearanceButton_Click"
+                        Style="{StaticResource ShellToolButtonStyle}" Width="30" Padding="5,3" Margin="3,0"
+                        ToolTip="界面设置：主题、字号与单位显示" AutomationProperties.Name="界面设置">
+                    <Path Data="{StaticResource ShellIconSettingsGeometry}" Width="16" Height="16" Stretch="Uniform"
+                          Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType={x:Type Control}}}"
+                          StrokeThickness="1.5"/>
+                </Button>
+                <Button DockPanel.Dock="Right" x:Name="CommandSearchButton" Click="CommandSearchButton_Click"
+                        Style="{StaticResource ShellToolButtonStyle}" Width="30" Padding="5,3" Margin="3,0"
+                        ToolTip="搜索部件、参数与命令（Ctrl+K）" AutomationProperties.Name="搜索部件、参数与命令">
+                    <Path Data="{StaticResource ShellIconSearchGeometry}" Width="16" Height="16" Stretch="Uniform"
+                          Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType={x:Type Control}}}"
+                          StrokeThickness="1.5"/>
+                </Button>
+                <WrapPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                        <Button Name="OpenButton" Click="OpenButton_Click"
+                                Style="{StaticResource ShellToolButtonStyle}"
+                                ToolTip="导入工程文件：批量选择 JSON 工程并预检命名（PDF 为只读导出格式，不支持恢复）" AutomationProperties.Name="导入工程">
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                <Path Data="{StaticResource ShellIconOpenGeometry}" Width="18" Height="18" Stretch="Uniform"
+                                      Stroke="{Binding Foreground, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type Control}}}"
+                                      StrokeThickness="1.75" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"
+                                      VerticalAlignment="Center"/>
+                                <TextBlock Text="导入" Margin="6,0,0,0" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+                        <Button Name="SaveButton" Click="SaveCurrentProject_Click"
+                                Style="{StaticResource ShellToolButtonStyle}"
+                                ToolTip="保存当前工程到本地工程库（Ctrl+S）" AutomationProperties.Name="保存当前工程">
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                <Path Data="{StaticResource ShellIconSaveGeometry}" Width="18" Height="18" Stretch="Uniform"
+                                      Stroke="{Binding Foreground, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type Control}}}"
+                                      StrokeThickness="1.75" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"
+                                      VerticalAlignment="Center"/>
+                                <TextBlock Text="保存" Margin="6,0,0,0" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+                        <Button x:Name="ExportProjectButton" Click="SaveButton_Click" Content="导出…"
+                                Style="{StaticResource ShellToolButtonStyle}"
+                                ToolTip="将当前工程导出为 JSON 文件或 PDF 报告" AutomationProperties.Name="导出工程或报告"/>
+                        <Button Name="ExitButton" Click="ExitButton_Click"
+                                Style="{StaticResource ShellExitButtonStyle}"
+                                ToolTip="退出程序" AutomationProperties.Name="退出">
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                <Path Data="{StaticResource ShellIconExitGeometry}" Width="18" Height="18" Stretch="Uniform"
+                                      Stroke="{Binding Foreground, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type Control}}}"
+                                      StrokeThickness="1.75" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"
+                                      VerticalAlignment="Center"/>
+                                <TextBlock Text="退出" Margin="6,0,0,0" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+                    </StackPanel>
+
+                    <Border Width="1" Height="20" Background="{DynamicResource ShellLineBrush}" Margin="12,0" VerticalAlignment="Center"/>
+
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                        <ToggleButton Name="GearRecommendButton"
+                                      Style="{StaticResource ShellToggleToolButtonStyle}"
+                                      IsChecked="{Binding IsOpen, ElementName=DrawerTopInContainer}"
+                                      Checked="UIZHOURecommend_Toggle_Checked"
+                                      Unchecked="UIZHOURecommend_Toggle_Unchecked"
+                                      ToolTip="打开齿轮推荐面板" AutomationProperties.Name="齿轮推荐">
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                <Path Data="{StaticResource ShellIconPairGeometry}" Width="18" Height="18" Stretch="Uniform"
+                                      Stroke="{Binding Foreground, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type Control}}}"
+                                      StrokeThickness="1.75" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"
+                                      VerticalAlignment="Center"/>
+                                <TextBlock Text="齿轮推荐" Margin="6,0,0,0" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </ToggleButton>
+                        <Button Name="ShaftRecommendButton"
+                                      Style="{StaticResource ShellToolButtonStyle}"
+                                      Click="ShaftAutoDesignButton_Click"
+                                      ToolTip="进入曲轴自动设计" AutomationProperties.Name="曲轴自动设计">
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                <Path Data="{StaticResource ShellIconCrankshaftGeometry}" Width="18" Height="18" Stretch="Uniform"
+                                      Stroke="{Binding Foreground, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type Control}}}"
+                                      StrokeThickness="1.75" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"
+                                      VerticalAlignment="Center"/>
+                                <TextBlock Text="曲轴自动设计" Margin="6,0,0,0" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+                        <Button Name="BearingDataButton" Click="BearingDataBtn_Click"
+                                Style="{StaticResource ShellToolButtonStyle}"
+                                ToolTip="打开轴承数据库" AutomationProperties.Name="轴承数据库">
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                <Path Data="{StaticResource ShellIconDatabaseGeometry}" Width="18" Height="18" Stretch="Uniform"
+                                      Stroke="{Binding Foreground, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type Control}}}"
+                                      StrokeThickness="1.75" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"
+                                      VerticalAlignment="Center"/>
+                                <TextBlock Text="轴承数据库" Margin="6,0,0,0" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+                    </StackPanel>
+
+                    <Border Width="1" Height="20" Background="{DynamicResource ShellLineBrush}" Margin="12,0" VerticalAlignment="Center"/>
+
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                        <Button Name="Help" Click="Help_Click"
+                                Style="{StaticResource ShellToolButtonStyle}"
+                                ToolTip="帮助与使用说明" AutomationProperties.Name="帮助">
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                <Path Data="{StaticResource ShellIconHelpGeometry}" Width="18" Height="18" Stretch="Uniform"
+                                      Stroke="{Binding Foreground, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type Control}}}"
+                                      StrokeThickness="1.75" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"
+                                      VerticalAlignment="Center"/>
+                                <TextBlock Text="帮助" Margin="6,0,0,0" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+                        <Button Name="AIButton" Click="AIButton_Click"
+                                Style="{StaticResource ShellToolButtonStyle}"
+                                ToolTip="打开 AI 设计助手" AutomationProperties.Name="AI 助手">
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                <Path Data="{StaticResource ShellIconChatGeometry}" Width="18" Height="18" Stretch="Uniform"
+                                      Stroke="{Binding Foreground, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type Control}}}"
+                                      StrokeThickness="1.75" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"
+                                      VerticalAlignment="Center"/>
+                                <TextBlock Text="AI 助手" Margin="6,0,0,0" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+                    </StackPanel>
+                </WrapPanel>
+            </DockPanel>
+        </Border>
+
+        <!-- 主工作区：约236DIP左导航 + 留白充足的内容区 -->
+        <Grid Name="MainWindowContentLayOutGrid" Grid.Row="2">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="225"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition x:Name="ShellAssistantColumn" Width="0"/>
+            </Grid.ColumnDefinitions>
+
+            <Border Grid.Column="0" Background="{DynamicResource ShellSidebarBrush}"
+                    BorderBrush="{DynamicResource ShellSidebarBorderBrush}" BorderThickness="0,0,1,0">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+                    <ScrollViewer Grid.Row="0" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"
+                                  Focusable="False">
+                        <StackPanel>
+                            <StackPanel Margin="18,12,18,8">
+                                <TextBlock Text="工程导航" Foreground="{DynamicResource ShellNavTitleBrush}"
+                                           FontSize="{DynamicResource ShellNavTitleFontSize}" FontWeight="SemiBold"/>
+                            </StackPanel>
+                            <Grid Margin="9,0,9,4">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <Button Grid.Column="0" x:Name="ShellProjectRootButton" Click="ShellProjectRootButton_Click"
+                                        Style="{StaticResource ShellProjectRootButtonStyle}"
+                                        Margin="0" Padding="9,8"
+                                        ToolTip="打开整机与工况" AutomationProperties.Name="当前工程根对象">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto"/>
+                                            <ColumnDefinition Width="*"/>
+                                        </Grid.ColumnDefinitions>
+                                        <Border Width="20" Height="20"
+                                                Background="Transparent"
+                                                VerticalAlignment="Top">
+                                            <Path Data="{StaticResource ShellModelIconAssemblyGeometry}" Width="16" Height="16" Stretch="Uniform"
+                                                  Stroke="{DynamicResource ShellTreeItemTextBrush}" StrokeThickness="1.2"
+                                                  StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"
+                                                  HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                        </Border>
+                                        <StackPanel Grid.Column="1" Margin="8,0,0,0" VerticalAlignment="Center">
+                                            <TextBlock x:Name="ShellProjectRootNameText" Text="减速器"
+                                                       Foreground="{DynamicResource ShellNavTitleBrush}"
+                                                       FontSize="{DynamicResource ShellNavItemFontSize}" FontWeight="SemiBold"
+                                                       TextTrimming="CharacterEllipsis" ToolTip="{Binding Text, RelativeSource={RelativeSource Self}}"/>
+                                            <TextBlock x:Name="ShellProjectDraftStatusText" Text="本地草稿未保存"
+                                                       Foreground="{DynamicResource ShellNavMutedBrush}"
+                                                       FontSize="{DynamicResource ShellAuxFontSize}"
+                                                       TextTrimming="CharacterEllipsis" Margin="0,3,0,0"/>
+                                        </StackPanel>
+                                    </Grid>
+                                </Button>
+                                <Button Grid.Column="1" x:Name="ShellProjectRenameButton" Click="ShellProjectRenameButton_Click"
+                                        Style="{StaticResource ShellToolButtonStyle}"
+                                        Width="30" Height="30" MinHeight="0" Padding="0" Margin="4,0,0,0"
+                                        VerticalAlignment="Top" FontFamily="Consolas" FontWeight="SemiBold"
+                                        Content="···" ToolTip="重命名当前工程" AutomationProperties.Name="重命名当前工程"/>
+                            </Grid>
+                            <Border Margin="16,2,16,8" Padding="0,10,0,0"
+                                    BorderBrush="{DynamicResource ShellLineBrush}" BorderThickness="0,1,0,0">
+                                <Expander IsExpanded="False"
+                                          Foreground="{DynamicResource ShellNavMutedBrush}"
+                                          Background="Transparent"
+                                          BorderBrush="Transparent"
+                                          BorderThickness="0"
+                                          Padding="0"
+                                          HorizontalContentAlignment="Stretch">
+                                    <Expander.Style>
+                                        <Style TargetType="{x:Type Expander}">
+                                            <Setter Property="Foreground" Value="{DynamicResource ShellNavMutedBrush}"/>
+                                            <Setter Property="Background" Value="Transparent"/>
+                                            <Setter Property="BorderBrush" Value="Transparent"/>
+                                            <Setter Property="BorderThickness" Value="0"/>
+                                            <Setter Property="Padding" Value="0"/>
+                                            <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                                            <Setter Property="Focusable" Value="False"/>
+                                            <Setter Property="Template">
+                                                <Setter.Value>
+                                                    <ControlTemplate TargetType="{x:Type Expander}">
+                                                        <Grid SnapsToDevicePixels="True">
+                                                            <Grid.RowDefinitions>
+                                                                <RowDefinition Height="Auto"/>
+                                                                <RowDefinition Height="Auto"/>
+                                                            </Grid.RowDefinitions>
+                                                            <ToggleButton x:Name="HeaderSite" Grid.Row="0"
+                                                                          Focusable="True"
+                                                                          FocusVisualStyle="{x:Null}"
+                                                                          Cursor="Hand"
+                                                                          HorizontalAlignment="Stretch"
+                                                                          HorizontalContentAlignment="Stretch"
+                                                                          VerticalAlignment="Stretch"
+                                                                          VerticalContentAlignment="Center"
+                                                                          Width="Auto" Height="Auto"
+                                                                          MinWidth="0" MinHeight="0"
+                                                                          Padding="0" Margin="0"
+                                                                          Background="Transparent"
+                                                                          BorderThickness="0"
+                                                                          IsChecked="{Binding IsExpanded, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}"
+                                                                          Content="{TemplateBinding Header}"
+                                                                          ContentTemplate="{TemplateBinding HeaderTemplate}"
+                                                                          ContentTemplateSelector="{TemplateBinding HeaderTemplateSelector}"
+                                                                          ContentStringFormat="{TemplateBinding HeaderStringFormat}">
+                                                                <ToggleButton.Template>
+                                                                    <ControlTemplate TargetType="{x:Type ToggleButton}">
+                                                                        <Grid Background="Transparent" HorizontalAlignment="Stretch">
+                                                                            <Grid.ColumnDefinitions>
+                                                                                <ColumnDefinition Width="Auto"/>
+                                                                                <ColumnDefinition Width="*"/>
+                                                                            </Grid.ColumnDefinitions>
+                                                                            <Path x:Name="ArrowPath" Grid.Column="0"
+                                                                                  Width="6" Height="10" Stretch="Uniform"
+                                                                                  Data="M 0,0 L 4,4 L 0,8"
+                                                                                  Stroke="{DynamicResource ShellTreeArrowBrush}"
+                                                                                  StrokeThickness="1.6"
+                                                                                  StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"
+                                                                                  VerticalAlignment="Center"
+                                                                                  Margin="0,0,6,0"
+                                                                                  RenderTransformOrigin="0.5,0.5">
+                                                                                <Path.RenderTransform>
+                                                                                    <RotateTransform Angle="0"/>
+                                                                                </Path.RenderTransform>
+                                                                            </Path>
+                                                                            <ContentPresenter Grid.Column="1"
+                                                                                              ContentSource="Content"
+                                                                                              HorizontalAlignment="Stretch"
+                                                                                              VerticalAlignment="Center"/>
+                                                                            <Border x:Name="FocusRing" Grid.ColumnSpan="2"
+                                                                                    BorderBrush="{DynamicResource ShellFocusBrush}"
+                                                                                    BorderThickness="2" CornerRadius="4" Margin="-2"
+                                                                                    IsHitTestVisible="False" Visibility="Collapsed"/>
+                                                                        </Grid>
+                                                                        <ControlTemplate.Triggers>
+                                                                            <Trigger Property="IsChecked" Value="True">
+                                                                                <Setter TargetName="ArrowPath" Property="RenderTransform">
+                                                                                    <Setter.Value>
+                                                                                        <RotateTransform Angle="90"/>
+                                                                                    </Setter.Value>
+                                                                                </Setter>
+                                                                                <Setter TargetName="ArrowPath" Property="Stroke" Value="{DynamicResource ShellTreeArrowActiveBrush}"/>
+                                                                            </Trigger>
+                                                                            <Trigger Property="IsMouseOver" Value="True">
+                                                                                <Setter TargetName="ArrowPath" Property="Stroke" Value="{DynamicResource ShellTreeArrowHoverBrush}"/>
+                                                                            </Trigger>
+                                                                            <MultiTrigger>
+                                                                                <MultiTrigger.Conditions>
+                                                                                    <Condition Property="IsKeyboardFocused" Value="True"/>
+                                                                                    <Condition Property="local:ShellFocusCue.IsKeyboardNavigation" Value="True"/>
+                                                                                </MultiTrigger.Conditions>
+                                                                                <Setter TargetName="FocusRing" Property="Visibility" Value="Visible"/>
+                                                                            </MultiTrigger>
+                                                                        </ControlTemplate.Triggers>
+                                                                    </ControlTemplate>
+                                                                </ToggleButton.Template>
+                                                            </ToggleButton>
+                                                            <ContentPresenter x:Name="ExpandSite"
+                                                                              Grid.Row="1"
+                                                                              ContentSource="Content"
+                                                                              SnapsToDevicePixels="True"
+                                                                              Visibility="Collapsed"/>
+                                                        </Grid>
+                                                        <ControlTemplate.Triggers>
+                                                            <Trigger Property="IsExpanded" Value="True">
+                                                                <Setter TargetName="ExpandSite" Property="Visibility" Value="Visible"/>
+                                                            </Trigger>
+                                                        </ControlTemplate.Triggers>
+                                                    </ControlTemplate>
+                                                </Setter.Value>
+                                            </Setter>
+                                        </Style>
+                                    </Expander.Style>
+                                    <Expander.Header>
+                                    <Grid Margin="0,0,0,6">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto"/>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Grid.Column="0" Text="工程列表" Foreground="{DynamicResource ShellNavMutedBrush}"
+                                                   FontSize="{DynamicResource ShellAuxFontSize}" VerticalAlignment="Center"/>
+                                        <TextBlock Grid.Column="1" x:Name="ShellProjectListCountText" Text="共 0 个"
+                                                   Foreground="{DynamicResource ShellNavMutedBrush}"
+                                                   FontSize="{DynamicResource ShellAuxFontSize}" Margin="6,0,0,0" VerticalAlignment="Center"/>
+                                        <Button Grid.Column="2" x:Name="ShellProjectManageButton" Click="ShellProjectManageButton_Click"
+                                                Style="{StaticResource ShellToolButtonStyle}"
+                                                Padding="6,2" MinHeight="0"
+                                                ToolTip="工程管理：新建、重命名、批量导入、导出与恢复"
+                                                AutomationProperties.Name="工程管理">
+                                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                                <Path Data="{StaticResource ShellIconLayersGeometry}" Width="14" Height="14" Stretch="Uniform"
+                                                      Stroke="{Binding Foreground, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type Control}}}"
+                                                      StrokeThickness="1.75" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"
+                                                      VerticalAlignment="Center"/>
+                                                <TextBlock Text="管理" Margin="4,0,0,0" VerticalAlignment="Center"
+                                                           FontSize="{DynamicResource ShellAuxFontSize}"/>
+                                            </StackPanel>
+                                        </Button>
+                                    </Grid>
+                                    </Expander.Header>
+                                    <ScrollViewer MaxHeight="220"
+                                                  Margin="0,6,0,0"
+                                                  VerticalScrollBarVisibility="Auto"
+                                                  HorizontalScrollBarVisibility="Disabled"
+                                                  Focusable="False">
+                                        <ItemsControl x:Name="ShellProjectList">
+                                            <ItemsControl.ItemTemplate>
+                                                <DataTemplate>
+                                                    <Button Tag="{Binding Id}" Click="ShellProjectListItem_Click"
+                                                            Style="{StaticResource ShellProjectRootButtonStyle}"
+                                                            Margin="0,0,0,4" Padding="8,6"
+                                                            ToolTip="{Binding ToolTip}" AutomationProperties.Name="{Binding Name}">
+                                                        <Grid>
+                                                            <Grid.ColumnDefinitions>
+                                                                <ColumnDefinition Width="Auto"/>
+                                                                <ColumnDefinition Width="*"/>
+                                                                <ColumnDefinition Width="Auto"/>
+                                                            </Grid.ColumnDefinitions>
+                                                            <Border Width="3" Height="22" CornerRadius="2"
+                                                                    Background="{DynamicResource ShellAccentBrush}"
+                                                                    VerticalAlignment="Center" Visibility="{Binding ActiveVisibility}"/>
+                                                            <StackPanel Grid.Column="1" Margin="7,0,4,0" VerticalAlignment="Center">
+                                                                <TextBlock Text="{Binding Name}" Foreground="{DynamicResource ShellNavTitleBrush}"
+                                                                           FontSize="{DynamicResource ShellNavItemFontSize}" TextWrapping="Wrap"/>
+                                                                <TextBlock Text="{Binding Subtitle}" Foreground="{DynamicResource ShellNavMutedBrush}"
+                                                                           FontSize="{DynamicResource ShellAuxFontSize}" TextWrapping="Wrap" Margin="0,1,0,0"/>
+                                                            </StackPanel>
+                                                            <TextBlock Grid.Column="2" Text="当前" Foreground="{DynamicResource ShellAccentBrush}"
+                                                                       FontSize="{DynamicResource ShellAuxFontSize}" FontWeight="SemiBold"
+                                                                       VerticalAlignment="Center" Visibility="{Binding ActiveVisibility}"/>
+                                                        </Grid>
+                                                    </Button>
+                                                </DataTemplate>
+                                            </ItemsControl.ItemTemplate>
+                                        </ItemsControl>
+                                    </ScrollViewer>
+                                </Expander>
+                            </Border>
+                            <Border x:Name="ModelHierarchyFrame" Margin="9,4,9,8" Padding="3,4"
+                                    BorderBrush="{DynamicResource ShellLineStrongBrush}" BorderThickness="1" CornerRadius="2"
+                                    Background="{DynamicResource ShellSurfaceBrush}">
+                            <TreeView x:Name="ModelHierarchyTree"
+                                      Style="{StaticResource ShellHierarchyTreeStyle}"
+                                      SelectedItemChanged="ModelHierarchyTree_SelectedItemChanged"
+                                      PreviewMouseLeftButtonDown="ModelHierarchyTree_PreviewMouseLeftButtonDown"
+                                      PreviewMouseRightButtonDown="ModelHierarchyTree_PreviewMouseRightButtonDown"/>
+                            </Border>
+                            <!-- Legacy selection bridges remain in the logical tree only. -->
+                            <Grid Visibility="Collapsed">
+                            <StackPanel x:Name="ShellModuleNavigationPanel" Margin="9,4,9,0">
+                                <RadioButton x:Name="ShellModuleConditions" Tag="conditions" GroupName="ShellNavModuleGroup"
+                                             Style="{StaticResource ShellNavModuleRadioStyle}"
+                                             Checked="ShellModule_Checked" Click="ShellModule_Click" PreviewKeyDown="ShellModule_ExpansionKeyDown" ToolTip="整机输出与工况参数">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto"/>
+                                            <ColumnDefinition Width="*"/>
+                                        </Grid.ColumnDefinitions>
+                                        <Border Width="26" Height="26" CornerRadius="6"
+                                                Background="Transparent"
+                                                BorderThickness="0">
+                                            <Path Data="{StaticResource ShellIconGearboxGeometry}" Width="20" Height="20" Stretch="Uniform"
+                                                  Stroke="{DynamicResource ShellAccentBrush}" StrokeThickness="1.75"
+                                                  StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"
+                                                  HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                        </Border>
+                                        <TextBlock Grid.Column="1" Text="整机与工况" FontSize="{DynamicResource ShellNavItemFontSize}"
+                                                   TextWrapping="Wrap" VerticalAlignment="Center" Margin="8,0,0,0"/>
+                                    </Grid>
+                                </RadioButton>
+                                <RadioButton x:Name="ShellModuleGear" Tag="gear" GroupName="ShellNavModuleGroup"
+                                             Style="{StaticResource ShellNavModuleRadioStyle}"
+                                             Checked="ShellModule_Checked" Click="ShellModule_Click" PreviewKeyDown="ShellModule_ExpansionKeyDown" ToolTip="渐开线齿轮副">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto"/>
+                                            <ColumnDefinition Width="*"/>
+                                        </Grid.ColumnDefinitions>
+                                        <Border Width="26" Height="26" CornerRadius="6"
+                                                Background="Transparent"
+                                                BorderThickness="0">
+                                            <Path Data="{StaticResource ShellIconPairGeometry}" Width="20" Height="20" Stretch="Uniform"
+                                                  Stroke="{DynamicResource ShellAccentBrush}" StrokeThickness="1.75"
+                                                  StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"
+                                                  HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                        </Border>
+                                        <TextBlock Grid.Column="1" Text="渐开线齿轮副" FontSize="{DynamicResource ShellNavItemFontSize}"
+                                                   TextWrapping="Wrap" VerticalAlignment="Center" Margin="8,0,0,0"/>
+                                    </Grid>
+                                </RadioButton>
+                                <RadioButton x:Name="ShellModuleCycloid" Tag="cycloid" GroupName="ShellNavModuleGroup"
+                                             Style="{StaticResource ShellNavModuleRadioStyle}"
+                                             Checked="ShellModule_Checked" Click="ShellModule_Click" PreviewKeyDown="ShellModule_ExpansionKeyDown" ToolTip="摆线针轮副">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto"/>
+                                            <ColumnDefinition Width="*"/>
+                                        </Grid.ColumnDefinitions>
+                                        <Border Width="26" Height="26" CornerRadius="6"
+                                                Background="Transparent"
+                                                BorderThickness="0">
+                                            <Path Data="{StaticResource ShellIconCycloidPairGeometry}" Width="20" Height="20" Stretch="Uniform"
+                                                  Stroke="{DynamicResource ShellAccentBrush}" StrokeThickness="1.75"
+                                                  StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"
+                                                  HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                        </Border>
+                                        <TextBlock Grid.Column="1" Text="摆线针轮副" FontSize="{DynamicResource ShellNavItemFontSize}"
+                                                   TextWrapping="Wrap" VerticalAlignment="Center" Margin="8,0,0,0"/>
+                                    </Grid>
+                                </RadioButton>
+                                <RadioButton x:Name="ShellModuleShaft" Tag="shaft" GroupName="ShellNavModuleGroup"
+                                             Style="{StaticResource ShellNavModuleRadioStyle}"
+                                             Checked="ShellModule_Checked" Click="ShellModule_Click" PreviewKeyDown="ShellModule_ExpansionKeyDown" ToolTip="曲轴系">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto"/>
+                                            <ColumnDefinition Width="*"/>
+                                        </Grid.ColumnDefinitions>
+                                        <Border Width="26" Height="26" CornerRadius="6"
+                                                Background="Transparent"
+                                                BorderThickness="0">
+                                            <Path Data="{StaticResource ShellIconCrankshaftGeometry}" Width="20" Height="20" Stretch="Uniform"
+                                                  Stroke="{DynamicResource ShellAccentBrush}" StrokeThickness="1.75"
+                                                  StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"
+                                                  HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                        </Border>
+                                        <TextBlock Grid.Column="1" Text="曲轴系" FontSize="{DynamicResource ShellNavItemFontSize}"
+                                                   TextWrapping="Wrap" VerticalAlignment="Center" Margin="8,0,0,0"/>
+                                    </Grid>
+                                </RadioButton>
+                    <Border x:Name="ShellShaftPartsHost" Margin="30,0,9,4"
+                            Background="{DynamicResource ShellSidebarBrush}"
+                            BorderBrush="{DynamicResource ShellLineBrush}"
+                            BorderThickness="1,0,0,0"
+                            Visibility="Collapsed">
+                        <Grid>
+                            <DockPanel x:Name="ShellShaftLegacyPartsPanel" LastChildFill="True">
+                                <StackPanel DockPanel.Dock="Top">
+                                    <TextBlock Text="轴系部件"
+                                               Foreground="{DynamicResource ShellNavTitleBrush}"
+                                               FontSize="{DynamicResource ShellNavTitleFontSize}"
+                                               FontWeight="SemiBold" Margin="12,10,8,4"/>
+                                    <Button x:Name="ShellShaftNewBearingButton" Content="左右端支承"
+                                            Style="{StaticResource ShellToolButtonStyle}"
+                                            Click="ShellShaftNewBearingButton_Click"
+                                            ToolTip="管理左右端支承：从数据库导入 / 轴承推荐 → 定位装配；选中支承时按角色装配或选择安装位置"
+                                            Margin="8,0,10,6" Padding="8,5"
+                                            HorizontalAlignment="Left"/>
+                                </StackPanel>
+                                <TreeView x:Name="ShellShaftPartsTree"
+                                          Style="{StaticResource ShellTreeViewStyle}"
+                                          SelectedItemChanged="ShellShaftPartsTree_SelectedItemChanged"
+                                          PreviewMouseRightButtonDown="ShellShaftPartsTree_PreviewMouseRightButtonDown"
+                                          SizeChanged="ShellShaftPartsTree_SizeChanged"/>
+                            </DockPanel>
+                            <Grid x:Name="ShellShaftManualLeftPanel" Visibility="Collapsed">
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="*"/>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
+                                <ScrollViewer Grid.Row="0"
+                                              VerticalScrollBarVisibility="Disabled"
+                                              HorizontalScrollBarVisibility="Disabled"
+                                              Focusable="False">
+                                    <ContentControl x:Name="ShellManualObjectListHost"/>
+                                </ScrollViewer>
+                                <Border Grid.Row="1" Background="{DynamicResource ShellSoftBrush}"
+                                        BorderBrush="{DynamicResource ShellLineBrush}"
+                                        BorderThickness="0,1,0,0" Padding="12,8">
+                                    <StackPanel>
+                                        <TextBlock Text="装配进度"
+                                                   Foreground="{DynamicResource ShellNavMutedBrush}"
+                                                   FontSize="{DynamicResource ShellAuxFontSize}"/>
+                                        <TextBlock x:Name="ShellManualProgressText" Text="尚未装配部件"
+                                                   Foreground="{DynamicResource ShellNavTitleBrush}"
+                                                   FontSize="{DynamicResource ShellAuxFontSize}"
+                                                   TextWrapping="Wrap" Margin="0,3,0,0"/>
+                                    </StackPanel>
+                                </Border>
+                            </Grid>
+                        </Grid>
+                    </Border>
+                                <RadioButton x:Name="ShellModuleMain" Tag="main" GroupName="ShellNavModuleGroup"
+                                             Style="{StaticResource ShellNavModuleRadioStyle}"
+                                             Checked="ShellModule_Checked" Click="ShellModule_Click" PreviewKeyDown="ShellModule_ExpansionKeyDown" ToolTip="主轴与支承">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto"/>
+                                            <ColumnDefinition Width="*"/>
+                                        </Grid.ColumnDefinitions>
+                                        <Border Width="26" Height="26" CornerRadius="6"
+                                                Background="Transparent"
+                                                BorderThickness="0">
+                                            <Path Data="{StaticResource ShellIconBearingGeometry}" Width="20" Height="20" Stretch="Uniform"
+                                                  Stroke="{DynamicResource ShellAccentBrush}" StrokeThickness="1.75"
+                                                  StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"
+                                                  HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                        </Border>
+                                        <TextBlock Grid.Column="1" Text="主轴与支承" FontSize="{DynamicResource ShellNavItemFontSize}"
+                                                   TextWrapping="Wrap" VerticalAlignment="Center" Margin="8,0,0,0"/>
+                                    </Grid>
+                                </RadioButton>
+                            </StackPanel>
+                            <Border x:Name="ShellObjectSwitcherHost" Background="Transparent"
+                                    BorderBrush="{DynamicResource ShellLineStrongBrush}" BorderThickness="1,0,0,0"
+                                    Margin="30,0,9,4" Padding="7,2,0,2" Visibility="Collapsed">
+                                <StackPanel x:Name="ShellObjectSwitcherPanel"/>
+                            </Border>
+                            </Grid>
+                            <Border Visibility="Collapsed" Margin="16,16,16,12" Padding="0,12,0,0"
+                                    BorderBrush="{DynamicResource ShellLineBrush}" BorderThickness="0,1,0,0">
+                                <StackPanel>
+                                    <TextBlock Text="当前编辑" Foreground="{DynamicResource ShellNavMutedBrush}"
+                                               FontSize="{DynamicResource ShellAuxFontSize}"/>
+                                    <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
+                                        <Path x:Name="ShellCurrentObjectIcon" Data="{StaticResource ShellIconGearboxGeometry}"
+                                              Width="20" Height="20" Stretch="Uniform"
+                                              Stroke="{DynamicResource ShellAccentBrush}" StrokeThickness="1.75"
+                                              StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"
+                                              VerticalAlignment="Center"/>
+                                        <TextBlock x:Name="ShellCurrentObjectText" Text="未选择对象"
+                                                   Foreground="{DynamicResource ShellNavTitleBrush}"
+                                                   FontSize="{DynamicResource ShellNavItemFontSize}"
+                                                   TextWrapping="Wrap" Margin="7,0,0,0" VerticalAlignment="Center"/>
+                                    </StackPanel>
+                                </StackPanel>
+                            </Border>
+                            <!-- 原 mTreeView 隐藏保留为内部选择桥接；不改原树节点、不移动节点。 -->
+                            <Border x:Name="ShellLegacyTreeHost" Width="1" Height="1" Opacity="0"
+                                    IsHitTestVisible="False" ClipToBounds="True"
+                                    HorizontalAlignment="Left" VerticalAlignment="Top"/>
+                        </StackPanel>
+                    </ScrollViewer>
+                    <Grid x:Name="MainWindowIndexGrid" Grid.Row="1" Visibility="Collapsed">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition x:Name="PropertyAreaRow" Height="0"/>
+                        </Grid.RowDefinitions>
+                        <TextBlock x:Name="PropertyAreaHeader" Grid.Row="0" Text="对象预览" Foreground="{DynamicResource ShellMutedBrush}"
+                                   FontSize="{DynamicResource ShellAuxFontSize}" FontWeight="SemiBold" Margin="18,4,18,6"
+                                   Visibility="Collapsed"/>
+                        <Border x:Name="PropertyAreaCard" Grid.Row="1" Background="{DynamicResource ShellDataIslandBrush}"
+                                BorderBrush="{DynamicResource ShellLineBrush}" BorderThickness="1"
+                                CornerRadius="8" Margin="14,0,14,12"
+                                TextElement.Foreground="{DynamicResource ShellDataIslandInkBrush}"
+                                Visibility="Collapsed"/>
+                    </Grid>
+                </Grid>
+            </Border>
+
+            <Grid x:Name="ShellWorkspaceContent" Grid.Column="1" Background="{DynamicResource ShellWorkspaceBrush}">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <Border Grid.Row="0" Background="{DynamicResource ShellWorkspaceHeaderBrush}"
+                        BorderThickness="0" Padding="16,8,16,6">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0">
+                            <TextBlock x:Name="ShellBreadcrumbText" Text="减速器"
+                                       Foreground="{DynamicResource ShellDescriptionBrush}"
+                                       FontSize="{DynamicResource ShellAuxFontSize}"
+                                       TextTrimming="CharacterEllipsis"
+                                       Visibility="Collapsed"
+                                       ToolTip="{Binding Text, RelativeSource={RelativeSource Self}}"/>
+                            <TextBlock x:Name="ShellObjectTitleText" Text="未选择对象" Foreground="{DynamicResource ShellTitleBrush}"
+                                       FontSize="{DynamicResource ShellWorkspaceTitleFontSize}" FontWeight="SemiBold" Margin="0,0,0,0" TextTrimming="CharacterEllipsis"/>
+                            <TextBlock x:Name="ShellObjectDescriptionText"
+                                       Text="从左侧设计导航选择对象，在下方页签中查看参数输入、计算结果与 2D 图例。"
+                                       Foreground="{DynamicResource ShellDescriptionBrush}" FontSize="{DynamicResource ShellAuxFontSize}" Margin="0,3,0,0" TextWrapping="Wrap"/>
+                            <TextBlock x:Name="ShellScopeText" Text=""
+                                       Foreground="{DynamicResource ShellMutedBrush}" FontSize="{DynamicResource ShellAuxFontSize}"
+                                       Margin="0,4,0,0" TextWrapping="Wrap" Visibility="Collapsed"/>
+                        </StackPanel>
+                        <Border Grid.Column="1"
+                                Background="{DynamicResource ShellSurfaceBrush}"
+                                BorderBrush="{DynamicResource ShellLineBrush}"
+                                BorderThickness="0" CornerRadius="4"
+                                Padding="2" Margin="14,0,0,0" VerticalAlignment="Top">
+                            <StackPanel Orientation="Horizontal">
+                                <RadioButton x:Name="AssistantAiButton" Content="AI 助手"
+                                             GroupName="ShellAssistantModeGroup"
+                                             Style="{StaticResource ShellTitleActionRadioStyle}"
+                                             Click="AssistantAiButton_Click"
+                                             ToolTip="打开右侧设计辅助面板的 AI 对话页"
+                                             AutomationProperties.Name="打开 AI 对话"/>
+                                <RadioButton x:Name="AssistantHelpButton" Content="参数说明"
+                                             GroupName="ShellAssistantModeGroup"
+                                             Style="{StaticResource ShellTitleActionRadioStyle}"
+                                             Click="AssistantHelpButton_Click"
+                                             ToolTip="打开右侧设计辅助面板的参数说明页"
+                                             AutomationProperties.Name="打开参数说明"/>
+                            </StackPanel>
+                        </Border>
+                    </Grid>
+                </Border>
+
+                <Grid x:Name="ShellShaftWorkspaceArea" Grid.Row="1">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition x:Name="ShellShaftPartsColumn" Width="0"/>
+                        <ColumnDefinition x:Name="ShellShaftPartsSplitterColumn" Width="0"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <Border x:Name="ShellShaftWorkflowBar" Grid.Row="0" Grid.ColumnSpan="3"
+                            Background="{DynamicResource ShellWorkflowBarBrush}"
+                            BorderBrush="{DynamicResource ShellWorkflowBarBorderBrush}"
+                            BorderThickness="0,0,0,1" Padding="10,4"
+                            Visibility="Collapsed">
+                        <Border.Resources>
+                            <Style x:Key="ManualWorkflowStepButtonStyle" TargetType="{x:Type Button}">
+                                <Setter Property="Foreground" Value="{DynamicResource ShellToolTextBrush}"/>
+                                <Setter Property="Background" Value="Transparent"/>
+                                <Setter Property="BorderBrush" Value="Transparent"/>
+                                <Setter Property="BorderThickness" Value="0,0,0,2"/>
+                                <Setter Property="Padding" Value="10,3"/>
+                                <Setter Property="FontSize" Value="{DynamicResource ShellAuxFontSize}"/>
+                                <Setter Property="FontFamily" Value="{StaticResource ShellFontFamily}"/>
+                                <Setter Property="FontWeight" Value="Normal"/>
+                                <Setter Property="Cursor" Value="Hand"/>
+                                <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+                                <Setter Property="Template">
+                                    <Setter.Value>
+                                        <ControlTemplate TargetType="{x:Type Button}">
+                                            <Grid>
+                                                <Border x:Name="Bd"
+                                                        Background="{TemplateBinding Background}"
+                                                        BorderBrush="{TemplateBinding BorderBrush}"
+                                                        BorderThickness="{TemplateBinding BorderThickness}"
+                                                        CornerRadius="4"
+                                                        SnapsToDevicePixels="True">
+                                                    <Grid>
+                                                        <Border x:Name="MotionHoverOverlay"
+                                                                Background="{DynamicResource ShellHoverBrush}"
+                                                                CornerRadius="3"
+                                                                Opacity="0"
+                                                                IsHitTestVisible="False"/>
+                                                        <ContentPresenter Margin="{TemplateBinding Padding}"
+                                                                          HorizontalAlignment="Center"
+                                                                          VerticalAlignment="Center"
+                                                                          RecognizesAccessKey="True"/>
+                                                    </Grid>
+                                                </Border>
+                                                <Border x:Name="FocusRing"
+                                                        BorderBrush="{DynamicResource ShellFocusBrush}"
+                                                        BorderThickness="1"
+                                                        CornerRadius="4"
+                                                        IsHitTestVisible="False"
+                                                        Visibility="Collapsed"/>
+                                            </Grid>
+                                            <ControlTemplate.Triggers>
+                                                <Trigger Property="IsMouseOver" Value="True">
+                                                    <Setter Property="Foreground" Value="{DynamicResource ShellAccentBrush}"/>
+                                                </Trigger>
+                                                <Trigger Property="IsPressed" Value="True">
+                                                    <Setter Property="Foreground" Value="{DynamicResource ShellPressedTextBrush}"/>
+                                                </Trigger>
+                                                <DataTrigger Binding="{Binding Tag, RelativeSource={RelativeSource Self}}" Value="Selected">
+                                                    <Setter Property="Background" Value="{DynamicResource ShellAccentSoftBrush}"/>
+                                                    <Setter Property="Foreground" Value="{DynamicResource ShellAccentBrush}"/>
+                                                    <Setter Property="BorderBrush" Value="{DynamicResource ShellAccentBrush}"/>
+                                                    <Setter Property="FontWeight" Value="SemiBold"/>
+                                                </DataTrigger>
+                                                <MultiTrigger>
+                                                    <MultiTrigger.Conditions>
+                                                        <Condition Property="IsKeyboardFocused" Value="True"/>
+                                                        <Condition Property="local:ShellFocusCue.IsKeyboardNavigation" Value="True"/>
+                                                    </MultiTrigger.Conditions>
+                                                    <Setter TargetName="FocusRing" Property="Visibility" Value="Visible"/>
+                                                </MultiTrigger>
+                                                <Trigger Property="IsEnabled" Value="False">
+                                                    <Setter Property="Foreground" Value="{DynamicResource ShellDisabledTextBrush}"/>
+                                                    <Setter Property="Opacity" Value="0.55"/>
+                                                </Trigger>
+                                            </ControlTemplate.Triggers>
+                                        </ControlTemplate>
+                                    </Setter.Value>
+                                </Setter>
+                            </Style>
+                        </Border.Resources>
+                        <StackPanel>
+                            <WrapPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                <Button x:Name="ShellShaftRecommendButton" Content="自动推荐…"
+                                        Style="{StaticResource ShellToolButtonStyle}"
+                                        Click="ShellShaftRecommendButton_Click"
+                                        Margin="0,0,8,4"
+                                        ToolTip="切换到曲轴自动设计；仅切换页面，不自动生成或修改工程"/>
+                                <Button x:Name="ShellShaftDiagramButton" Content="返回装配"
+                                        Style="{StaticResource ShellPrimaryButtonStyle}"
+                                        Click="ShellShaftDiagramButton_Click"
+                                        Margin="0,0,8,4"
+                                        ToolTip="切换到手动设计：编辑轴段、二维装配、参数与计算结果"/>
+                                <TextBlock x:Name="ManualWorkflowTitleText" Text=""
+                                           Foreground="{DynamicResource ShellMutedBrush}"
+                                           FontSize="{DynamicResource ShellAuxFontSize}"
+                                           TextWrapping="Wrap" VerticalAlignment="Center"
+                                           Margin="2,0,8,4" Visibility="Collapsed"/>
+                                <Button x:Name="ShellShaftCalculateButton" Content="计算整个曲轴系"
+                                        Style="{StaticResource ShellToolButtonStyle}"
+                                        Click="ShellShaftCalculateButton_Click"
+                                        Margin="0,0,8,4"
+                                        ToolTip="按当前轴段和装配计算弯曲正应力与剪应力"/>
+                                <Button x:Name="ShellShaftResultButton" Content="应力结果"
+                                        Style="{StaticResource ShellToolButtonStyle}"
+                                        Click="ShellShaftResultButton_Click"
+                                        Margin="0,0,8,4"
+                                        ToolTip="查看曲轴应力曲线"/>
+                                <Button x:Name="ShellShaftUnmountButton" Content="卸下所选支承"
+                                        Style="{StaticResource ShellToolButtonStyle}"
+                                        Click="ShellShaftUnmountButton_Click"
+                                        Margin="0,0,8,4"
+                                        Visibility="Collapsed"
+                                        ToolTip="卸下所选曲轴支承并保留全部参数；永久删除请使用部件树曲轴系菜单"/>
+                                <TextBlock x:Name="ShellShaftWorkflowHintText"
+                                           Text="左右端支承：从数据库导入 / 轴承推荐 → 定位装配；计算整个曲轴系查看轴应力"
+                                           Foreground="{DynamicResource ShellMutedBrush}"
+                                           FontSize="{DynamicResource ShellAuxFontSize}"
+                                           TextWrapping="Wrap" VerticalAlignment="Center"
+                                           Margin="2,0,0,4"/>
+                            <Border x:Name="ManualWorkflowSubNav"
+                                    Background="{DynamicResource ShellSoftBrush}"
+                                    BorderBrush="{DynamicResource ShellLineBrush}"
+                                    BorderThickness="0"
+                                    Margin="0" Padding="0"
+                                    Visibility="Collapsed">
+                                <WrapPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                    <Button x:Name="ManualAxisStep" Content="轴段属性"
+                                            Style="{StaticResource ManualWorkflowStepButtonStyle}"
+                                            Click="ManualAxisStep_Click"
+                                            Margin="0,0,2,1"
+                                            Visibility="Collapsed"
+                                            ToolTip="手动设计第 1 步：轴段设计"
+                                            AutomationProperties.Name="步骤1：轴段设计"/>
+                                    <Button x:Name="ManualPartsStep" Content="装配部件"
+                                            Style="{StaticResource ManualWorkflowStepButtonStyle}"
+                                            Click="ManualPartsStep_Click"
+                                            Margin="0,0,2,1"
+                                            Visibility="Collapsed"
+                                            ToolTip="手动设计第 2 步：部件装配"
+                                            AutomationProperties.Name="步骤2：部件装配"/>
+                                    <Button x:Name="ManualCheckStep" Content="装配检查"
+                                            Style="{StaticResource ManualWorkflowStepButtonStyle}"
+                                            Click="ManualCheckStep_Click"
+                                            Margin="0,0,2,1"
+                                            Visibility="Collapsed"
+                                            ToolTip="手动设计第 3 步：检查与计算"
+                                            AutomationProperties.Name="步骤3：检查与计算"/>
+                                </WrapPanel>
+                            </Border>
+                            </WrapPanel>
+
+                        </StackPanel>
+                    </Border>
+                    <GridSplitter x:Name="ShellShaftPartsSplitter" Grid.Row="1" Grid.Column="1"
+                                  Width="5" HorizontalAlignment="Stretch" VerticalAlignment="Stretch"
+                                  ResizeDirection="Columns" ResizeBehavior="PreviousAndNext"
+                                  Background="{DynamicResource ShellLineBrush}"
+                                  Visibility="Collapsed" Cursor="SizeWE"/>
+                    <TabControl Name="mContentTab" Grid.Row="1" Grid.Column="2" Style="{StaticResource ShellTabControlStyle}">
+                  <TabItem Header="参数输入" Name="mInputTab" Style="{StaticResource ShellTabItemStyle}"/>
+                        <TabItem Header="计算结果" Name="mOutputTab" Style="{StaticResource ShellTabItemStyle}"/>
+                        <TabItem Header="2D 图例" Name="mExampleTab" Style="{StaticResource ShellTabItemStyle}"/>
+                        <TabItem Header="曲轴3D" Name="m3DTab" Style="{StaticResource ShellTabItemStyle}"/>
+                        <TabItem Header="AI 助手" Name="mAITab" Style="{StaticResource ShellTabItemStyle}"
+                                 Visibility="Collapsed"/>
+                    </TabControl>
+                    <local:AutomaticShaftPage x:Name="ShellAutomaticShaftPage" Grid.Row="1" Grid.ColumnSpan="3" Visibility="Collapsed"/>
+                </Grid>
+
+                <!-- 中央工作区常驻状态带：计算结果新鲜度在参数/结果页均可见，不依赖 5 秒 Notice -->
+                <Border Grid.Row="2" Background="{DynamicResource ShellStatusBrush}"
+                        BorderBrush="{DynamicResource ShellStatusBorderBrush}" BorderThickness="0,1,0,0"
+                        MinHeight="30" Padding="12,4">
+                    <Expander x:Name="WorkspaceStatusDetails" HorizontalContentAlignment="Stretch" IsExpanded="False"
+                              Style="{StaticResource ShellParameterExpanderStyle}">
+                    <Expander.Header>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Ellipse Width="6" Height="6" Fill="{DynamicResource ShellStatusDotBrush}"
+                                 VerticalAlignment="Center" Margin="0,0,8,0"/>
+                        <TextBlock Grid.Column="1" x:Name="ShellCalculationFreshnessText"
+                                   Text="历史结果未确认"
+                                   Foreground="{DynamicResource ShellStatusTextBrush}"
+                                   FontSize="{DynamicResource ShellAuxFontSize}"
+                                   VerticalAlignment="Center" TextWrapping="Wrap"/>
+                    </Grid>
+                    </Expander.Header>
+                    <TextBlock x:Name="WorkspaceCalculationDetails" Margin="16,6,12,5"
+                               Foreground="{DynamicResource ShellStatusTextBrush}" FontSize="{DynamicResource ShellAuxFontSize}"
+                               TextWrapping="Wrap"/>
+                    </Expander>
+                </Border>
+            </Grid>
+
+            <!-- 右侧单一“设计辅助”面板：AI 对话与参数说明共用；关闭后列宽为0，不保留空列 -->
+            <views:ShellAssistantPanel x:Name="ShellAssistantPanel" Grid.Column="2"
+                                       Visibility="Collapsed"/>
+        </Grid>
+
+        <!-- 状态栏 -->
+        <Border Grid.Row="3" Background="{DynamicResource ShellStatusBrush}"
+                BorderBrush="{DynamicResource ShellStatusBorderBrush}" BorderThickness="0,1,0,0"
+                Padding="18,5">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <Ellipse Width="6" Height="6" Fill="{DynamicResource ShellStatusDotBrush}" VerticalAlignment="Center"/>
+                <TextBlock Grid.Column="1" Text="本地工作区" Foreground="{DynamicResource ShellStatusTextBrush}"
+                           FontSize="{DynamicResource ShellAuxFontSize}"
+                           VerticalAlignment="Center" Margin="8,0,0,0"/>
+                <TextBlock Grid.Column="2" x:Name="ShellStatusObjectText" Text="当前对象：未选择"
+                           Foreground="{DynamicResource ShellStatusMutedBrush}" FontSize="{DynamicResource ShellAuxFontSize}" VerticalAlignment="Center"
+                           Margin="18,0,0,0" TextTrimming="CharacterEllipsis"/>
+                <TextBlock Grid.Column="3" x:Name="ShellStatusNoticeText" Text="" Foreground="{DynamicResource ShellStatusTextBrush}"
+                           FontSize="{DynamicResource ShellAuxFontSize}" VerticalAlignment="Center" Margin="18,0,0,0"/>
+                <TextBlock Grid.Column="4" Text="本地工程文件" Foreground="{DynamicResource ShellStatusSubtleBrush}" FontSize="{DynamicResource ShellAuxFontSize}"
+                           VerticalAlignment="Center" Margin="0,0,0,0"/>
+            </Grid>
+        </Border>
+
+        <!-- 界面设置面板：主窗口内右上角折叠 Border，避免跨 HWND Popup 焦点问题；支持 Tab / Esc / 点击外部关闭 -->
+        <Border x:Name="AppearancePanel"
+                Grid.Row="0" Grid.RowSpan="4"
+                Panel.ZIndex="200"
+                HorizontalAlignment="Right" VerticalAlignment="Top"
+                Margin="0,64,22,0"
+                Visibility="Collapsed"
+                Background="{DynamicResource ShellSurfaceBrush}"
+                BorderBrush="{DynamicResource ShellLineStrongBrush}"
+                BorderThickness="1"
+                CornerRadius="10"
+                Padding="16,14"
+                MinWidth="296"
+                MaxWidth="380"
+                TextElement.Foreground="{DynamicResource ShellInkBrush}"
+                PreviewKeyDown="AppearancePanel_PreviewKeyDown"
+                KeyboardNavigation.TabNavigation="Cycle">
+                <StackPanel>
+                    <DockPanel Margin="0,0,0,10">
+                        <Button DockPanel.Dock="Right" Content="关闭 ×" Click="CloseAppearancePopup_Click"
+                                Style="{StaticResource ShellToolButtonStyle}"
+                                ToolTip="关闭界面设置（Esc）" AutomationProperties.Name="关闭界面设置"/>
+                        <TextBlock Text="界面设置" Foreground="{DynamicResource ShellInkBrush}"
+                                   FontSize="{DynamicResource ShellSectionTitleFontSize}" FontWeight="SemiBold"
+                                   VerticalAlignment="Center"/>
+                    </DockPanel>
+
+                    <ScrollViewer x:Name="AppearancePanelScroll"
+                                  MaxHeight="600"
+                                  VerticalScrollBarVisibility="Auto"
+                                  HorizontalScrollBarVisibility="Disabled"
+                                  Focusable="False">
+                        <StackPanel>
+                            <TextBlock Text="主题" Foreground="{DynamicResource ShellMutedBrush}"
+                                       FontSize="{DynamicResource ShellAuxFontSize}" FontWeight="SemiBold" Margin="0,0,0,6"/>
+                            <WrapPanel Margin="0,0,0,12">
+                                <RadioButton x:Name="ThemeLightRadio" Content="浅色" GroupName="ShellThemeGroup"
+                                             Style="{StaticResource AppearanceOptionRadioStyle}"
+                                             Checked="AppearanceTheme_Checked" Margin="0,0,8,6"/>
+                                <RadioButton x:Name="ThemeDarkRadio" Content="深色" GroupName="ShellThemeGroup"
+                                             Style="{StaticResource AppearanceOptionRadioStyle}"
+                                             Checked="AppearanceTheme_Checked" Margin="0,0,8,6"/>
+                            </WrapPanel>
+
+                            <TextBlock Text="字号" Foreground="{DynamicResource ShellMutedBrush}"
+                                       FontSize="{DynamicResource ShellAuxFontSize}" FontWeight="SemiBold" Margin="0,0,0,6"/>
+                            <WrapPanel Margin="0,0,0,12">
+                                <RadioButton x:Name="FontStandardRadio" Content="标准 100%" GroupName="ShellFontGroup"
+                                             Style="{StaticResource AppearanceOptionRadioStyle}"
+                                             Checked="AppearanceFontSize_Checked" Margin="0,0,8,6"/>
+                                <RadioButton x:Name="Font112Radio" Content="较大 112%" GroupName="ShellFontGroup"
+                                             Style="{StaticResource AppearanceOptionRadioStyle}"
+                                             Checked="AppearanceFontSize_Checked" Margin="0,0,8,6"/>
+                                <RadioButton x:Name="Font125Radio" Content="大 125%" GroupName="ShellFontGroup"
+                                             Style="{StaticResource AppearanceOptionRadioStyle}"
+                                             Checked="AppearanceFontSize_Checked" Margin="0,0,8,6"/>
+                                <RadioButton x:Name="Font140Radio" Content="特大 140%" GroupName="ShellFontGroup"
+                                             Style="{StaticResource AppearanceOptionRadioStyle}"
+                                             Checked="AppearanceFontSize_Checked" Margin="0,0,8,6"/>
+                            </WrapPanel>
+
+                            <TextBlock Text="单位显示" Foreground="{DynamicResource ShellMutedBrush}"
+                                       FontSize="{DynamicResource ShellAuxFontSize}" FontWeight="SemiBold" Margin="0,0,0,6"/>
+                            <WrapPanel Margin="0,0,0,6">
+                                <RadioButton x:Name="UnitChineseRadio" Content="中文名称（毫米、牛米）" GroupName="ShellUnitGroup"
+                                             Style="{StaticResource AppearanceOptionRadioStyle}"
+                                             Checked="AppearanceUnitDisplay_Checked" Margin="0,0,8,6"
+                                             ToolTip="单位显示为中文名称，如毫米、牛米"
+                                             AutomationProperties.Name="单位显示：中文名称"/>
+                                <RadioButton x:Name="UnitSymbolRadio" Content="物理符号（mm、N·m）" GroupName="ShellUnitGroup"
+                                             Style="{StaticResource AppearanceOptionRadioStyle}"
+                                             Checked="AppearanceUnitDisplay_Checked" Margin="0,0,8,6"
+                                             ToolTip="单位显示为物理符号，如 mm、N·m"
+                                             AutomationProperties.Name="单位显示：物理符号"/>
+                            </WrapPanel>
+                            <TextBlock x:Name="UnitDisplayPreviewText" Text="示例：0.4 毫米 · 759.4 牛米"
+                                       Foreground="{DynamicResource ShellMutedBrush}"
+                                       FontSize="{DynamicResource ShellAuxFontSize}"
+                                       TextWrapping="Wrap" Margin="0,0,0,12"/>
+
+                            <TextBlock Text="轻动效" Foreground="{DynamicResource ShellMutedBrush}"
+                                       FontSize="{DynamicResource ShellAuxFontSize}" FontWeight="SemiBold" Margin="0,0,0,6"/>
+                            <Border Background="{DynamicResource ShellSoftBrush}" BorderBrush="{DynamicResource ShellLineBrush}"
+                                    BorderThickness="1" CornerRadius="6" Padding="10,8" Margin="0,0,0,10">
+                                <StackPanel>
+                                    <CheckBox x:Name="MotionEnabledCheckBox" Content="启用轻动效（推荐）"
+                                              Style="{StaticResource ShellMotionSwitchStyle}"
+                                              Checked="MotionSetting_Checked" Unchecked="MotionSetting_Checked"
+                                              ToolTip="仅控制 RV 软件内的界面过渡，不修改 Windows 动画设置"
+                                              AutomationProperties.Name="轻动效开关"/>
+                                    <TextBlock Text="仅影响本软件界面过渡，不改变 Windows 设置。"
+                                               Foreground="{DynamicResource ShellMutedBrush}"
+                                               FontSize="{DynamicResource ShellAuxFontSize}"
+                                               TextWrapping="Wrap" Margin="0,2,0,0"/>
+                                    <TextBlock x:Name="MotionPersistStatusText" Text=""
+                                               Foreground="{DynamicResource ShellMutedBrush}"
+                                               FontSize="{DynamicResource ShellAuxFontSize}"
+                                               TextWrapping="Wrap" Margin="0,2,0,0"/>
+                                </StackPanel>
+                            </Border>
+
+                            <Border Background="{DynamicResource ShellSoftBrush}" BorderBrush="{DynamicResource ShellLineBrush}"
+                                    BorderThickness="1" CornerRadius="6" Padding="10,8" Margin="0,0,0,10">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="齿数" Foreground="{DynamicResource ShellTextBrush}"
+                                               FontSize="{DynamicResource ShellParamLabelFontSize}" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                                    <Border Background="{DynamicResource ShellDataIslandInputBrush}" BorderBrush="{DynamicResource ShellDataIslandLineBrush}"
+                                            BorderThickness="1" CornerRadius="4" Padding="6,2">
+                                        <TextBlock x:Name="AppearancePreviewValueText" Text="23" Foreground="{DynamicResource ShellDataIslandInkBrush}"
+                                                   FontSize="{DynamicResource ShellInputValueFontSize}" FontFamily="Consolas"
+                                                   VerticalAlignment="Center"/>
+                                    </Border>
+                                    <TextBlock Text="个" Foreground="{DynamicResource ShellMutedBrush}"
+                                               FontSize="{DynamicResource ShellParamLabelFontSize}" VerticalAlignment="Center" Margin="8,0,0,0"/>
+                                </StackPanel>
+                            </Border>
+
+                            <DockPanel>
+                                <Button DockPanel.Dock="Right" Content="关闭" Click="CloseAppearancePopup_Click"
+                                        Style="{StaticResource ShellToolButtonStyle}" Margin="8,0,0,0"/>
+                                <Button x:Name="RestoreStandardButton" Content="恢复标准" Click="RestoreAppearanceStandard_Click"
+                                        Style="{StaticResource ShellToolButtonStyle}"
+                                        ToolTip="恢复浅色主题、标准 100% 字号与中文单位显示"
+                                        AutomationProperties.Name="恢复标准界面设置"/>
+                            </DockPanel>
+                            <TextBlock x:Name="AppearancePersistStatusText"
+                                       Foreground="{DynamicResource ShellMutedBrush}"
+                                       FontSize="{DynamicResource ShellAuxFontSize}" TextWrapping="Wrap" Margin="0,10,0,0"
+                                       Text="界面设置会自动记住，下次打开时恢复。"/>
+                        </StackPanel>
+                    </ScrollViewer>
+                </StackPanel>
+        </Border>
+
+        <!-- 统一搜索：顶栏单入口（Ctrl+K），部件/当前对象参数/已有命令分组；Esc 关闭并返回焦点 -->
+        <Border x:Name="SearchOverlay"
+                Grid.Row="0" Grid.RowSpan="4"
+                Panel.ZIndex="250"
+                Visibility="Collapsed"
+                Background="{DynamicResource ShellOverlayMaskBrush}"
+                MouseDown="SearchOverlay_MouseDown"
+                PreviewKeyDown="SearchPanel_PreviewKeyDown">
+            <Border x:Name="SearchPanel" Width="720" MaxHeight="600"
+                    HorizontalAlignment="Center" VerticalAlignment="Top" Margin="24,64,24,24"
+                    Background="{DynamicResource ShellSurfaceBrush}"
+                    BorderBrush="{DynamicResource ShellLineStrongBrush}" BorderThickness="1" CornerRadius="10"
+                    Padding="18,14" TextElement.Foreground="{DynamicResource ShellInkBrush}"
+                    KeyboardNavigation.TabNavigation="Cycle">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+                    <DockPanel Grid.Row="0">
+                        <Button DockPanel.Dock="Right" Content="关闭 ×" Click="CloseSearch_Click"
+                                Style="{StaticResource ShellToolButtonStyle}"
+                                ToolTip="关闭搜索（Esc）" AutomationProperties.Name="关闭搜索"/>
+                        <TextBlock Text="搜索部件、参数与命令" Foreground="{DynamicResource ShellInkBrush}"
+                                   FontSize="{DynamicResource ShellSectionTitleFontSize}" FontWeight="SemiBold"
+                                   VerticalAlignment="Center"/>
+                    </DockPanel>
+                    <TextBlock x:Name="SearchScopeText" Grid.Row="1"
+                               Text="部件与命令覆盖当前工程；参数仅查找当前设计对象。"
+                               Foreground="{DynamicResource ShellMutedBrush}" FontSize="{DynamicResource ShellAuxFontSize}"
+                               TextWrapping="Wrap" Margin="0,6,0,10"/>
+                    <Grid Grid.Row="2" Margin="0,0,0,10">
+                        <TextBox x:Name="SearchQueryBox" Style="{StaticResource ShellSearchQueryBoxStyle}"
+                                 TextChanged="SearchQueryBox_TextChanged"
+                                 AutomationProperties.Name="搜索部件、参数与命令"/>
+                        <TextBlock x:Name="SearchPlaceholderText" Text="输入部件、参数或命令名称…"
+                                   Foreground="{DynamicResource ShellDataIslandMutedBrush}"
+                                   FontSize="{DynamicResource ShellInputValueFontSize}"
+                                   Margin="12,0,12,0" VerticalAlignment="Center" IsHitTestVisible="False"/>
+                    </Grid>
+                    <ListBox x:Name="SearchResultList" Grid.Row="3"
+                             Style="{StaticResource ShellSearchResultListStyle}"
+                             MaxHeight="420"
+                             PreviewMouseLeftButtonUp="SearchResultList_PreviewMouseLeftButtonUp"
+                             AutomationProperties.Name="搜索结果">
+                        <ListBox.GroupStyle>
+                            <GroupStyle>
+                                <GroupStyle.HeaderTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Orientation="Horizontal" Margin="4,8,0,4">
+                                            <TextBlock Text="{Binding Name}" Foreground="{DynamicResource ShellNavTitleBrush}"
+                                                       FontSize="{DynamicResource ShellAuxFontSize}" FontWeight="SemiBold"/>
+                                            <TextBlock Text="{Binding ItemCount, StringFormat={}{0} 项}"
+                                                       Foreground="{DynamicResource ShellMutedBrush}"
+                                                       FontSize="{DynamicResource ShellAuxFontSize}" Margin="6,0,0,0"/>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </GroupStyle.HeaderTemplate>
+                            </GroupStyle>
+                        </ListBox.GroupStyle>
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <StackPanel>
+                                    <TextBlock Text="{Binding Title}" Foreground="{DynamicResource ShellInkBrush}"
+                                               FontSize="{DynamicResource ShellBaseFontSize}" TextWrapping="Wrap"/>
+                                    <TextBlock Text="{Binding SubTitle}" Foreground="{DynamicResource ShellMutedBrush}"
+                                               FontSize="{DynamicResource ShellAuxFontSize}" TextWrapping="Wrap" Margin="0,3,0,0"/>
+                                </StackPanel>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                    <TextBlock x:Name="SearchEmptyText" Grid.Row="3"
+                               Text="未找到匹配的部件、参数或命令。"
+                               Foreground="{DynamicResource ShellMutedBrush}"
+                               FontSize="{DynamicResource ShellBaseFontSize}"
+                               TextWrapping="Wrap" Margin="4,18,4,18" Visibility="Collapsed"/>
+                    <DockPanel Grid.Row="4" Margin="0,10,0,0">
+                        <TextBlock DockPanel.Dock="Right" Text="↑↓ 选择 · Enter 执行 · Esc 关闭"
+                                   Foreground="{DynamicResource ShellMutedBrush}"
+                                   FontSize="{DynamicResource ShellAuxFontSize}"/>
+                    </DockPanel>
+                </Grid>
+            </Border>
+        </Border>
+    </Grid>
+</Window>

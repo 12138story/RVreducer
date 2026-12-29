@@ -1,0 +1,47 @@
+{
+  "Snapshot": "MASTA-UI-20261229",
+  "SourceCommit": "5748876c13a7c855e4643af9ff75935bd2590932",
+  "RemoteBaseCommit": "4240e3cddef0a93f1b7449fe325f2c7234cc2d21",
+  "PublishBranch": "ui/masta-workspace-20261229",
+  "SourceFileCount": 213,
+  "UnmodifiedSourceFiles": 211,
+  "PublicConfigChanges": [
+    "RVReducerDesignApp/Bearing/MainWindow.xaml.cs",
+    "RVReducerDesignApp/Services/BearingCatalog.cs"
+  ],
+  "Build": {
+    "Framework": "net8.0-windows",
+    "Architecture": "x64",
+    "Errors": 0,
+    "Warnings": 687,
+    "IncludesNugetCompatibilityWarning": true
+  },
+  "PublishedSourceWpfVerification": {
+    "Checks": 246,
+    "Failures": 0,
+    "UsesIsolatedStore": true
+  },
+  "ReferenceSourceRegression": {
+    "Checks": 65,
+    "Failures": 0,
+    "NativeStressSamplesUnchanged": true
+  },
+  "NativeBinaryIncluded": false,
+  "NativeVersionSha256": "815E19A4D0C16342D6826D9A37D71077059E60FCB5B100FA3B411F74C696E990",
+  "Excluded": [
+    "User project library",
+    "API secrets",
+    "Runtime database password",
+    "Native DLL/EXE/PDB",
+    "Build bin/obj",
+    "Agent logs",
+    ".ui-state",
+    ".ui-review"
+  ],
+  "NotValidated": [
+    "3D/VTK/CAD runtime",
+    "Clean installation on machine without dependencies",
+    "Full high-DPI/minimum-window/dark-theme matrix"
+  ],
+  "InheritedSourceWhitespacePreserved": true
+}

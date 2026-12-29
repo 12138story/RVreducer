@@ -1,0 +1,1303 @@
+{
+  "snapshot": "MASTA风格UI 2026-12-29 源码快照",
+  "sourceCommit": "5748876c13a7c855e4643af9ff75935bd2590932",
+  "sourceSubtrees": {
+    "RVReducerDesignApp": "beecb0944a121e504338bd3a28fcb65eacdfda64",
+    "RvCalc": "e0be4d474e6c3d38be7443342a1baecbb3fa9b00"
+  },
+  "exportedDirectories": [
+    "RVReducerDesignApp",
+    "RvCalc"
+  ],
+  "exportMethod": "git archive --format=tar HEAD RVReducerDesignApp RvCalc",
+  "fileCount": 213,
+  "releaseConfigModifiedCount": 2,
+  "allowedDifferenceFiles": [
+    "RVReducerDesignApp/Bearing/MainWindow.xaml.cs",
+    "RVReducerDesignApp/Services/BearingCatalog.cs"
+  ],
+  "configSanitization": {
+    "environmentVariable": "RV_BEARING_DB",
+    "description": "仅上述两个文件将含历史口令的 MySQL 连接串 fallback 替换为 string.Empty 并脱敏含口令注释；保留原环境变量读取方式，发布副本不内嵌数据库口令。"
+  },
+  "files": [
+    {
+      "path": "RvCalc/AngleUtil.cs",
+      "sourceSha256": "30dbb897e01178636b88e376a644d4d2499ae554710074c7ee5df92601447b3a",
+      "releaseSha256": "30dbb897e01178636b88e376a644d4d2499ae554710074c7ee5df92601447b3a",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RvCalc/CycloidGearInput.cs",
+      "sourceSha256": "4786619e560dea02aaded100c7d747058f9b74fc14f8b0c8e4b728756520b630",
+      "releaseSha256": "4786619e560dea02aaded100c7d747058f9b74fc14f8b0c8e4b728756520b630",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RvCalc/docs/自然语言驱动计算-设计流程与原理.md",
+      "sourceSha256": "d44d57fd3829bf69cd5d7f24f65f59f7232b2af2c32fb71053b027c8cb5110c0",
+      "releaseSha256": "d44d57fd3829bf69cd5d7f24f65f59f7232b2af2c32fb71053b027c8cb5110c0",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RvCalc/DynamicDllCaller.cs",
+      "sourceSha256": "2224230b2a9e467196913fb716e58e9188b7a49da1e9a8c54de7d448f292ad51",
+      "releaseSha256": "2224230b2a9e467196913fb716e58e9188b7a49da1e9a8c54de7d448f292ad51",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RvCalc/GearStrengthResultStatus.cs",
+      "sourceSha256": "8d56be3666a1b17ec998c1464dbf75418a0bcbff093ce33afdc8ae7f9d90e9d9",
+      "releaseSha256": "8d56be3666a1b17ec998c1464dbf75418a0bcbff093ce33afdc8ae7f9d90e9d9",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RvCalc/interface-registry.json",
+      "sourceSha256": "a7f1446ea4b3f17a545978d7cce56277ca22b80bbaf5aa4b5fc4160abc1d06a8",
+      "releaseSha256": "a7f1446ea4b3f17a545978d7cce56277ca22b80bbaf5aa4b5fc4160abc1d06a8",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RvCalc/InvGearInput.cs",
+      "sourceSha256": "c9c8344371ee6ef44e363127e10481189c3e730069b4bcd124ab9f3d4fd843e1",
+      "releaseSha256": "c9c8344371ee6ef44e363127e10481189c3e730069b4bcd124ab9f3d4fd843e1",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RvCalc/README.md",
+      "sourceSha256": "96be203a39aaa6dc5df1b4365772a977704f988193d50b913b2530ed0f28ca48",
+      "releaseSha256": "96be203a39aaa6dc5df1b4365772a977704f988193d50b913b2530ed0f28ca48",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RvCalc/RvCalc.csproj",
+      "sourceSha256": "e6a2f18f5d4745ecdd714ba85e50255c6bfa59294918cddf81f45b4156a56eef",
+      "releaseSha256": "e6a2f18f5d4745ecdd714ba85e50255c6bfa59294918cddf81f45b4156a56eef",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RvCalc/RvCalcRunner.cs",
+      "sourceSha256": "47c43c00ee0e64e4bb216a737988f71097131b803fc3c67007a2dc2216754219",
+      "releaseSha256": "47c43c00ee0e64e4bb216a737988f71097131b803fc3c67007a2dc2216754219",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RvCalc/RvInterfaceRegistry.cs",
+      "sourceSha256": "72676aeb91d34b9635f8311773b13b3cc3d3dd18d880723ca7277c41b3b94574",
+      "releaseSha256": "72676aeb91d34b9635f8311773b13b3cc3d3dd18d880723ca7277c41b3b94574",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RvCalc/templates/calGeometry.json",
+      "sourceSha256": "983eb4a489fcae76755aaeeeea9289f432b5259f6cb8b540d32f336cca0e2efb",
+      "releaseSha256": "983eb4a489fcae76755aaeeeea9289f432b5259f6cb8b540d32f336cca0e2efb",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RvCalc/templates/cycloid.json",
+      "sourceSha256": "f3a1b46781609d718e1fd5fc72522fbdb1a0bfd553a423af4c9d3292e7cc2629",
+      "releaseSha256": "f3a1b46781609d718e1fd5fc72522fbdb1a0bfd553a423af4c9d3292e7cc2629",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RvCalc/templates/invGearStress2.json",
+      "sourceSha256": "a14d325a55fbbe47bd56e2b7563c9ab6dc50671d9c401cc7aa53e00fae6a56f4",
+      "releaseSha256": "a14d325a55fbbe47bd56e2b7563c9ab6dc50671d9c401cc7aa53e00fae6a56f4",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RvCalc/templates/wholeMachine-snapshot.json",
+      "sourceSha256": "c17c6acadd05524b417a54ad8df812081a681ddef193364c9994a9f0c836704f",
+      "releaseSha256": "c17c6acadd05524b417a54ad8df812081a681ddef193364c9994a9f0c836704f",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RVReducerDesignApp/修改记录.txt",
+      "sourceSha256": "c50b0ebeb226e62fc33a1df6400f8d5b52e800bd1379fae7e8c7538b6f12308c",
+      "releaseSha256": "c50b0ebeb226e62fc33a1df6400f8d5b52e800bd1379fae7e8c7538b6f12308c",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RVReducerDesignApp/App.xaml",
+      "sourceSha256": "eb0ea1636615e6328a90478e89a41fe61e3cb6896db247956a00d433e2883957",
+      "releaseSha256": "eb0ea1636615e6328a90478e89a41fe61e3cb6896db247956a00d433e2883957",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RVReducerDesignApp/App.xaml.cs",
+      "sourceSha256": "996c1533f72eefd47c4639ba4289fa6374738953b0a60f69dd40b5744d3dea84",
+      "releaseSha256": "996c1533f72eefd47c4639ba4289fa6374738953b0a60f69dd40b5744d3dea84",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RVReducerDesignApp/AssemblyInfo.cs",
+      "sourceSha256": "1d31ed3c7e4aaf76fabb82e330208385cb70685e9b7c577764493a4d169bca61",
+      "releaseSha256": "1d31ed3c7e4aaf76fabb82e330208385cb70685e9b7c577764493a4d169bca61",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RVReducerDesignApp/AutomaticShaftPage.xaml",
+      "sourceSha256": "d67284d266f8607a9f44c22908c2b4b61ce5aa789ffe5b78417c8111552f73d8",
+      "releaseSha256": "d67284d266f8607a9f44c22908c2b4b61ce5aa789ffe5b78417c8111552f73d8",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RVReducerDesignApp/AutomaticShaftPage.xaml.cs",
+      "sourceSha256": "ab2a2ac161517eca7492d629cc3727eb4354c35f8ca35a1b7f2342750ac907c6",
+      "releaseSha256": "ab2a2ac161517eca7492d629cc3727eb4354c35f8ca35a1b7f2342750ac907c6",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RVReducerDesignApp/Bearing/Add_New.xaml",
+      "sourceSha256": "e58dcce58ad1cd1fa7566bbbd5648b4077d98f296978cb987406dc28eaefed8f",
+      "releaseSha256": "e58dcce58ad1cd1fa7566bbbd5648b4077d98f296978cb987406dc28eaefed8f",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RVReducerDesignApp/Bearing/Add_New.xaml.cs",
+      "sourceSha256": "efa1402e270b6e564f4733c39a7743f7fd484fd31b99523eae54d375aadcc9a4",
+      "releaseSha256": "efa1402e270b6e564f4733c39a7743f7fd484fd31b99523eae54d375aadcc9a4",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RVReducerDesignApp/Bearing/BearingRatingUnits.cs",
+      "sourceSha256": "17592cfe3cbed05f5aaec4b7e710ef4694b833deaa92bd2abf4492f613d74b80",
+      "releaseSha256": "17592cfe3cbed05f5aaec4b7e710ef4694b833deaa92bd2abf4492f613d74b80",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RVReducerDesignApp/Bearing/BearingSelectionContract.cs",
+      "sourceSha256": "9f9704283046ddece6874d129c982adc0edbe1246a369229207b3edfefb969a9",
+      "releaseSha256": "9f9704283046ddece6874d129c982adc0edbe1246a369229207b3edfefb969a9",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RVReducerDesignApp/Bearing/CustomBearingDataContract.cs",
+      "sourceSha256": "2626483a04087e9bf979da291fe2463194e91b571b7cc3ba62fd431148e4918a",
+      "releaseSha256": "2626483a04087e9bf979da291fe2463194e91b571b7cc3ba62fd431148e4918a",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RVReducerDesignApp/Bearing/CustomBearingEditWindow.xaml",
+      "sourceSha256": "c149541ae66bcf9497891da4a48993b6209657a7119d50411df1264f04622166",
+      "releaseSha256": "c149541ae66bcf9497891da4a48993b6209657a7119d50411df1264f04622166",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RVReducerDesignApp/Bearing/CustomBearingEditWindow.xaml.cs",
+      "sourceSha256": "de1f5c8f783d09570f92dc5ebcea1c7524400465e6e20893149fdbaa22beab0e",
+      "releaseSha256": "de1f5c8f783d09570f92dc5ebcea1c7524400465e6e20893149fdbaa22beab0e",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RVReducerDesignApp/Bearing/DatabaseHelper.cs",
+      "sourceSha256": "d75f8784ab676cb929089a52419f83335a620e496c63e3ba2d86f1de0f4281b6",
+      "releaseSha256": "d75f8784ab676cb929089a52419f83335a620e496c63e3ba2d86f1de0f4281b6",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RVReducerDesignApp/Bearing/MainWindow.xaml",
+      "sourceSha256": "11c34d524c927129083c42383b6ce93e240ecaf47ca1df6192c24305e63a9e68",
+      "releaseSha256": "11c34d524c927129083c42383b6ce93e240ecaf47ca1df6192c24305e63a9e68",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RVReducerDesignApp/Bearing/MainWindow.xaml.cs",
+      "sourceSha256": "71baede2cddfb1a7438d5c90cdc6d644dd51e8d2807c7380edc2f14b0522407b",
+      "releaseSha256": "a1309d110e530f1d2c23c89e186410a0bb4175ba00740c66c98c7b2713f75c47",
+      "releaseConfigModified": true
+    },
+    {
+      "path": "RVReducerDesignApp/CTANBasicDataStruct.cs",
+      "sourceSha256": "762191e2f8686dd1fa325f318cb602e714b9cdc8cc10a50302edd8f7c9072276",
+      "releaseSha256": "762191e2f8686dd1fa325f318cb602e714b9cdc8cc10a50302edd8f7c9072276",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RVReducerDesignApp/CTANBasicFunction.cs",
+      "sourceSha256": "85f05b2283eab69f1dfc9f06d0fee3aca05144e086191c69ea0f547af63ff36e",
+      "releaseSha256": "85f05b2283eab69f1dfc9f06d0fee3aca05144e086191c69ea0f547af63ff36e",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RVReducerDesignApp/CTANBearing.cs",
+      "sourceSha256": "4bc637c9c1e2dd67b14044db11d4f8c223c2ab0f89b9edf0a381e8ea388b9ea7",
+      "releaseSha256": "4bc637c9c1e2dd67b14044db11d4f8c223c2ab0f89b9edf0a381e8ea388b9ea7",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RVReducerDesignApp/CTANControl.cs",
+      "sourceSha256": "7d80baee05d2bc7325c16c55296b4d6028d1896c16014422779b6847f213e5bf",
+      "releaseSha256": "7d80baee05d2bc7325c16c55296b4d6028d1896c16014422779b6847f213e5bf",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RVReducerDesignApp/CTANCrankShaft.cs",
+      "sourceSha256": "967cbb0306df2f8f35ec24abe37720e3cca914695cdd0ef605f884308982475a",
+      "releaseSha256": "967cbb0306df2f8f35ec24abe37720e3cca914695cdd0ef605f884308982475a",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RVReducerDesignApp/CTANCycloidGearPair.cs",
+      "sourceSha256": "e5d7a002795c3e19ab09f658ec8549aa29a82d1e91a8af91ac24c2ee93a8bc07",
+      "releaseSha256": "e5d7a002795c3e19ab09f658ec8549aa29a82d1e91a8af91ac24c2ee93a8bc07",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RVReducerDesignApp/CTANGirderPage.xaml",
+      "sourceSha256": "157c26f7269e5208812acf15c3a3cc0fee1007bf8a639e204362d32fb073f5df",
+      "releaseSha256": "157c26f7269e5208812acf15c3a3cc0fee1007bf8a639e204362d32fb073f5df",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RVReducerDesignApp/CTANGirderPage.xaml.cs",
+      "sourceSha256": "9502179b340fe88c5e8dfc336511dc7aeddca36a97f6e7de5ea290cca1665525",
+      "releaseSha256": "9502179b340fe88c5e8dfc336511dc7aeddca36a97f6e7de5ea290cca1665525",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RVReducerDesignApp/CTANInvGearPair.cs",
+      "sourceSha256": "7f90e9a656c3b21f827c68ca62a20af94ce9341f0b2186f38f7b8137d94d4908",
+      "releaseSha256": "7f90e9a656c3b21f827c68ca62a20af94ce9341f0b2186f38f7b8137d94d4908",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RVReducerDesignApp/CTANMainBearing.cs",
+      "sourceSha256": "4da0e9c81d51f57d5d0e3628edd03758f233c38c09d5e291176155e5133d766f",
+      "releaseSha256": "4da0e9c81d51f57d5d0e3628edd03758f233c38c09d5e291176155e5133d766f",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RVReducerDesignApp/CTANMainBearing.Design.cs",
+      "sourceSha256": "3b7d7ff77ce3b2f47ee9c9acf06dea730dff0020cab3ee0c9711de5704a836f9",
+      "releaseSha256": "3b7d7ff77ce3b2f47ee9c9acf06dea730dff0020cab3ee0c9711de5704a836f9",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RVReducerDesignApp/CTANMainBearing.Roles.cs",
+      "sourceSha256": "2cc6538268e4a829c135fc1e35facbeb7039e2eff67eb3ae7703bc3091ff81e6",
+      "releaseSha256": "2cc6538268e4a829c135fc1e35facbeb7039e2eff67eb3ae7703bc3091ff81e6",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RVReducerDesignApp/CTANPageLayout.cs",
+      "sourceSha256": "3fc2ee715b331275ab7d6436e102e89cdf07d4420e67c3bc26ec869ffa6f4dea",
+      "releaseSha256": "3fc2ee715b331275ab7d6436e102e89cdf07d4420e67c3bc26ec869ffa6f4dea",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RVReducerDesignApp/CTANRVSet.cs",
+      "sourceSha256": "5776f34584e553656326385c63fdb76b34ed66d54e81246bdf9a45d8a8cfb209",
+      "releaseSha256": "5776f34584e553656326385c63fdb76b34ed66d54e81246bdf9a45d8a8cfb209",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RVReducerDesignApp/MainBearingIsolatedNative.cs",
+      "sourceSha256": "401679c797c1a610b845a22451094033bec2bd5408af6bfc3eddff824a2795b6",
+      "releaseSha256": "401679c797c1a610b845a22451094033bec2bd5408af6bfc3eddff824a2795b6",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RVReducerDesignApp/MainWindow.CompactWorkspace.cs",
+      "sourceSha256": "780d32c5d973dd2cbc43c5a6baffb1d1ac12d2593e20fd7c74705a331988a429",
+      "releaseSha256": "780d32c5d973dd2cbc43c5a6baffb1d1ac12d2593e20fd7c74705a331988a429",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RVReducerDesignApp/MainWindow.EngineeringWorkspace.cs",
+      "sourceSha256": "db0d466a612c4a56e582ed015107d0132b397cd7a1eca7d6b06ac6f63130a077",
+      "releaseSha256": "db0d466a612c4a56e582ed015107d0132b397cd7a1eca7d6b06ac6f63130a077",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RVReducerDesignApp/MainWindow.MainBearing.cs",
+      "sourceSha256": "d87c7c157abd32a2ad977c360b31cbd44570d9fd699cdf3f4a5d60655ee45044",
+      "releaseSha256": "d87c7c157abd32a2ad977c360b31cbd44570d9fd699cdf3f4a5d60655ee45044",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RVReducerDesignApp/MainWindow.ManualChecks.cs",
+      "sourceSha256": "9752015114c0903a63ebefec8015e55a52ef24e885f96bb03f851a9187d88cc5",
+      "releaseSha256": "9752015114c0903a63ebefec8015e55a52ef24e885f96bb03f851a9187d88cc5",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RVReducerDesignApp/MainWindow.ManualDesign.cs",
+      "sourceSha256": "e05aba8f313d6ba0869a951cf4f80df74f168d38e472eb1ee13e136d3c83a15b",
+      "releaseSha256": "e05aba8f313d6ba0869a951cf4f80df74f168d38e472eb1ee13e136d3c83a15b",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RVReducerDesignApp/MainWindow.ManualParts.cs",
+      "sourceSha256": "3ba5d65dd79dd004ca39bc0cee026964d55879f2e6cf07aac43d1f9d0d5fc1df",
+      "releaseSha256": "3ba5d65dd79dd004ca39bc0cee026964d55879f2e6cf07aac43d1f9d0d5fc1df",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RVReducerDesignApp/MainWindow.ManualSelection.cs",
+      "sourceSha256": "c15174458a97773f784218b3c128ebec7ed122807c2d83de8ccfbbe1caa49922",
+      "releaseSha256": "c15174458a97773f784218b3c128ebec7ed122807c2d83de8ccfbbe1caa49922",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RVReducerDesignApp/MainWindow.ManualWheelFields.cs",
+      "sourceSha256": "ab174cdb97193934beb479cd2300ebab37bffaf81e325f5de26d01c9142eb693",
+      "releaseSha256": "ab174cdb97193934beb479cd2300ebab37bffaf81e325f5de26d01c9142eb693",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RVReducerDesignApp/MainWindow.ModelHierarchy.cs",
+      "sourceSha256": "07cbf2fbba2ca77dcbaf4e171e655297ccfe7abd8f83ae37fe7c4cc7ebace4e4",
+      "releaseSha256": "07cbf2fbba2ca77dcbaf4e171e655297ccfe7abd8f83ae37fe7c4cc7ebace4e4",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RVReducerDesignApp/MainWindow.NavigationExpansion.cs",
+      "sourceSha256": "7d29c10434425db0215130415210059c4a8335b778a688f03659ec40e37e1a8b",
+      "releaseSha256": "7d29c10434425db0215130415210059c4a8335b778a688f03659ec40e37e1a8b",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RVReducerDesignApp/MainWindow.ParameterComparison.cs",
+      "sourceSha256": "d6248dae9cb1f1d42231c3b7ee5e7c4ee1c24d74a8fda67e9810d30aa6757bcc",
+      "releaseSha256": "d6248dae9cb1f1d42231c3b7ee5e7c4ee1c24d74a8fda67e9810d30aa6757bcc",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RVReducerDesignApp/MainWindow.Projects.cs",
+      "sourceSha256": "b3969b650360d13843946b32787e03613511a7e07f94aa6efe41f425180cd64c",
+      "releaseSha256": "b3969b650360d13843946b32787e03613511a7e07f94aa6efe41f425180cd64c",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RVReducerDesignApp/MainWindow.ShaftCalculation.cs",
+      "sourceSha256": "cde4341d66d7f111dfd44c1000bfc3e3ee3f2aa252b3c1355988ba1c3dd507e2",
+      "releaseSha256": "cde4341d66d7f111dfd44c1000bfc3e3ee3f2aa252b3c1355988ba1c3dd507e2",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RVReducerDesignApp/MainWindow.ShaftDesignModes.cs",
+      "sourceSha256": "14718d998755c12b2e80e1f88dccec71df57e0dec2585607e8116cb268181336",
+      "releaseSha256": "14718d998755c12b2e80e1f88dccec71df57e0dec2585607e8116cb268181336",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RVReducerDesignApp/MainWindow.ShaftDesignWorkflow.cs",
+      "sourceSha256": "c3b1e830684f8eface435047bbfb1f40e4fa70a02e18d30e5a411ecf78bece1e",
+      "releaseSha256": "c3b1e830684f8eface435047bbfb1f40e4fa70a02e18d30e5a411ecf78bece1e",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RVReducerDesignApp/MainWindow.ShaftPartPresentation.cs",
+      "sourceSha256": "3dddd57548df8c3ed4bafec1eb0fd3d58e9265ad8f09338d7482ff9ffc9acd55",
+      "releaseSha256": "3dddd57548df8c3ed4bafec1eb0fd3d58e9265ad8f09338d7482ff9ffc9acd55",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RVReducerDesignApp/MainWindow.ShaftSupportPicker.cs",
+      "sourceSha256": "bd577150ce3d886c3e6bd06c7bf855f56b16bbfdbbb195cee1573306d8cbe454",
+      "releaseSha256": "bd577150ce3d886c3e6bd06c7bf855f56b16bbfdbbb195cee1573306d8cbe454",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RVReducerDesignApp/MainWindow.ShaftSupportUi.cs",
+      "sourceSha256": "cee661285c47052c90c5bb0176a2fa8d0af2e2b3e55ac565be0994cbcf487317",
+      "releaseSha256": "cee661285c47052c90c5bb0176a2fa8d0af2e2b3e55ac565be0994cbcf487317",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RVReducerDesignApp/MainWindow.ShaftWorkspace.cs",
+      "sourceSha256": "10a51835460cdf31651b6de0c9ee1cfbb3d5517142ff8ec210e1b83c559a03cc",
+      "releaseSha256": "10a51835460cdf31651b6de0c9ee1cfbb3d5517142ff8ec210e1b83c559a03cc",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RVReducerDesignApp/MainWindow.xaml",
+      "sourceSha256": "b718d0bf078d8d4396edbf53eccec4aac0d9a1ab8ea694e0ee5ea8f555b02bc4",
+      "releaseSha256": "b718d0bf078d8d4396edbf53eccec4aac0d9a1ab8ea694e0ee5ea8f555b02bc4",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RVReducerDesignApp/MainWindow.xaml.cs",
+      "sourceSha256": "99d6d0f01040bd59031fb0fc1ee2aece0635d336bf6090f299eb19a7c0db32ea",
+      "releaseSha256": "99d6d0f01040bd59031fb0fc1ee2aece0635d336bf6090f299eb19a7c0db32ea",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RVReducerDesignApp/Properties/001.json",
+      "sourceSha256": "372cbe2e68e933aef4583433538632746ef2b274c0179700e618fade2520a587",
+      "releaseSha256": "372cbe2e68e933aef4583433538632746ef2b274c0179700e618fade2520a587",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RVReducerDesignApp/Properties/002.json",
+      "sourceSha256": "fcc88d57066dc8e39f19d8ff040a6fd769099b7838a43fb17b721198ae18df1b",
+      "releaseSha256": "fcc88d57066dc8e39f19d8ff040a6fd769099b7838a43fb17b721198ae18df1b",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RVReducerDesignApp/Properties/003.json",
+      "sourceSha256": "2b2384b6c9e5d7bd3a3379b846bfbee526eeb6ac2ffbf9685d03ee7955550b53",
+      "releaseSha256": "2b2384b6c9e5d7bd3a3379b846bfbee526eeb6ac2ffbf9685d03ee7955550b53",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RVReducerDesignApp/Properties/1.22.json",
+      "sourceSha256": "04b91982d87556c5917dfab2e708baed6515ece9ee4a5f5577d27f1ddcf1eb7c",
+      "releaseSha256": "04b91982d87556c5917dfab2e708baed6515ece9ee4a5f5577d27f1ddcf1eb7c",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RVReducerDesignApp/Properties/1.23.json",
+      "sourceSha256": "311e1ea83abaa3402b6032c270ead0d1b37a973b4ceb88c62b627930b3d04f9e",
+      "releaseSha256": "311e1ea83abaa3402b6032c270ead0d1b37a973b4ceb88c62b627930b3d04f9e",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RVReducerDesignApp/Properties/12.24.json",
+      "sourceSha256": "2cc5b0104b4a4fadec3db1e1642c836e6ddea3fd0dae4710cc931d19a3b49e5a",
+      "releaseSha256": "2cc5b0104b4a4fadec3db1e1642c836e6ddea3fd0dae4710cc931d19a3b49e5a",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RVReducerDesignApp/Properties/12.25.json",
+      "sourceSha256": "00a16fc03ee09f1ba3b9506c4b2034e8075925bfaba5d2e7bdcb0a0bb56fec8a",
+      "releaseSha256": "00a16fc03ee09f1ba3b9506c4b2034e8075925bfaba5d2e7bdcb0a0bb56fec8a",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RVReducerDesignApp/Properties/3.20Assembly.json",
+      "sourceSha256": "f8dfb82d4306854073f63da80d4b858b3ca151bfe1ead9d75e6ce81df42d3ba4",
+      "releaseSha256": "f8dfb82d4306854073f63da80d4b858b3ca151bfe1ead9d75e6ce81df42d3ba4",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RVReducerDesignApp/Properties/3.20ShaftData.json",
+      "sourceSha256": "ab09d631aebf7c2d1c872bad16ab0883cb03ba0608c1d04494033758e968d1b0",
+      "releaseSha256": "ab09d631aebf7c2d1c872bad16ab0883cb03ba0608c1d04494033758e968d1b0",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RVReducerDesignApp/Properties/3.21ShaftData.json",
+      "sourceSha256": "f93129e642dd989515a35822a13e4e2ff2cc40b2d5fe4944c71a250fe0d19b5e",
+      "releaseSha256": "f93129e642dd989515a35822a13e4e2ff2cc40b2d5fe4944c71a250fe0d19b5e",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RVReducerDesignApp/Properties/324.json",
+      "sourceSha256": "c7fb836b3cd467006692541b665bfbfc431cc8d886c1c97e091725bb8fdfee6a",
+      "releaseSha256": "c7fb836b3cd467006692541b665bfbfc431cc8d886c1c97e091725bb8fdfee6a",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RVReducerDesignApp/Properties/5.json",
+      "sourceSha256": "a5e68cd653003bd77584eacc4aab11f18e2cd2164d210e724855481c5980c2a3",
+      "releaseSha256": "a5e68cd653003bd77584eacc4aab11f18e2cd2164d210e724855481c5980c2a3",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RVReducerDesignApp/Properties/launchSettings.json",
+      "sourceSha256": "6e729ef9643169b398d9e27c22c1ae8dec88df6b6ed01ed175618838147c460d",
+      "releaseSha256": "6e729ef9643169b398d9e27c22c1ae8dec88df6b6ed01ed175618838147c460d",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RVReducerDesignApp/Properties/ShaftData.json",
+      "sourceSha256": "b16c8c02a3abb923d04b2e6a550df61ecc30f984b4bc6149d486faceba6a184c",
+      "releaseSha256": "b16c8c02a3abb923d04b2e6a550df61ecc30f984b4bc6149d486faceba6a184c",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RVReducerDesignApp/Properties/ShaftData.pdf",
+      "sourceSha256": "db441bad049f82cbc53ee023fb13d00873f01174b8b538a757ce30e5d661555e",
+      "releaseSha256": "db441bad049f82cbc53ee023fb13d00873f01174b8b538a757ce30e5d661555e",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RVReducerDesignApp/Properties/ShaftData1.json",
+      "sourceSha256": "09e19beca356409cb55c3c3fe05fdd653f10f364ac0361802183ce49bc424efd",
+      "releaseSha256": "09e19beca356409cb55c3c3fe05fdd653f10f364ac0361802183ce49bc424efd",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RVReducerDesignApp/Properties/ShaftData111.json",
+      "sourceSha256": "2cc0582f4523571c94cf06861fe264c1be73073b55ad218c286ab4fa68464294",
+      "releaseSha256": "2cc0582f4523571c94cf06861fe264c1be73073b55ad218c286ab4fa68464294",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RVReducerDesignApp/Properties/ShaftData12-20.json",
+      "sourceSha256": "edbae8ba9cf186a56d7deb877c183f2a8174e81a77f68e4163a45bddd09ebc65",
+      "releaseSha256": "edbae8ba9cf186a56d7deb877c183f2a8174e81a77f68e4163a45bddd09ebc65",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RVReducerDesignApp/Properties/ShaftData2.json",
+      "sourceSha256": "09e19beca356409cb55c3c3fe05fdd653f10f364ac0361802183ce49bc424efd",
+      "releaseSha256": "09e19beca356409cb55c3c3fe05fdd653f10f364ac0361802183ce49bc424efd",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RVReducerDesignApp/Properties/ShaftData321.json",
+      "sourceSha256": "9b749d253f49a73fcdba707742e2c90dd34aa22bb89dbf3d06c0819155d5b0a4",
+      "releaseSha256": "9b749d253f49a73fcdba707742e2c90dd34aa22bb89dbf3d06c0819155d5b0a4",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RVReducerDesignApp/Properties/ShaftData5.json",
+      "sourceSha256": "09e19beca356409cb55c3c3fe05fdd653f10f364ac0361802183ce49bc424efd",
+      "releaseSha256": "09e19beca356409cb55c3c3fe05fdd653f10f364ac0361802183ce49bc424efd",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RVReducerDesignApp/Resource/Figure/Bearing/AngularContactBallBearing.png",
+      "sourceSha256": "386dc7b52afd1fc5a3b3c087b669e37a0fa1a85722fab9f9d23ae8dce5ddc8d3",
+      "releaseSha256": "386dc7b52afd1fc5a3b3c087b669e37a0fa1a85722fab9f9d23ae8dce5ddc8d3",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RVReducerDesignApp/Resource/Figure/Bearing/DeepGrooveBallBearing.png",
+      "sourceSha256": "0baa0b494bcfa94fef1ea331f4349aa7d6b70ce0239deedf6329dc221e9160b8",
+      "releaseSha256": "0baa0b494bcfa94fef1ea331f4349aa7d6b70ce0239deedf6329dc221e9160b8",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RVReducerDesignApp/Resource/Figure/Bearing/DeepGrooveBallBearing0.png",
+      "sourceSha256": "343dd81abae97f9e64702d7bf26f0106ae5d8960ef9a3ddbbba04e7491b880b8",
+      "releaseSha256": "343dd81abae97f9e64702d7bf26f0106ae5d8960ef9a3ddbbba04e7491b880b8",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RVReducerDesignApp/Resource/Figure/Bearing/NeedleBearing.png",
+      "sourceSha256": "b47df613ee0fee9b7b5797711cdc6db24e724f558a7e4dd881fcf4f0bd7b20cc",
+      "releaseSha256": "b47df613ee0fee9b7b5797711cdc6db24e724f558a7e4dd881fcf4f0bd7b20cc",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RVReducerDesignApp/Resource/Figure/Bearing/NeedleBearing0.png",
+      "sourceSha256": "4c69952579c6d2eb80f5d0510dfabb042add1d48fccd653046af56262d7326f6",
+      "releaseSha256": "4c69952579c6d2eb80f5d0510dfabb042add1d48fccd653046af56262d7326f6",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RVReducerDesignApp/Resource/Figure/Bearing/TaperedRollerBearing.png",
+      "sourceSha256": "f798008c2db3c9347205131e3c36f3f4c91628763c150533be4cef77494f3b17",
+      "releaseSha256": "f798008c2db3c9347205131e3c36f3f4c91628763c150533be4cef77494f3b17",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RVReducerDesignApp/Resource/Figure/Bearing/TaperedRollerBearing0.png",
+      "sourceSha256": "820656f5560aa4d5ab216a5ac118967d349dfd04d890910cadf3cb3445963231",
+      "releaseSha256": "820656f5560aa4d5ab216a5ac118967d349dfd04d890910cadf3cb3445963231",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RVReducerDesignApp/Resource/Figure/Gear/CycloidalWheel.png",
+      "sourceSha256": "45048fc329b27942c54cd74237a212ab7624224299dcf196aa354b9af9992848",
+      "releaseSha256": "45048fc329b27942c54cd74237a212ab7624224299dcf196aa354b9af9992848",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RVReducerDesignApp/Resource/Figure/Gear/InvoluteGear.png",
+      "sourceSha256": "234658e1881d9b0e8bccaf2411bba7057ca2c923fee8b3e77b6ca3b6c8e560da",
+      "releaseSha256": "234658e1881d9b0e8bccaf2411bba7057ca2c923fee8b3e77b6ca3b6c8e560da",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RVReducerDesignApp/Resource/Figure/Gear/Pinwheel.png",
+      "sourceSha256": "9b4365ee0623783d95487d0d379cf91256eca1e296302aae192e45979a5bf4f4",
+      "releaseSha256": "9b4365ee0623783d95487d0d379cf91256eca1e296302aae192e45979a5bf4f4",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RVReducerDesignApp/Resource/Figure/Shaft/1.png",
+      "sourceSha256": "b351b7610afa12713b4985d72494282ef3eb7be8a20df3ad44654d5cd38d45c8",
+      "releaseSha256": "b351b7610afa12713b4985d72494282ef3eb7be8a20df3ad44654d5cd38d45c8",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RVReducerDesignApp/Resource/Figure/Shaft/2.png",
+      "sourceSha256": "7d4a6361ff09a0895436c10c3332306d3e59cea7cfe935378fa187f08f603f80",
+      "releaseSha256": "7d4a6361ff09a0895436c10c3332306d3e59cea7cfe935378fa187f08f603f80",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RVReducerDesignApp/Resource/Figure/Shaft/centerLine.png",
+      "sourceSha256": "cab71f08ef8efd6ab1f844d418af81f9ce4b688159b003659f20af32c6b12ab0",
+      "releaseSha256": "cab71f08ef8efd6ab1f844d418af81f9ce4b688159b003659f20af32c6b12ab0",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RVReducerDesignApp/Resource/Icons/icon-contact-sheet.png",
+      "sourceSha256": "3948664c9ecb0b6225b7dbc3d479d375bf480b2ca1996de84691cb939f252e55",
+      "releaseSha256": "3948664c9ecb0b6225b7dbc3d479d375bf480b2ca1996de84691cb939f252e55",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RVReducerDesignApp/Resource/Icons/LICENSE-lucide.txt",
+      "sourceSha256": "6fc5b7332939dd5c61af3a5f97450f7bc05d4a396dd0bc21ac341716b3b05096",
+      "releaseSha256": "6fc5b7332939dd5c61af3a5f97450f7bc05d4a396dd0bc21ac341716b3b05096",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RVReducerDesignApp/Resource/Icons/lucide/box.svg",
+      "sourceSha256": "1e67b049183ed6354f41517988d262ddff53533808f9cbf8923d81f9a5cf7896",
+      "releaseSha256": "1e67b049183ed6354f41517988d262ddff53533808f9cbf8923d81f9a5cf7896",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RVReducerDesignApp/Resource/Icons/lucide/circle-arrow-right.svg",
+      "sourceSha256": "6501d51d18f8dd70c0c17357c1552634df0bfeb5a3bcd791e9238faa9fc45959",
+      "releaseSha256": "6501d51d18f8dd70c0c17357c1552634df0bfeb5a3bcd791e9238faa9fc45959",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RVReducerDesignApp/Resource/Icons/lucide/circle-question-mark.svg",
+      "sourceSha256": "e3a7750851e4d7a58464c59df61cc13da6ce560afcab0496461a190926a6885b",
+      "releaseSha256": "e3a7750851e4d7a58464c59df61cc13da6ce560afcab0496461a190926a6885b",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RVReducerDesignApp/Resource/Icons/lucide/database.svg",
+      "sourceSha256": "39c8ae80efa47ba9f9acf642a1c1b676f5dda50c736ff01efcf530e491672e38",
+      "releaseSha256": "39c8ae80efa47ba9f9acf642a1c1b676f5dda50c736ff01efcf530e491672e38",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RVReducerDesignApp/Resource/Icons/lucide/file-text.svg",
+      "sourceSha256": "b0e47486380ffca86daba9d7ddb6d4113e21a0c42930e140cedd6a703515dc02",
+      "releaseSha256": "b0e47486380ffca86daba9d7ddb6d4113e21a0c42930e140cedd6a703515dc02",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RVReducerDesignApp/Resource/Icons/lucide/folder-open.svg",
+      "sourceSha256": "5bf197d963fcc382548e42564462ade47cdc0979257edd2ca2fc654621b0aecf",
+      "releaseSha256": "5bf197d963fcc382548e42564462ade47cdc0979257edd2ca2fc654621b0aecf",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RVReducerDesignApp/Resource/Icons/lucide/layers.svg",
+      "sourceSha256": "530be033e8ef374d3fecaf034c657a6687698506fe55b995da706b36cd74b197",
+      "releaseSha256": "530be033e8ef374d3fecaf034c657a6687698506fe55b995da706b36cd74b197",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RVReducerDesignApp/Resource/Icons/lucide/log-out.svg",
+      "sourceSha256": "bd31796490de99e4645d3f8a3d375bbd40f73cec0ac800329ed93a2ab18b06fc",
+      "releaseSha256": "bd31796490de99e4645d3f8a3d375bbd40f73cec0ac800329ed93a2ab18b06fc",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RVReducerDesignApp/Resource/Icons/lucide/message-square-text.svg",
+      "sourceSha256": "4adcfe9dc088e6d759f953efe49eb402089790253d092e59e59f96155d772090",
+      "releaseSha256": "4adcfe9dc088e6d759f953efe49eb402089790253d092e59e59f96155d772090",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RVReducerDesignApp/Resource/Icons/lucide/save.svg",
+      "sourceSha256": "929d465e19c9dcebb4b3510693c678513246162c2079819bd90c18c1bf8d99f6",
+      "releaseSha256": "929d465e19c9dcebb4b3510693c678513246162c2079819bd90c18c1bf8d99f6",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RVReducerDesignApp/Resource/Icons/lucide/search.svg",
+      "sourceSha256": "f1d736cf57b12b7784ac894db511028c451e0ce5bc40420e77ba995829cd3900",
+      "releaseSha256": "f1d736cf57b12b7784ac894db511028c451e0ce5bc40420e77ba995829cd3900",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RVReducerDesignApp/Resource/Icons/lucide/settings-2.svg",
+      "sourceSha256": "61105d342d20b49c222d263801ea7c1e3e8bb9d16003213118737a0e45126c15",
+      "releaseSha256": "61105d342d20b49c222d263801ea7c1e3e8bb9d16003213118737a0e45126c15",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RVReducerDesignApp/Resource/Icons/lucide/sliders-horizontal.svg",
+      "sourceSha256": "08144d508d83f38b43cb00885fcd4bc54482b99684028e48b2162227dc1491e3",
+      "releaseSha256": "08144d508d83f38b43cb00885fcd4bc54482b99684028e48b2162227dc1491e3",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RVReducerDesignApp/Resource/Icons/manifest.json",
+      "sourceSha256": "b450a29da07e291a8a8553a5946621a45cdf954bcb06c525d633b6401b8f6378",
+      "releaseSha256": "b450a29da07e291a8a8553a5946621a45cdf954bcb06c525d633b6401b8f6378",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RVReducerDesignApp/Resource/Icons/SOURCES.md",
+      "sourceSha256": "42e0bfb2b227f78f15af0619dc8f691268391e198bd97a346fecc1048bb1ddd1",
+      "releaseSha256": "42e0bfb2b227f78f15af0619dc8f691268391e198bd97a346fecc1048bb1ddd1",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RVReducerDesignApp/Resource/Icons/tools/icon-gen.ps1",
+      "sourceSha256": "5782af3468b8b3bfb48a52c8ceeecdeabbd8a4af1a07015a7e634a263f8f320c",
+      "releaseSha256": "5782af3468b8b3bfb48a52c8ceeecdeabbd8a4af1a07015a7e634a263f8f320c",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RVReducerDesignApp/Resource/Icons/tools/README.md",
+      "sourceSha256": "5b3710a87c47d0fc5952ed928c51bc83485f5360736c4b3855f3ab04ed40fbfc",
+      "releaseSha256": "5b3710a87c47d0fc5952ed928c51bc83485f5360736c4b3855f3ab04ed40fbfc",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RVReducerDesignApp/RVReducerDesignApp.csproj",
+      "sourceSha256": "5165aba20b1f852c3e6f789850532edff73bc0a98b52e7a51c17b9e6cee609e2",
+      "releaseSha256": "5165aba20b1f852c3e6f789850532edff73bc0a98b52e7a51c17b9e6cee609e2",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RVReducerDesignApp/Services/Agent/AgentCalcTools.cs",
+      "sourceSha256": "63ba2985b7f63bc934918b9d82a1550b9f0d2350015355c9d5a014df91506a3f",
+      "releaseSha256": "63ba2985b7f63bc934918b9d82a1550b9f0d2350015355c9d5a014df91506a3f",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RVReducerDesignApp/Services/Agent/AgentCliConsole.cs",
+      "sourceSha256": "cf3ef26c7217109d76f343158b8f10b11792380275887bc964a151901a34c393",
+      "releaseSha256": "cf3ef26c7217109d76f343158b8f10b11792380275887bc964a151901a34c393",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RVReducerDesignApp/Services/Agent/AgentMachineTools.cs",
+      "sourceSha256": "8099392bc25dd88a81a40cd6928088b2819c434cf7b25ab9968eb8fec49b3c0d",
+      "releaseSha256": "8099392bc25dd88a81a40cd6928088b2819c434cf7b25ab9968eb8fec49b3c0d",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RVReducerDesignApp/Services/Agent/AgentRunLog.cs",
+      "sourceSha256": "2e4714db2a6592720fea441773dbd8d35a67f10b58c38e2b8bb8fb7126ea32e0",
+      "releaseSha256": "2e4714db2a6592720fea441773dbd8d35a67f10b58c38e2b8bb8fb7126ea32e0",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RVReducerDesignApp/Services/Agent/AgentRunner.cs",
+      "sourceSha256": "8f579cf59bb08d978fbc3b14fd9a7150d18655a32b485025d4f642ca6aa650ca",
+      "releaseSha256": "8f579cf59bb08d978fbc3b14fd9a7150d18655a32b485025d4f642ca6aa650ca",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RVReducerDesignApp/Services/Agent/AgentRvCalcTool.cs",
+      "sourceSha256": "aa6e3f61f035c278ef928cdb8087e3c6ff2a51bec6219897e41268e68e90bab3",
+      "releaseSha256": "aa6e3f61f035c278ef928cdb8087e3c6ff2a51bec6219897e41268e68e90bab3",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RVReducerDesignApp/Services/Agent/AgentTool.cs",
+      "sourceSha256": "501dff25b766d3c60b2fab7699ce277d50b44f4c09ffbbf2028942c2fe21fbe3",
+      "releaseSha256": "501dff25b766d3c60b2fab7699ce277d50b44f4c09ffbbf2028942c2fe21fbe3",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RVReducerDesignApp/Services/Agent/AgentToolbox.cs",
+      "sourceSha256": "3242827ec00a2e81cfea8559fd9623189c1e603e0443fb889ac25693d80fb19c",
+      "releaseSha256": "3242827ec00a2e81cfea8559fd9623189c1e603e0443fb889ac25693d80fb19c",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RVReducerDesignApp/Services/BearingCatalog.cs",
+      "sourceSha256": "090883bad88e1393235b465351725a1104f58321821e227e9f955457db515c73",
+      "releaseSha256": "1c337e475849e4e081886e13e8d233f4a19ad3a94f153fd67895f511bd86f8e1",
+      "releaseConfigModified": true
+    },
+    {
+      "path": "RVReducerDesignApp/Services/CurrentMachineCalc.cs",
+      "sourceSha256": "8a2d07a86d734eb8e2f4894b7874b28a7bb52754c288d616f5302717f08a595e",
+      "releaseSha256": "8a2d07a86d734eb8e2f4894b7874b28a7bb52754c288d616f5302717f08a595e",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RVReducerDesignApp/Services/DeepSeekChatService.cs",
+      "sourceSha256": "003f3090c6379b3a2a97203c9a7fc5d158dc1456815c6fa099fb324c96a6c439",
+      "releaseSha256": "003f3090c6379b3a2a97203c9a7fc5d158dc1456815c6fa099fb324c96a6c439",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RVReducerDesignApp/Services/DeepSeekConfig.cs",
+      "sourceSha256": "5dd4ef5da874b0e36edeb73096506e39936ab48be73f1ee6b79ec2812e44cc98",
+      "releaseSha256": "5dd4ef5da874b0e36edeb73096506e39936ab48be73f1ee6b79ec2812e44cc98",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RVReducerDesignApp/Services/ProjectContextLoader.cs",
+      "sourceSha256": "343075d58dae1fffe501bcb35b77981c0b29d166a8f5b2a32de075f3f280bcf7",
+      "releaseSha256": "343075d58dae1fffe501bcb35b77981c0b29d166a8f5b2a32de075f3f280bcf7",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RVReducerDesignApp/Services/ShellCalculationFreshness.cs",
+      "sourceSha256": "52303fb3e03721f1c12ceec12c8e74d0109db5bff3997c9ff774fc763d123c8d",
+      "releaseSha256": "52303fb3e03721f1c12ceec12c8e74d0109db5bff3997c9ff774fc763d123c8d",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RVReducerDesignApp/Services/ShellCalculationRoutes.cs",
+      "sourceSha256": "aa9b99cc37b937663c5d990d70d14d3397b9ef367d39c59d053ddc892c8e8e63",
+      "releaseSha256": "aa9b99cc37b937663c5d990d70d14d3397b9ef367d39c59d053ddc892c8e8e63",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RVReducerDesignApp/Services/ShellControlMotion.cs",
+      "sourceSha256": "60a7744e3d4fa83f059915bf7ab64b98eed4ce7b873778921d7290eedadd834f",
+      "releaseSha256": "60a7744e3d4fa83f059915bf7ab64b98eed4ce7b873778921d7290eedadd834f",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RVReducerDesignApp/Services/ShellFigureCatalog.cs",
+      "sourceSha256": "44f230a4930e9ea7d59380fc76922870e7889635d383d42b078ffe1761e80224",
+      "releaseSha256": "44f230a4930e9ea7d59380fc76922870e7889635d383d42b078ffe1761e80224",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RVReducerDesignApp/Services/ShellFocusCue.cs",
+      "sourceSha256": "bfcbfda24f278f1f8001041ef8a5dbcba488f5b1328836aac78834f5bcf69f87",
+      "releaseSha256": "bfcbfda24f278f1f8001041ef8a5dbcba488f5b1328836aac78834f5bcf69f87",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RVReducerDesignApp/Services/ShellGridViewHeaderBehavior.cs",
+      "sourceSha256": "e787aca46340122a67a9226bce808f7d191c2597b6c097f41e0361083014573d",
+      "releaseSha256": "e787aca46340122a67a9226bce808f7d191c2597b6c097f41e0361083014573d",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RVReducerDesignApp/Services/ShellMotion.cs",
+      "sourceSha256": "15c7715795c7f54e1a44eec0e7548818c2de85e6d571927754e6a8bb5d59b181",
+      "releaseSha256": "15c7715795c7f54e1a44eec0e7548818c2de85e6d571927754e6a8bb5d59b181",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RVReducerDesignApp/Services/ShellNavigation.cs",
+      "sourceSha256": "f59530392809a721cc2b717d13f08445587bae1b3de33ba95d98bf9095ea1ec4",
+      "releaseSha256": "f59530392809a721cc2b717d13f08445587bae1b3de33ba95d98bf9095ea1ec4",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RVReducerDesignApp/Services/ShellNavigationSearch.cs",
+      "sourceSha256": "5f883ba8436030cc956529be9f317095055d0650167d9122ce6ed82c9330cb32",
+      "releaseSha256": "5f883ba8436030cc956529be9f317095055d0650167d9122ce6ed82c9330cb32",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RVReducerDesignApp/Services/ShellNumericInput.cs",
+      "sourceSha256": "68d015a80c3ee810a9321e540606a7bfb844c951e502beb83c4eca74709adf0b",
+      "releaseSha256": "68d015a80c3ee810a9321e540606a7bfb844c951e502beb83c4eca74709adf0b",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RVReducerDesignApp/Services/ShellParameterHelpCatalog.cs",
+      "sourceSha256": "ab41447d8ba37630c09da67f6ab3143c450c67eaadfb4477066f4326b0889283",
+      "releaseSha256": "ab41447d8ba37630c09da67f6ab3143c450c67eaadfb4477066f4326b0889283",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RVReducerDesignApp/Services/ShellProjectDocumentCodec.cs",
+      "sourceSha256": "2b205c27a4c77e1cc79433aa0736303bb3f4b4a7e076f7ac8c6f6425e72ebe02",
+      "releaseSha256": "2b205c27a4c77e1cc79433aa0736303bb3f4b4a7e076f7ac8c6f6425e72ebe02",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RVReducerDesignApp/Services/ShellProjectLibraryStore.cs",
+      "sourceSha256": "5b3bad61b1e62bb193a80e37cc31892b46b5939681d947694018ba65014ea4fc",
+      "releaseSha256": "5b3bad61b1e62bb193a80e37cc31892b46b5939681d947694018ba65014ea4fc",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RVReducerDesignApp/Services/ShellResultAppearance.cs",
+      "sourceSha256": "7ead49b9c75350d329d9193c27d37eb4324a2e67d5d85f47b2868846014d4531",
+      "releaseSha256": "7ead49b9c75350d329d9193c27d37eb4324a2e67d5d85f47b2868846014d4531",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RVReducerDesignApp/Services/ShellUnitDisplay.cs",
+      "sourceSha256": "2b0d0e5282eb0b270ce2846d2e929aeb328de9c92364ee55a221285b48909e3a",
+      "releaseSha256": "2b0d0e5282eb0b270ce2846d2e929aeb328de9c92364ee55a221285b48909e3a",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RVReducerDesignApp/Services/ShellVisibleParameterRegistry.cs",
+      "sourceSha256": "1c2a08d2074260f956ab90164a17c47352e0ad65d3b231ec56470eb52cbcdf5f",
+      "releaseSha256": "1c2a08d2074260f956ab90164a17c47352e0ad65d3b231ec56470eb52cbcdf5f",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RVReducerDesignApp/Services/UiAppearance.cs",
+      "sourceSha256": "575038083ea0f2c9e1f902c6a8278e95c657adf367f4f872cdc3441f92f7479b",
+      "releaseSha256": "575038083ea0f2c9e1f902c6a8278e95c657adf367f4f872cdc3441f92f7479b",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RVReducerDesignApp/Services/WholeMachineSnapshot.cs",
+      "sourceSha256": "2ad8e7247466ffc96241e3b1f6562d04ff252b328cb1fca0f1ade22f0f12dda2",
+      "releaseSha256": "2ad8e7247466ffc96241e3b1f6562d04ff252b328cb1fca0f1ade22f0f12dda2",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RVReducerDesignApp/Shaft/AxisSectionInput.cs",
+      "sourceSha256": "035e3b42b9e15dc13414b29878b033cd448e54cbeb30761ef82e12b16de245c6",
+      "releaseSha256": "035e3b42b9e15dc13414b29878b033cd448e54cbeb30761ef82e12b16de245c6",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RVReducerDesignApp/Shaft/BearingsPara.xaml",
+      "sourceSha256": "4cfb16fc2784ec9bb1c7a15d861ba17cdfcd6c6e24c089a66adfc7dfb07d4147",
+      "releaseSha256": "4cfb16fc2784ec9bb1c7a15d861ba17cdfcd6c6e24c089a66adfc7dfb07d4147",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RVReducerDesignApp/Shaft/BearingsPara.xaml.cs",
+      "sourceSha256": "2548ff0e37b397ac7ecf4a5039b013ab72827c0934d6d91006798de146ffc97d",
+      "releaseSha256": "2548ff0e37b397ac7ecf4a5039b013ab72827c0934d6d91006798de146ffc97d",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RVReducerDesignApp/Shaft/CTANGirderPage.EndSupport.cs",
+      "sourceSha256": "0553348fe1e4f943ba120247bb31baca3fe70b361beea803cb938a368e8f62c0",
+      "releaseSha256": "0553348fe1e4f943ba120247bb31baca3fe70b361beea803cb938a368e8f62c0",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RVReducerDesignApp/Shaft/CTANGirderPage.ManualEditor.cs",
+      "sourceSha256": "15b742136a548d5d0517ac7fd684a64ca14e7e760a83ff66c9a32fe350051010",
+      "releaseSha256": "15b742136a548d5d0517ac7fd684a64ca14e7e760a83ff66c9a32fe350051010",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RVReducerDesignApp/Shaft/CTANGirderPage.ManualHit.cs",
+      "sourceSha256": "599418cd08f5988fb7bc1e8f486b957d2c46752b7245e291cb923d3b24371971",
+      "releaseSha256": "599418cd08f5988fb7bc1e8f486b957d2c46752b7245e291cb923d3b24371971",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RVReducerDesignApp/Shaft/CTANGirderPage.ManualPosition.cs",
+      "sourceSha256": "bbfbdb9ac48afec8a851de2a9085ac61c55abdef23a8bc775fd315673144136b",
+      "releaseSha256": "bbfbdb9ac48afec8a851de2a9085ac61c55abdef23a8bc775fd315673144136b",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RVReducerDesignApp/Shaft/CTANGirderPage.ManualSelection.cs",
+      "sourceSha256": "b9c380f3deff5f9fa23652f690e7bf3966164ae3fcd19ce3ecc013ade3100601",
+      "releaseSha256": "b9c380f3deff5f9fa23652f690e7bf3966164ae3fcd19ce3ecc013ade3100601",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RVReducerDesignApp/Shaft/CTANGirderPage.ProjectState.cs",
+      "sourceSha256": "da9ed62ae9853203e8df40d2253e0673c0cb792f5789dd1260161f40ec5410dd",
+      "releaseSha256": "da9ed62ae9853203e8df40d2253e0673c0cb792f5789dd1260161f40ec5410dd",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RVReducerDesignApp/Shaft/DimensionPage.xaml",
+      "sourceSha256": "983700fbc3221777169d72d76a2fae6ee778ee37c95bf971170585f2841d23d3",
+      "releaseSha256": "983700fbc3221777169d72d76a2fae6ee778ee37c95bf971170585f2841d23d3",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RVReducerDesignApp/Shaft/DimensionPage.xaml.cs",
+      "sourceSha256": "baa2641cd81c293e54a946402014b87c75ad94e16ea09f7d90b6f705b41690d1",
+      "releaseSha256": "baa2641cd81c293e54a946402014b87c75ad94e16ea09f7d90b6f705b41690d1",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RVReducerDesignApp/Shaft/EditWindow.xaml",
+      "sourceSha256": "f49c1d331ae972f5f8894e67bb961eb91f95e38f3b6bb247c18f67c908ed663e",
+      "releaseSha256": "f49c1d331ae972f5f8894e67bb961eb91f95e38f3b6bb247c18f67c908ed663e",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RVReducerDesignApp/Shaft/EditWindow.xaml.cs",
+      "sourceSha256": "f6e92d71afc0492aa61a4c1c93977030c73eb6338a595b42c3bb7695b2d31796",
+      "releaseSha256": "f6e92d71afc0492aa61a4c1c93977030c73eb6338a595b42c3bb7695b2d31796",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RVReducerDesignApp/Shaft/ShaftAppearance.cs",
+      "sourceSha256": "e1cf77aac46692d21ebfef4a16253e51afb52dc4009d16a0cddece54b021552d",
+      "releaseSha256": "e1cf77aac46692d21ebfef4a16253e51afb52dc4009d16a0cddece54b021552d",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RVReducerDesignApp/Shaft/ShaftAssemblyLinks.cs",
+      "sourceSha256": "f705c4cd2626c971415d1dc5297e78b7cbdbeb2a78bbe01a335bc99318225bdd",
+      "releaseSha256": "f705c4cd2626c971415d1dc5297e78b7cbdbeb2a78bbe01a335bc99318225bdd",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RVReducerDesignApp/Shaft/ShaftAssemblySynchronization.cs",
+      "sourceSha256": "e22f8343ece6a70d262cbbb3c6821cf17a4ac79b1b3b112912ecf737c8599807",
+      "releaseSha256": "e22f8343ece6a70d262cbbb3c6821cf17a4ac79b1b3b112912ecf737c8599807",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RVReducerDesignApp/Shaft/ShaftBearingCompatibility.cs",
+      "sourceSha256": "acceb69a286c69a295b70fe7288060cea351eb9c831767e281e4bc0c7249c2b0",
+      "releaseSha256": "acceb69a286c69a295b70fe7288060cea351eb9c831767e281e4bc0c7249c2b0",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RVReducerDesignApp/Shaft/ShaftEditorInteraction.cs",
+      "sourceSha256": "dcfb5c8394a2b0ab47c943d7033028c7d9526c31a9d4ca877b0cb04717512d50",
+      "releaseSha256": "dcfb5c8394a2b0ab47c943d7033028c7d9526c31a9d4ca877b0cb04717512d50",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RVReducerDesignApp/Shaft/ShaftTotalLengthAnnotation.cs",
+      "sourceSha256": "a2e800dcd5acc4ada3ba499e1a1a5ea45012e08d4542721f183610ed036ed91f",
+      "releaseSha256": "a2e800dcd5acc4ada3ba499e1a1a5ea45012e08d4542721f183610ed036ed91f",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RVReducerDesignApp/Shaft/ShaftViewportFit.cs",
+      "sourceSha256": "1ba65bb2b5fef2c3123ad4ab3919e1acc5afed72a459382acc19cd1317bee4f2",
+      "releaseSha256": "1ba65bb2b5fef2c3123ad4ab3919e1acc5afed72a459382acc19cd1317bee4f2",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RVReducerDesignApp/Shaft/ShaftWorkspaceState.cs",
+      "sourceSha256": "b12e6edbcc6c42842a2d4f71e3e5ffd5dc64d47add456f25835c2c95827e101d",
+      "releaseSha256": "b12e6edbcc6c42842a2d4f71e3e5ffd5dc64d47add456f25835c2c95827e101d",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RVReducerDesignApp/ShaftSupportPicker.cs",
+      "sourceSha256": "acb39b757c09c19dbc3d34848e4aaead0c846118796a584189358bc5f6502a98",
+      "releaseSha256": "acb39b757c09c19dbc3d34848e4aaead0c846118796a584189358bc5f6502a98",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RVReducerDesignApp/Styles/Appearance.xaml",
+      "sourceSha256": "b755fd443f75e3259fc0ed6a2106a357b660f46fc8bef5c593f35f9471154d96",
+      "releaseSha256": "b755fd443f75e3259fc0ed6a2106a357b660f46fc8bef5c593f35f9471154d96",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RVReducerDesignApp/Styles/ModelTreeIcons.xaml",
+      "sourceSha256": "968bd30f42c0d25cef4c1a9d6a5c5c6a9d7823d5e3526ab407ea1ab12a340204",
+      "releaseSha256": "968bd30f42c0d25cef4c1a9d6a5c5c6a9d7823d5e3526ab407ea1ab12a340204",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RVReducerDesignApp/Styles/ShellIcons.xaml",
+      "sourceSha256": "986155ebdbe053bbdc7754b6e2a77bdfd20d40c1c820e7f8b543c290d96dfbf5",
+      "releaseSha256": "986155ebdbe053bbdc7754b6e2a77bdfd20d40c1c820e7f8b543c290d96dfbf5",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RVReducerDesignApp/Styles/UiShell.xaml",
+      "sourceSha256": "85b1dc8363c4ef6f4162ad856d119103ed1f8dc9c2a396836072c319d87634dc",
+      "releaseSha256": "85b1dc8363c4ef6f4162ad856d119103ed1f8dc9c2a396836072c319d87634dc",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RVReducerDesignApp/TANUI/UITANInsertSymmetryComponent.xaml",
+      "sourceSha256": "ebaedc50f3c3c0b72f0d464ec10ad6dba2c3ff651b69cb2a27c523d74359e514",
+      "releaseSha256": "ebaedc50f3c3c0b72f0d464ec10ad6dba2c3ff651b69cb2a27c523d74359e514",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RVReducerDesignApp/TANUI/UITANInsertSymmetryComponent.xaml.cs",
+      "sourceSha256": "efe1287a45c4fdcf2751017af02dbab679e295f9c3e801dd68a30b74e63f421f",
+      "releaseSha256": "efe1287a45c4fdcf2751017af02dbab679e295f9c3e801dd68a30b74e63f421f",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RVReducerDesignApp/Views/AIChatPanel.xaml",
+      "sourceSha256": "8f5539e0a951e06fb03235cb23263fc2e23a1ff9a9f17c94a4ec410e46ea10c7",
+      "releaseSha256": "8f5539e0a951e06fb03235cb23263fc2e23a1ff9a9f17c94a4ec410e46ea10c7",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RVReducerDesignApp/Views/AIChatPanel.xaml.cs",
+      "sourceSha256": "7f519c0cc5cb1b8f522453bba9adcccb2db5ee37c3ca1dcd8dc998d8bea03944",
+      "releaseSha256": "7f519c0cc5cb1b8f522453bba9adcccb2db5ee37c3ca1dcd8dc998d8bea03944",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RVReducerDesignApp/Views/ShellAssistantPanel.xaml",
+      "sourceSha256": "095a0f84723843c556fd7b1e81b8f9514053de9d9020ec5593d0f9db9058c66b",
+      "releaseSha256": "095a0f84723843c556fd7b1e81b8f9514053de9d9020ec5593d0f9db9058c66b",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RVReducerDesignApp/Views/ShellAssistantPanel.xaml.cs",
+      "sourceSha256": "ea319918af37729e43604e28f3f305ea8c6e147f111fe2bc045ee74a13a11391",
+      "releaseSha256": "ea319918af37729e43604e28f3f305ea8c6e147f111fe2bc045ee74a13a11391",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RVReducerDesignApp/Views/ShellCycloidParameterCards.cs",
+      "sourceSha256": "7c46b4472ed8d851cbdb73caaf11d07737d8a5e447bc1620277593fa622a40bf",
+      "releaseSha256": "7c46b4472ed8d851cbdb73caaf11d07737d8a5e447bc1620277593fa622a40bf",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RVReducerDesignApp/Views/ShellCycloidReferenceView.cs",
+      "sourceSha256": "1ba9490e8ab18eb9300f72e2048d58ee3b6d35e0a5fd403d1484cc3e82e6b5ea",
+      "releaseSha256": "1ba9490e8ab18eb9300f72e2048d58ee3b6d35e0a5fd403d1484cc3e82e6b5ea",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RVReducerDesignApp/Views/ShellFigureViewer.cs",
+      "sourceSha256": "3344af36394d63916f46734c73dc0fb97146e5051fd1c1188a69798cf8770b6e",
+      "releaseSha256": "3344af36394d63916f46734c73dc0fb97146e5051fd1c1188a69798cf8770b6e",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RVReducerDesignApp/Views/ShellMainBearingEditor.cs",
+      "sourceSha256": "04b0e8810daae88424e15fc33db75eefbb823690ac1c7059cd46a2d823ccfb48",
+      "releaseSha256": "04b0e8810daae88424e15fc33db75eefbb823690ac1c7059cd46a2d823ccfb48",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RVReducerDesignApp/Views/ShellMainBearingWorkspace.cs",
+      "sourceSha256": "4ad1642a137e3b51571f2853bc0c1aa12791f77c92ab3ae8ab3786f7f880ce33",
+      "releaseSha256": "4ad1642a137e3b51571f2853bc0c1aa12791f77c92ab3ae8ab3786f7f880ce33",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RVReducerDesignApp/Views/ShellParameterCards.cs",
+      "sourceSha256": "b3d96d254a50901bdd5fe2739d422147158f0b6c8371f2aa3d72703a64129b95",
+      "releaseSha256": "b3d96d254a50901bdd5fe2739d422147158f0b6c8371f2aa3d72703a64129b95",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RVReducerDesignApp/Views/ShellParameterGearCards.cs",
+      "sourceSha256": "d36623811ad597b5cdb1b2186a3c1879a5842dd7a6a6ce7e1acd170062e28c46",
+      "releaseSha256": "d36623811ad597b5cdb1b2186a3c1879a5842dd7a6a6ce7e1acd170062e28c46",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RVReducerDesignApp/Views/ShellProjectLibraryWindow.cs",
+      "sourceSha256": "f15c1a016ffaba1cb4d777c7a7478e74bb268ff1726f064280fedc0a384e2ef9",
+      "releaseSha256": "f15c1a016ffaba1cb4d777c7a7478e74bb268ff1726f064280fedc0a384e2ef9",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RVReducerDesignApp/Views/ShellPropertyRow.cs",
+      "sourceSha256": "f68fbdc88f7fdee26e2cc3c2f0a3e38fb1f42990e7fce3ee007f1cc50c6a0d78",
+      "releaseSha256": "f68fbdc88f7fdee26e2cc3c2f0a3e38fb1f42990e7fce3ee007f1cc50c6a0d78",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RVReducerDesignApp/Views/ShellResultNotice.cs",
+      "sourceSha256": "2df4e72b9cc80e777e857f76e3bc050ebb2ea37de8ec8a929d4f2300528f3949",
+      "releaseSha256": "2df4e72b9cc80e777e857f76e3bc050ebb2ea37de8ec8a929d4f2300528f3949",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RVReducerDesignApp/Views/ShellResultSummary.cs",
+      "sourceSha256": "732938f0c1c5a55e79915f0d2087854ecd44e8d0287d04f7b14df39101cf9c6f",
+      "releaseSha256": "732938f0c1c5a55e79915f0d2087854ecd44e8d0287d04f7b14df39101cf9c6f",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RVReducerDesignApp/Views/ShellShaftBearingProperties.cs",
+      "sourceSha256": "6410078df355603ee6f4f8339dfdfbf2f40d1c032ca733c8d9386bd68d5bd498",
+      "releaseSha256": "6410078df355603ee6f4f8339dfdfbf2f40d1c032ca733c8d9386bd68d5bd498",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RVReducerDesignApp/Views/ShellShaftDeleteDialog.cs",
+      "sourceSha256": "657e7b63b23355b76911b67965dd9778540805c98154c9271f608d38952572f8",
+      "releaseSha256": "657e7b63b23355b76911b67965dd9778540805c98154c9271f608d38952572f8",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RVReducerDesignApp/ZhouJie/BearingRecommondPage.xaml",
+      "sourceSha256": "5acfe55b908f916bc4062a2e41c2197b3e5ae6359b7e6d517a7690758e22f975",
+      "releaseSha256": "5acfe55b908f916bc4062a2e41c2197b3e5ae6359b7e6d517a7690758e22f975",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RVReducerDesignApp/ZhouJie/BearingRecommondPage.xaml.cs",
+      "sourceSha256": "afbab4d647ec88aa05fbe7f2131a41e46851cf38837ab96a05f2a19b59cd2ea8",
+      "releaseSha256": "afbab4d647ec88aa05fbe7f2131a41e46851cf38837ab96a05f2a19b59cd2ea8",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RVReducerDesignApp/ZhouJie/CustomBearingPage.cs",
+      "sourceSha256": "81b9eee5a5ef573ad7e86e053c22ac99c1d2ed8578b9c5bba731a1c7090f178b",
+      "releaseSha256": "81b9eee5a5ef573ad7e86e053c22ac99c1d2ed8578b9c5bba731a1c7090f178b",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RVReducerDesignApp/ZhouJie/HelpContentLoader.cs",
+      "sourceSha256": "d534ce49ec2b79c233c7635df088355bca2a4e558ab0a0d2b8cf87d0d46be5cd",
+      "releaseSha256": "d534ce49ec2b79c233c7635df088355bca2a4e558ab0a0d2b8cf87d0d46be5cd",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RVReducerDesignApp/ZhouJie/Test3DPage.xaml",
+      "sourceSha256": "59e5d29223eb187a6f59529af321b3185b9988937adfe31ac1e5e1eafd92cfc5",
+      "releaseSha256": "59e5d29223eb187a6f59529af321b3185b9988937adfe31ac1e5e1eafd92cfc5",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RVReducerDesignApp/ZhouJie/Test3DPage.xaml.cs",
+      "sourceSha256": "447a39175f1a820c9d7babda135811684333e90258dfa5a9c65c443d161deb77",
+      "releaseSha256": "447a39175f1a820c9d7babda135811684333e90258dfa5a9c65c443d161deb77",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RVReducerDesignApp/ZhouJie/UIHelpWindow.xaml",
+      "sourceSha256": "70f32e671babefb2c20b2c0f200f977f5cdddc8caa4997a22447ef083ba97a2a",
+      "releaseSha256": "70f32e671babefb2c20b2c0f200f977f5cdddc8caa4997a22447ef083ba97a2a",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RVReducerDesignApp/ZhouJie/UIHelpWindow.xaml.cs",
+      "sourceSha256": "f768ac76c2a3503ee5362733ed490ae716cc1c170b044ca57478b6a93279f0d1",
+      "releaseSha256": "f768ac76c2a3503ee5362733ed490ae716cc1c170b044ca57478b6a93279f0d1",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RVReducerDesignApp/ZhouJie/UILIneChart.xaml",
+      "sourceSha256": "4860e91c297345424e7381c4e7db0961ca62ebccad0b043db23673218dab293f",
+      "releaseSha256": "4860e91c297345424e7381c4e7db0961ca62ebccad0b043db23673218dab293f",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RVReducerDesignApp/ZhouJie/UILIneChart.xaml.cs",
+      "sourceSha256": "9fd5b001f48369dac1012962d3836d830875b2523524e8831ef2ed0bd2023dbd",
+      "releaseSha256": "9fd5b001f48369dac1012962d3836d830875b2523524e8831ef2ed0bd2023dbd",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RVReducerDesignApp/ZhouJie/UIMainBearing.xaml",
+      "sourceSha256": "12a5f14765828545b14caa70bd9c34f896bf4d545351d5c8378e3f072619e4d8",
+      "releaseSha256": "12a5f14765828545b14caa70bd9c34f896bf4d545351d5c8378e3f072619e4d8",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RVReducerDesignApp/ZhouJie/UIMainBearing.xaml.cs",
+      "sourceSha256": "c3702229448c94500dbec29c3893e2ac0653ead9f098031bbeedbe02955c5c25",
+      "releaseSha256": "c3702229448c94500dbec29c3893e2ac0653ead9f098031bbeedbe02955c5c25",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RVReducerDesignApp/ZhouJie/UIRenameDialog.xaml",
+      "sourceSha256": "389125d08d4cbbcdc174d2c666a44de231fb823b8754cc3443bb1556e1426a9e",
+      "releaseSha256": "389125d08d4cbbcdc174d2c666a44de231fb823b8754cc3443bb1556e1426a9e",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RVReducerDesignApp/ZhouJie/UIRenameDialog.xaml.cs",
+      "sourceSha256": "454c83cce41ed4d961d55c3011b2728d307525d3f4877330bae14814ffa182f6",
+      "releaseSha256": "454c83cce41ed4d961d55c3011b2728d307525d3f4877330bae14814ffa182f6",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RVReducerDesignApp/ZhouJie/UIZHOURecommand.xaml",
+      "sourceSha256": "eb5002f694da3383ea366379f77345aa99d4de5f2ce824a73b9f336881aceb2b",
+      "releaseSha256": "eb5002f694da3383ea366379f77345aa99d4de5f2ce824a73b9f336881aceb2b",
+      "releaseConfigModified": false
+    },
+    {
+      "path": "RVReducerDesignApp/ZhouJie/UIZHOURecommand.xaml.cs",
+      "sourceSha256": "8d357ebd6518e9dcdaf9092cb6709fcfd0aa431002e8c6704f8596674f110a4e",
+      "releaseSha256": "8d357ebd6518e9dcdaf9092cb6709fcfd0aa431002e8c6704f8596674f110a4e",
+      "releaseConfigModified": false
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+# 本目录专用忽略规则（MASTA风格UI 源码快照）
+# 仅忽略构建产物、运行状态与密钥类文件；静态 JSON/资源与验收截图必须保留。
+
+# 构建产物与 IDE 缓存
+bin/
+obj/
+.vs/
+*.suo
+*.user
+*.userosscache
+*.cache
+
+# 运行/评审状态目录
+.ui-state/
+.ui-review/
+
+# 原生/编译二进制（源码发布不携带 DLL/EXE/PDB）
+*.dll
+*.exe
+*.pdb
+*.lib
+*.exp
+*.ilk
+*.obj
+*.tlog
+*.nupkg
+
+# 临时与归档文件
+*.tar
+*.tmp
+*.temp
+*.bak
+*.orig
+*.rej
+*.swp
+
+# 运行生成的密钥/本地配置
+ai-config.json
+**/ai-config.json
+.env
+.env.*
+*.secret.json
+*credential*
+*secret*
+
+# 明确保留编译所需静态 JSON 与截图类型（避免上位规则误忽略）
+!RVReducerDesignApp/Properties/*.json
+!RvCalc/interface-registry.json
+!RvCalc/templates/*.json
+!RVReducerDesignApp/Resource/Icons/manifest.json
+!docs/images/*.png

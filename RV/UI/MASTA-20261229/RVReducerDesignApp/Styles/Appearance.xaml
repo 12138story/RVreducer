@@ -1,0 +1,221 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=System.Runtime">
+    <!--
+        M1-B 外观主题语义色板与字号资源（浅色 / 标准 100% 为默认值）。
+        运行期由 Services/UiAppearance.cs 的 UiAppearanceManager 按持久化设置更新同名资源键；
+        所有壳体样式只通过 DynamicResource 引用这些键，避免硬编码颜色与字号。
+    -->
+
+    <!-- 主题基础色 -->
+    <SolidColorBrush x:Key="ShellBgBrush" Color="#F1F2F4"/>
+    <SolidColorBrush x:Key="ShellWorkspaceBrush" Color="#F4F5F6"/>
+    <SolidColorBrush x:Key="ShellSurfaceBrush" Color="#FFFFFF"/>
+    <SolidColorBrush x:Key="ShellSoftBrush" Color="#F6F7F8"/>
+    <SolidColorBrush x:Key="ShellLineBrush" Color="#D6DADF"/>
+    <SolidColorBrush x:Key="ShellLineStrongBrush" Color="#B8C0C8"/>
+    <SolidColorBrush x:Key="ShellInkBrush" Color="#28343F"/>
+    <SolidColorBrush x:Key="ShellTextBrush" Color="#36434F"/>
+    <SolidColorBrush x:Key="ShellMutedBrush" Color="#65717C"/>
+    <SolidColorBrush x:Key="ShellSubtleBrush" Color="#7B8FA1"/>
+    <SolidColorBrush x:Key="ShellAccentBrush" Color="#2C6DBA"/>
+    <SolidColorBrush x:Key="ShellAccentSoftBrush" Color="#EAF2FC"/>
+    <SolidColorBrush x:Key="ShellHoverBrush" Color="#EDF3F9"/>
+    <SolidColorBrush x:Key="ShellPressedBrush" Color="#DCE9F7"/>
+    <SolidColorBrush x:Key="ShellPressedTextBrush" Color="#205A91"/>
+    <SolidColorBrush x:Key="ShellDisabledTextBrush" Color="#9BAFBE"/>
+    <SolidColorBrush x:Key="ShellFocusBrush" Color="#2C6DBA"/>
+    <SolidColorBrush x:Key="ShellFocusPrimaryBrush" Color="#124B86"/>
+    <SolidColorBrush x:Key="ShellOverlayMaskBrush" Color="#280F2438"/>
+
+    <!-- 顶栏 / 侧栏 / 工具栏 / 状态栏 -->
+    <SolidColorBrush x:Key="ShellSidebarBrush" Color="#ECEEF1"/>
+    <SolidColorBrush x:Key="ShellSidebarBorderBrush" Color="#CDD2D8"/>
+    <SolidColorBrush x:Key="ShellTopBrush" Color="#233447"/>
+    <SolidColorBrush x:Key="ShellTopBorderBrush" Color="#1A5277"/>
+    <SolidColorBrush x:Key="ShellTopTextBrush" Color="#EDF3FB"/>
+    <SolidColorBrush x:Key="ShellTopMutedBrush" Color="#B6C8D9"/>
+    <SolidColorBrush x:Key="ShellTopDividerBrush" Color="#476078"/>
+    <SolidColorBrush x:Key="ShellTopChipBrush" Color="#1B2B3C"/>
+    <SolidColorBrush x:Key="ShellTopChipBorderBrush" Color="#496078"/>
+    <SolidColorBrush x:Key="ShellTopStatusBrush" Color="#6FB294"/>
+    <SolidColorBrush x:Key="ShellTopStatusTextBrush" Color="#A2D4BB"/>
+    <SolidColorBrush x:Key="ShellTopValueBrush" Color="#DCE7F4"/>
+    <SolidColorBrush x:Key="ShellTopFocusBrush" Color="#8CCBFF"/>
+    <SolidColorBrush x:Key="ShellBrandBadgeBrush" Color="#264458"/>
+    <SolidColorBrush x:Key="ShellBrandBadgeBorderBrush" Color="#64C1DD"/>
+    <SolidColorBrush x:Key="ShellBrandBadgeTextBrush" Color="#D2FCFF"/>
+    <LinearGradientBrush x:Key="ShellTopGradientBrush" StartPoint="0,0" EndPoint="1,0">
+        <GradientStop Color="#182D48" Offset="0"/>
+        <GradientStop Color="#203E5B" Offset="0.56"/>
+        <GradientStop Color="#1B334C" Offset="1"/>
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="ShellTopAccentLineBrush" StartPoint="0,0" EndPoint="1,0">
+        <GradientStop Color="#002475EC" Offset="0"/>
+        <GradientStop Color="#AA409CFF" Offset="0.24"/>
+        <GradientStop Color="#BB48D0DC" Offset="0.64"/>
+        <GradientStop Color="#00409CFF" Offset="1"/>
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="ShellBrandLogoBrush" StartPoint="0,0" EndPoint="1,0">
+        <GradientStop Color="#1E688F" Offset="0"/>
+        <GradientStop Color="#284A71" Offset="1"/>
+    </LinearGradientBrush>
+    <SolidColorBrush x:Key="ShellTopSearchBrush" Color="#66102B42"/>
+    <SolidColorBrush x:Key="ShellTopSearchBorderBrush" Color="#774B7896"/>
+    <SolidColorBrush x:Key="ShellTopHoverBrush" Color="#246389AA"/>
+    <SolidColorBrush x:Key="ShellTopHoverBorderBrush" Color="#78B8DC"/>
+    <SolidColorBrush x:Key="ShellTopAvatarBrush" Color="#415A74"/>
+    <SolidColorBrush x:Key="ShellToolbarBrush" Color="#FAFAFB"/>
+    <SolidColorBrush x:Key="ShellToolbarBorderBrush" Color="#CDD2D8"/>
+    <SolidColorBrush x:Key="ShellWorkflowBarBrush" Color="#ECEFF2"/>
+    <SolidColorBrush x:Key="ShellWorkflowBarBorderBrush" Color="#CFD5DC"/>
+    <SolidColorBrush x:Key="ShellObjectChipBrush" Color="#FFFFFF"/>
+    <SolidColorBrush x:Key="ShellObjectChipBorderBrush" Color="#CFDFEC"/>
+    <SolidColorBrush x:Key="ShellObjectChipTextBrush" Color="#6389A6"/>
+    <SolidColorBrush x:Key="ShellObjectChipSelectedBrush" Color="#E7F2FC"/>
+    <SolidColorBrush x:Key="ShellObjectChipSelectedBorderBrush" Color="#99C3E2"/>
+    <SolidColorBrush x:Key="ShellObjectChipSelectedTextBrush" Color="#2A6C9F"/>
+    <SolidColorBrush x:Key="ShellStatusBrush" Color="#E4E8EC"/>
+    <SolidColorBrush x:Key="ShellStatusBorderBrush" Color="#C6CDD4"/>
+    <SolidColorBrush x:Key="ShellStatusTextBrush" Color="#465867"/>
+    <SolidColorBrush x:Key="ShellStatusMutedBrush" Color="#5C7891"/>
+    <SolidColorBrush x:Key="ShellStatusSubtleBrush" Color="#6F879B"/>
+    <SolidColorBrush x:Key="ShellStatusDotBrush" Color="#3B83CA"/>
+    <SolidColorBrush x:Key="ShellScrollBarThumbBrush" Color="#BFCCD9"/>
+    <SolidColorBrush x:Key="ShellScrollBarThumbHoverBrush" Color="#9DB4C9"/>
+    <SolidColorBrush x:Key="ShellScrollBarThumbDraggingBrush" Color="#819CB5"/>
+    <SolidColorBrush x:Key="ShellNavTitleBrush" Color="#344958"/>
+    <SolidColorBrush x:Key="ShellNavMutedBrush" Color="#7C92A5"/>
+    <SolidColorBrush x:Key="ShellTitleBrush" Color="#263D4E"/>
+    <SolidColorBrush x:Key="ShellDescriptionBrush" Color="#667786"/>
+
+    <!-- 按钮 / 页签 / 导航树 -->
+    <SolidColorBrush x:Key="ShellToolTextBrush" Color="#4E657B"/>
+    <SolidColorBrush x:Key="ShellCheckedBorderBrush" Color="#BFD3E6"/>
+    <SolidColorBrush x:Key="ShellCheckedTextBrush" Color="#205A91"/>
+    <SolidColorBrush x:Key="ShellExitHoverBrush" Color="#FFF2F2"/>
+    <SolidColorBrush x:Key="ShellExitPressedBrush" Color="#FFE5E5"/>
+    <SolidColorBrush x:Key="ShellExitTextHoverBrush" Color="#B65E5E"/>
+    <SolidColorBrush x:Key="ShellExitTextPressedBrush" Color="#9E4A4A"/>
+    <SolidColorBrush x:Key="ShellPrimaryBorderBrush" Color="#397ECC"/>
+    <SolidColorBrush x:Key="ShellPrimaryHoverBrush" Color="#2A73C9"/>
+    <SolidColorBrush x:Key="ShellPrimaryPressedBrush" Color="#235FA8"/>
+    <SolidColorBrush x:Key="ShellPrimaryForegroundBrush" Color="#FFFFFF"/>
+    <LinearGradientBrush x:Key="ShellPrimaryGradient" StartPoint="0,0" EndPoint="1,0">
+        <GradientStop Color="#3278E0" Offset="0"/>
+        <GradientStop Color="#228EAF" Offset="1"/>
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="ShellWorkspaceHeaderBrush" StartPoint="0,0" EndPoint="1,0">
+        <GradientStop Color="#FCFDFF" Offset="0"/>
+        <GradientStop Color="#E5EFF9" Offset="1"/>
+    </LinearGradientBrush>
+    <SolidColorBrush x:Key="ShellTreeSelectedBrush" Color="#E0EDF9"/>
+    <SolidColorBrush x:Key="ShellTreeHoverBrush" Color="#EAF0F6"/>
+    <SolidColorBrush x:Key="ShellTreeSelectedBorderBrush" Color="#CADEF0"/>
+    <SolidColorBrush x:Key="ShellTreeSelectedTextBrush" Color="#205A91"/>
+    <SolidColorBrush x:Key="ShellTreeItemTextBrush" Color="#4E657B"/>
+    <SolidColorBrush x:Key="ShellTreeArrowBrush" Color="#7B95AD"/>
+    <SolidColorBrush x:Key="ShellTreeArrowActiveBrush" Color="#3B83CA"/>
+    <SolidColorBrush x:Key="ShellTreeArrowHoverBrush" Color="#256CB0"/>
+    <SolidColorBrush x:Key="ShellTabHeaderBrush" Color="#FBFDFF"/>
+    <SolidColorBrush x:Key="ShellTabTextBrush" Color="#60788D"/>
+    <SolidColorBrush x:Key="ShellTabHoverBrush" Color="#F1F6FC"/>
+    <SolidColorBrush x:Key="ShellTabHoverTextBrush" Color="#216CB2"/>
+    <SolidColorBrush x:Key="ShellTabSelectedBrush" Color="#3B83CA"/>
+    <SolidColorBrush x:Key="ShellTabSelectedTextBrush" Color="#216CB2"/>
+    <SolidColorBrush x:Key="ShellTabDisabledTextBrush" Color="#A9B7C5"/>
+
+    <!-- 旧页面白色数据岛：始终保留深色文字与浅色输入/表格，避免深色主题白字白底 -->
+    <SolidColorBrush x:Key="ShellDataIslandBrush" Color="#FFFFFF"/>
+    <SolidColorBrush x:Key="ShellDataIslandAltRowBrush" Color="#F7FAFD"/>
+    <SolidColorBrush x:Key="ShellDataIslandLineBrush" Color="#D9E1E9"/>
+    <SolidColorBrush x:Key="ShellDataIslandInkBrush" Color="#25384C"/>
+    <SolidColorBrush x:Key="ShellDataIslandMutedBrush" Color="#566F85"/>
+    <SolidColorBrush x:Key="ShellDataIslandInputBrush" Color="#FFFFFF"/>
+    <SolidColorBrush x:Key="ShellParamRowBrushA" Color="#F1F5F9"/>
+    <SolidColorBrush x:Key="ShellParamRowBrushB" Color="#FFFFFF"/>
+    <SolidColorBrush x:Key="ShellDrawingSurfaceBrush" Color="#FFFFFF"/>
+
+    <!-- M2-B1/V1 渐开线齿轮对象语义色：按参考 appearance.css 最终浅色值（深色值见 UiAppearance.cs） -->
+    <SolidColorBrush x:Key="ShellGearSunInkBrush" Color="#387EB2"/>
+    <SolidColorBrush x:Key="ShellGearSunSoftBrush" Color="#EDF2F6"/>
+    <SolidColorBrush x:Key="ShellGearSunBorderBrush" Color="#C4D0D9"/>
+    <SolidColorBrush x:Key="ShellGearPlanetInkBrush" Color="#3E8585"/>
+    <SolidColorBrush x:Key="ShellGearPlanetSoftBrush" Color="#EEF3F1"/>
+    <SolidColorBrush x:Key="ShellGearPlanetBorderBrush" Color="#C4D3CE"/>
+    <SolidColorBrush x:Key="ShellGearSharedInkBrush" Color="#6F879B"/>
+    <SolidColorBrush x:Key="ShellGearSharedSoftBrush" Color="#F1F5FA"/>
+    <SolidColorBrush x:Key="ShellGearSharedBorderBrush" Color="#CDD5DD"/>
+    <SolidColorBrush x:Key="ShellGearSunTitleBrush" Color="#256496"/>
+    <SolidColorBrush x:Key="ShellGearPlanetTitleBrush" Color="#34756F"/>
+    <SolidColorBrush x:Key="ShellGearSharedTitleBrush" Color="#385D7C"/>
+    <SolidColorBrush x:Key="ShellGearPairEmblemBrush" Color="#6D93B1"/>
+    <SolidColorBrush x:Key="ShellGearCommonSunBrush" Color="#4D85B0"/>
+    <SolidColorBrush x:Key="ShellGearCommonPlanetBrush" Color="#538F8B"/>
+    <SolidColorBrush x:Key="ShellGearCommonJoinBrush" Color="#95A8B7"/>
+    <SolidColorBrush x:Key="ShellGearPanelBrush" Color="#FFFFFF"/>
+    <LinearGradientBrush x:Key="ShellGearSunHeaderBrush" StartPoint="0,0" EndPoint="1,0">
+        <GradientStop Color="#D5E8FF" Offset="0"/>
+        <GradientStop Color="#EAF3FF" Offset="1"/>
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="ShellGearPlanetHeaderBrush" StartPoint="0,0" EndPoint="1,0">
+        <GradientStop Color="#D1ECE5" Offset="0"/>
+        <GradientStop Color="#E9F6F0" Offset="1"/>
+    </LinearGradientBrush>
+    <SolidColorBrush x:Key="ShellGearSunHeaderBorderBrush" Color="#B0CDE6"/>
+    <SolidColorBrush x:Key="ShellGearPlanetHeaderBorderBrush" Color="#ACD3C9"/>
+    <SolidColorBrush x:Key="ShellGearSunEmblemBrush" Color="#D5E8FF"/>
+    <SolidColorBrush x:Key="ShellGearSunEmblemBorderBrush" Color="#9CC2E4"/>
+    <SolidColorBrush x:Key="ShellGearSunEmblemInkBrush" Color="#2E75AE"/>
+    <SolidColorBrush x:Key="ShellGearPlanetEmblemBrush" Color="#D4ECE5"/>
+    <SolidColorBrush x:Key="ShellGearPlanetEmblemBorderBrush" Color="#99C8BD"/>
+    <SolidColorBrush x:Key="ShellGearPlanetEmblemInkBrush" Color="#347E73"/>
+    <SolidColorBrush x:Key="ShellGearSunSymbolBrush" Color="#8BA9C4"/>
+    <SolidColorBrush x:Key="ShellGearPlanetSymbolBrush" Color="#89AFB3"/>
+    <SolidColorBrush x:Key="ShellGearSharedFieldBrush" Color="#FFFFFF"/>
+    <SolidColorBrush x:Key="ShellGearSharedFieldBorderBrush" Color="#CAD3DC"/>
+    <SolidColorBrush x:Key="ShellGearSunFieldBrush" Color="#FFFFFF"/>
+    <SolidColorBrush x:Key="ShellGearSunFieldBorderBrush" Color="#CAD3DC"/>
+    <SolidColorBrush x:Key="ShellGearPlanetFieldBrush" Color="#FFFFFF"/>
+    <SolidColorBrush x:Key="ShellGearPlanetFieldBorderBrush" Color="#CAD5D0"/>
+    <SolidColorBrush x:Key="ShellGearLabelBrush" Color="#3E4F5D"/>
+    <SolidColorBrush x:Key="ShellGearUnitBrush" Color="#667684"/>
+    <SolidColorBrush x:Key="ShellGearSubtitleBrush" Color="#6A7985"/>
+    <SolidColorBrush x:Key="ShellGearDetailInkBrush" Color="#6E8AA3"/>
+    <SolidColorBrush x:Key="ShellGearDetailLineBrush" Color="#DCE7EF"/>
+    <SolidColorBrush x:Key="ShellGearSharedDividerBrush" Color="#E0E9F1"/>
+    <SolidColorBrush x:Key="ShellParameterHelpInkBrush" Color="#6E8CA7"/>
+    <SolidColorBrush x:Key="ShellParameterHelpBorderBrush" Color="#B9CBD9"/>
+    <SolidColorBrush x:Key="ShellParameterHelpHoverInkBrush" Color="#2579B7"/>
+    <SolidColorBrush x:Key="ShellParameterHelpHoverBorderBrush" Color="#8CBADE"/>
+    <SolidColorBrush x:Key="ShellParameterHelpHoverBrush" Color="#E4F0FD"/>
+
+    <!-- 字号与尺寸（DIP，基准为 100%，档位 1 / 1.12 / 1.25 / 1.4） -->
+    <sys:Double x:Key="ShellBaseFontSize">13</sys:Double>
+    <sys:Double x:Key="ShellAuxFontSize">12</sys:Double>
+    <sys:Double x:Key="ShellButtonFontSize">13</sys:Double>
+    <sys:Double x:Key="ShellTabFontSize">13</sys:Double>
+    <sys:Double x:Key="ShellNavItemFontSize">12</sys:Double>
+    <sys:Double x:Key="ShellNavTitleFontSize">15</sys:Double>
+    <sys:Double x:Key="ShellHeaderTitleFontSize">24</sys:Double>
+    <sys:Double x:Key="ShellWorkspaceTitleFontSize">17</sys:Double>
+    <sys:Double x:Key="ShellBrandFontSize">16</sys:Double>
+    <sys:Double x:Key="ShellBrandBadgeFontSize">13</sys:Double>
+    <sys:Double x:Key="ShellSectionTitleFontSize">14</sys:Double>
+    <sys:Double x:Key="ShellParamLabelFontSize">13</sys:Double>
+    <sys:Double x:Key="ShellInputValueFontSize">14</sys:Double>
+    <sys:Double x:Key="ShellComboFontSize">13</sys:Double>
+    <sys:Double x:Key="ShellInputMinHeight">24</sys:Double>
+    <sys:Double x:Key="ShellButtonMinHeight">28</sys:Double>
+    <sys:Double x:Key="ShellNavRowMinHeight">32</sys:Double>
+    <sys:Double x:Key="ShellParamRowHeight">30</sys:Double>
+    <sys:Double x:Key="ShellResultRowHeight">32</sys:Double>
+    <sys:Double x:Key="ShellResultHeaderHeight">36</sys:Double>
+    <sys:Double x:Key="ShellParameterValueMinHeight">28</sys:Double>
+    <sys:Double x:Key="ShellParameterLabelMinHeight">20</sys:Double>
+    <sys:Double x:Key="ShellParameterHelpButtonSize">15</sys:Double>
+    <sys:Double x:Key="ShellGearObjectTitleFontSize">14</sys:Double>
+    <sys:Double x:Key="ShellGearObjectSymbolFontSize">17</sys:Double>
+    <sys:Double x:Key="ShellTopSearchWidth">270</sys:Double>
+    <sys:Double x:Key="ShellBearingTypeSelectorWidth">196</sys:Double>
+</ResourceDictionary>
