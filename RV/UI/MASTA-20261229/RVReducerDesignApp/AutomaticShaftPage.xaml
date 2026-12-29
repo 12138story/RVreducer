@@ -1,0 +1,193 @@
+<UserControl x:Class="RVReducerDesignApp.AutomaticShaftPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             mc:Ignorable="d"
+             d:DesignHeight="620"
+             d:DesignWidth="1120"
+             Background="{DynamicResource ShellBgBrush}"
+             Foreground="{DynamicResource ShellInkBrush}"
+             FontFamily="{StaticResource ShellFontFamily}"
+             FontSize="{DynamicResource ShellBaseFontSize}"
+             UseLayoutRounding="True"
+             SnapsToDevicePixels="True">
+    <UserControl.Resources>
+        <Style x:Key="AutoCardStyle" TargetType="{x:Type Border}">
+            <Setter Property="Background" Value="{DynamicResource ShellSurfaceBrush}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource ShellLineBrush}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="3"/>
+            <Setter Property="Padding" Value="10"/>
+        </Style>
+        <Style x:Key="AutoCardTitleStyle" TargetType="{x:Type TextBlock}">
+            <Setter Property="Foreground" Value="{DynamicResource ShellTitleBrush}"/>
+            <Setter Property="FontSize" Value="{DynamicResource ShellSectionTitleFontSize}"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+        </Style>
+        <Style x:Key="AutoSectionTitleStyle" TargetType="{x:Type TextBlock}">
+            <Setter Property="Foreground" Value="{DynamicResource ShellInkBrush}"/>
+            <Setter Property="FontSize" Value="{DynamicResource ShellParamLabelFontSize}"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+        </Style>
+        <Style x:Key="AutoHintStyle" TargetType="{x:Type TextBlock}">
+            <Setter Property="Foreground" Value="{DynamicResource ShellMutedBrush}"/>
+            <Setter Property="FontSize" Value="{DynamicResource ShellAuxFontSize}"/>
+        </Style>
+        <Style x:Key="AutoBodyStyle" TargetType="{x:Type TextBlock}">
+            <Setter Property="Foreground" Value="{DynamicResource ShellInkBrush}"/>
+            <Setter Property="FontSize" Value="{DynamicResource ShellBaseFontSize}"/>
+        </Style>
+        <Style x:Key="AutoSecondaryButtonStyle" TargetType="{x:Type Button}" BasedOn="{StaticResource ShellToolButtonStyle}">
+            <Setter Property="Background" Value="{DynamicResource ShellSoftBrush}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource ShellLineBrush}"/>
+            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+            <Setter Property="MinHeight" Value="34"/>
+        </Style>
+    </UserControl.Resources>
+
+    <ScrollViewer x:Name="PageScrollViewer"
+                  VerticalScrollBarVisibility="Auto"
+                  HorizontalScrollBarVisibility="Disabled"
+                  Padding="16">
+        <Grid x:Name="DesignLayoutGrid">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition x:Name="LeftColumnDefinition" Width="380" MinWidth="300"/>
+                <ColumnDefinition x:Name="RightColumnDefinition" Width="*" MinWidth="320"/>
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <Border x:Name="LeftCard" Grid.Row="0" Grid.Column="0"
+                    Style="{StaticResource AutoCardStyle}"
+                    VerticalAlignment="Top"
+                    Margin="0,0,12,0">
+                <StackPanel>
+                    <TextBlock Text="设计条件" Style="{StaticResource AutoCardTitleStyle}" Margin="0,0,0,10"/>
+                    <Border Background="{DynamicResource ShellDataIslandBrush}"
+                            BorderBrush="{DynamicResource ShellDataIslandLineBrush}"
+                            BorderThickness="1"
+                            CornerRadius="6"
+                            Padding="10,8">
+                        <StackPanel>
+                            <Grid x:Name="InputConditionsGrid"/>
+                            <TextBlock x:Name="InputUnavailableText"
+                                       Text="轴推荐输入页未初始化，无法填写设计条件。"
+                                       Visibility="Collapsed"
+                                       TextWrapping="Wrap"
+                                       Foreground="{DynamicResource ShellDataIslandInkBrush}"
+                                       FontSize="{DynamicResource ShellParamLabelFontSize}"/>
+                        </StackPanel>
+                    </Border>
+
+                    <Button x:Name="GenerateShaftButton"
+                            Content="生成曲轴方案"
+                            Style="{StaticResource ShellPrimaryButtonStyle}"
+                            HorizontalAlignment="Stretch"
+                            Margin="0,14,0,0"
+                            Click="GenerateShaftButton_Click"/>
+
+                    <Border x:Name="ReplaceConfirmBar"
+                            Visibility="Collapsed"
+                            Margin="0,10,0,0"
+                            Padding="10"
+                            CornerRadius="6"
+                            BorderThickness="1"
+                            Background="{DynamicResource ShellAccentSoftBrush}"
+                            BorderBrush="{DynamicResource ShellAccentBrush}">
+                        <StackPanel>
+                            <TextBlock x:Name="ReplaceConfirmText"
+                                       Text="检测到已有轴段或装配。继续将替换当前轴段与装配，是否确认？"
+                                       TextWrapping="Wrap"
+                                       Foreground="{DynamicResource ShellInkBrush}"
+                                       FontSize="{DynamicResource ShellAuxFontSize}"/>
+                            <WrapPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,8,0,0">
+                                <Button x:Name="CancelReplaceButton"
+                                        Content="取消"
+                                        Style="{StaticResource AutoSecondaryButtonStyle}"
+                                        Margin="0,0,8,0"
+                                        Click="CancelReplaceButton_Click"/>
+                                <Button x:Name="ReplaceShaftButton"
+                                        Content="确认替换"
+                                        Style="{StaticResource ShellPrimaryButtonStyle}"
+                                        Padding="14,6"
+                                        Click="ReplaceShaftButton_Click"/>
+                            </WrapPanel>
+                        </StackPanel>
+                    </Border>
+
+                    <Button x:Name="EditShaftButton"
+                            Content="转到手动设计"
+                            Style="{StaticResource AutoSecondaryButtonStyle}"
+                            HorizontalAlignment="Stretch"
+                            Margin="0,8,0,0"
+                            ToolTip="进入手动曲轴页查看或调整当前方案"
+                            Click="EditShaftButton_Click"/>
+
+                    <Border x:Name="StatusBanner"
+                            Visibility="Collapsed"
+                            Margin="0,10,0,0"
+                            Padding="10,8"
+                            CornerRadius="6"
+                            BorderThickness="1">
+                        <TextBlock x:Name="StatusText"
+                                   TextWrapping="Wrap"
+                                   Foreground="{DynamicResource ShellInkBrush}"
+                                   FontSize="{DynamicResource ShellAuxFontSize}"/>
+                    </Border>
+                </StackPanel>
+            </Border>
+
+            <Border x:Name="RightCard" Grid.Row="0" Grid.Column="1"
+                    Style="{StaticResource AutoCardStyle}"
+                    VerticalAlignment="Top"
+                    Margin="0">
+                <StackPanel>
+                    <TextBlock Text="当前方案" Style="{StaticResource AutoCardTitleStyle}" Margin="0,0,0,10"/>
+
+                    <Border x:Name="EmptyStateBorder"
+                            Background="{DynamicResource ShellSoftBrush}"
+                            BorderBrush="{DynamicResource ShellLineBrush}"
+                            BorderThickness="1"
+                            CornerRadius="6"
+                            Padding="12">
+                        <StackPanel>
+                            <TextBlock Text="尚未生成曲轴方案" Style="{StaticResource AutoSectionTitleStyle}"/>
+                            <TextBlock x:Name="EmptyStateText"
+                                       Style="{StaticResource AutoBodyStyle}"
+                                       TextWrapping="Wrap"
+                                       Margin="0,6,0,0"/>
+                        </StackPanel>
+                    </Border>
+
+                    <StackPanel x:Name="PlanContentPanel" Visibility="Collapsed">
+                        <TextBlock x:Name="PlanSummaryText"
+                                   Style="{StaticResource AutoBodyStyle}"
+                                   TextWrapping="Wrap"/>
+                        <TextBlock x:Name="PlanAssemblySummaryText"
+                                   Style="{StaticResource AutoHintStyle}"
+                                   TextWrapping="Wrap"
+                                   Margin="0,3,0,10"/>
+
+                        <ContentControl x:Name="LiveShaftDiagram"
+                                        HorizontalContentAlignment="Stretch"
+                                        VerticalContentAlignment="Stretch"
+                                        Height="350"
+                                        Margin="0,0,0,10"/>
+
+                        <TextBlock Text="轴段" Style="{StaticResource AutoSectionTitleStyle}" Margin="0,2,0,6"/>
+                        <StackPanel x:Name="ShaftSectionsPanel"/>
+
+                        <TextBlock Text="两端支承" Style="{StaticResource AutoSectionTitleStyle}" Margin="0,8,0,6"/>
+                        <StackPanel x:Name="EndSupportsPanel"/>
+
+                        <TextBlock Text="轮件" Style="{StaticResource AutoSectionTitleStyle}" Margin="0,8,0,6"/>
+                        <StackPanel x:Name="WheelsPanel"/>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+        </Grid>
+    </ScrollViewer>
+</UserControl>

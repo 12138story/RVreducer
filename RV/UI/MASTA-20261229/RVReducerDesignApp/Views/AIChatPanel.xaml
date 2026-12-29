@@ -1,0 +1,134 @@
+<UserControl x:Class="RVReducerDesignApp.Views.AIChatPanel"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:hc="https://handyorg.github.io/handycontrol"
+             Foreground="{DynamicResource ShellInkBrush}"
+             Margin="8,8,8,10">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- API 设置区域：按行排布，适配约340DIP右侧面板宽度；保留原控件名与事件 -->
+        <Expander x:Name="SettingsExpander" Grid.Row="0"
+                  Foreground="{DynamicResource ShellTextBrush}"
+                  Background="Transparent"
+                  IsExpanded="False"
+                  Margin="0,0,0,6">
+            <Expander.Header>
+                <TextBlock Text="接口设置"
+                           ToolTip="接口地址 / 密钥 / 模型：用于连接现有 AI 服务"
+                           Foreground="{DynamicResource ShellTextBrush}"
+                           FontSize="{DynamicResource ShellBaseFontSize}"
+                           TextWrapping="Wrap"/>
+            </Expander.Header>
+            <StackPanel Margin="0,4,0,0">
+                <TextBlock Text="API 地址"
+                           Foreground="{DynamicResource ShellMutedBrush}"
+                           FontSize="{DynamicResource ShellAuxFontSize}"/>
+                <TextBox x:Name="BaseUrlTextBox"
+                         Style="{StaticResource ShellAssistantTextBoxStyle}"
+                         hc:InfoElement.Placeholder="https://api.deepseek.com"
+                         VerticalContentAlignment="Center" Margin="0,3,0,8"/>
+
+                <TextBlock Text="模型"
+                           Foreground="{DynamicResource ShellMutedBrush}"
+                           FontSize="{DynamicResource ShellAuxFontSize}"/>
+                <ComboBox x:Name="ModelComboBox"
+                          Style="{StaticResource ShellAssistantComboBoxStyle}"
+                          IsEditable="True"
+                          VerticalContentAlignment="Center" Margin="0,3,0,8"/>
+
+                <TextBlock Text="API Key"
+                           Foreground="{DynamicResource ShellMutedBrush}"
+                           FontSize="{DynamicResource ShellAuxFontSize}"/>
+                <PasswordBox x:Name="ApiKeyPasswordBox"
+                             Style="{StaticResource ShellAssistantPasswordBoxStyle}"
+                             VerticalContentAlignment="Center" Margin="0,3,0,6"
+                             PasswordChar="●"/>
+
+                <Button x:Name="SaveSettingsButton"
+                        Content="保存设置"
+                        Style="{StaticResource ShellPrimaryButtonStyle}"
+                        HorizontalAlignment="Left"
+                        Margin="0,2,0,4"
+                        Click="SaveSettings_Click"/>
+
+                <TextBlock x:Name="SettingsHint"
+                           Foreground="{DynamicResource ShellMutedBrush}"
+                           FontSize="{DynamicResource ShellAuxFontSize}"
+                           TextWrapping="Wrap" Margin="0,4,0,0"/>
+            </StackPanel>
+        </Expander>
+
+        <!-- 消息历史区域：使用主题语义色，保持浅/深主题可读 -->
+        <hc:ScrollViewer x:Name="ChatScrollViewer" Grid.Row="1"
+                         Background="Transparent"
+                         VerticalScrollBarVisibility="Auto"
+                         Padding="4">
+            <hc:ScrollViewer.Resources>
+                <Style TargetType="{x:Type ScrollBar}"
+                       BasedOn="{StaticResource ShellWorkspaceScrollBarStyle}"/>
+            </hc:ScrollViewer.Resources>
+            <ItemsControl x:Name="MessagesList">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Border Margin="0,4" Padding="8,6" CornerRadius="6"
+                                MaxWidth="480" BorderThickness="1">
+                            <Border.Style>
+                                <Style TargetType="Border">
+                                    <Setter Property="Background" Value="{DynamicResource ShellSoftBrush}"/>
+                                    <Setter Property="BorderBrush" Value="{DynamicResource ShellLineBrush}"/>
+                                    <Setter Property="HorizontalAlignment" Value="Left"/>
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding IsUser}" Value="True">
+                                            <Setter Property="Background"
+                                                    Value="{DynamicResource ShellAccentSoftBrush}"/>
+                                            <Setter Property="BorderBrush"
+                                                    Value="{DynamicResource ShellCheckedBorderBrush}"/>
+                                            <Setter Property="HorizontalAlignment" Value="Right"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </Border.Style>
+                            <TextBlock Text="{Binding Content}"
+                                       TextWrapping="Wrap"
+                                       Foreground="{DynamicResource ShellInkBrush}"
+                                       FontSize="{DynamicResource ShellBaseFontSize}"/>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </hc:ScrollViewer>
+
+        <!-- 输入区域 -->
+        <TextBox x:Name="InputTextBox" Grid.Row="2"
+                 Style="{StaticResource ShellAssistantTextBoxStyle}"
+                 hc:InfoElement.Placeholder="输入消息…"
+                 AcceptsReturn="True"
+                 TextWrapping="Wrap"
+                 MinHeight="64" MaxHeight="120"
+                 Padding="12,10"
+                 VerticalContentAlignment="Top"
+                 Margin="0,4,0,0"
+                 KeyDown="InputTextBox_KeyDown"/>
+
+        <!-- 发送按钮 + 加载指示器 -->
+        <StackPanel Grid.Row="3" Orientation="Horizontal"
+                    HorizontalAlignment="Right" Margin="0,6,0,0">
+            <ProgressBar x:Name="LoadingBar"
+                         IsIndeterminate="True"
+                         Visibility="Collapsed"
+                         Foreground="{DynamicResource ShellAccentBrush}"
+                         Background="{DynamicResource ShellLineBrush}"
+                         Width="100" Height="16" Margin="0,0,12,0"/>
+            <Button x:Name="SendButton"
+                    Content="发送"
+                    Style="{StaticResource ShellPrimaryButtonStyle}"
+                    Click="SendButton_Click"/>
+        </StackPanel>
+    </Grid>
+</UserControl>

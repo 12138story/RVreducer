@@ -1,0 +1,47 @@
+<!-- Test3DPage.xaml -->
+<Page x:Class="RVReducerDesignApp.Test3DPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:RVReducerDesignApp"
+      xmlns:winForms="clr-namespace:System.Windows.Forms;assembly=System.Windows.Forms"
+      xmlns:wfi="clr-namespace:System.Windows.Forms.Integration;assembly=WindowsFormsIntegration"
+      xmlns:wf="clr-namespace:System.Windows.Forms;assembly=System.Windows.Forms"
+      mc:Ignorable="d" 
+      d:DesignHeight="450" d:DesignWidth="800"
+      Title="Test3DPage">
+
+    <Grid x:Name="grid">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- 状态区与 VTK 渲染宿主分行，避免 WindowsFormsHost airspace 遮挡 -->
+        <Border Grid.Row="0"
+                Background="{DynamicResource ShellSoftBrush}"
+                BorderBrush="{DynamicResource ShellLineBrush}"
+                BorderThickness="0,0,0,1"
+                Padding="8,4">
+            <TextBlock x:Name="ModelStatusText"
+                       FontSize="{DynamicResource ShellAuxFontSize}"
+                       Foreground="{DynamicResource ShellTextBrush}"
+                       TextWrapping="Wrap"
+                       Text="等待 3D 视图加载。"/>
+        </Border>
+
+        <!-- VTK 槽位：用真正可测量的 WPF Border 提供布局尺寸，
+             避免 WindowsFormsHost 在 Child=null 时始终返回 0x0 造成初始化死锁 -->
+        <Border x:Name="VtkViewport"
+                Grid.Row="1"
+                HorizontalAlignment="Stretch"
+                VerticalAlignment="Stretch"
+                Background="Transparent">
+            <WindowsFormsHost x:Name="vtkHost"
+                              HorizontalAlignment="Stretch"
+                              VerticalAlignment="Stretch"
+                              Visibility="Visible"/>
+        </Border>
+    </Grid>
+</Page>

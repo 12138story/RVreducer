@@ -1,0 +1,8 @@
+{
+  "profiles": {
+    "RVReducerDesignApp": {
+      "commandName": "Project",
+      "nativeDebugging": true
+    }
+  }
+}

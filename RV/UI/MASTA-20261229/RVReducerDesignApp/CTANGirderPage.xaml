@@ -1,0 +1,515 @@
+<Page x:Class="RVReducerDesignApp.CTANGirderPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:RVReducerDesignApp"
+      mc:Ignorable="d" 
+      d:DesignHeight ="450" d:DesignWidth =" 800"
+      Background="{DynamicResource ShellWorkspaceBrush}"
+      Loaded="CTANGirderPage_ViewportFitLoaded"
+      Unloaded="CTANGirderPage_ViewportFitUnloaded"
+      Title="CTANGirderPage">
+
+    <Page.Resources>
+        <Style x:Key="ShaftFieldTextBoxStyle" TargetType="{x:Type TextBox}">
+            <Setter Property="FontSize" Value="{DynamicResource ShellInputValueFontSize}"/>
+            <Setter Property="Foreground" Value="{DynamicResource ShellInkBrush}"/>
+            <Setter Property="Background" Value="{DynamicResource ShellSurfaceBrush}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource ShellLineBrush}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="4,1"/>
+            <Setter Property="MinHeight" Value="{DynamicResource ShellInputMinHeight}"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="CaretBrush" Value="{DynamicResource ShellAccentBrush}"/>
+            <Setter Property="Margin" Value="4,0"/>
+        </Style>
+        <Style x:Key="ShaftFieldLabelStyle" TargetType="{x:Type TextBlock}">
+            <Setter Property="FontSize" Value="{DynamicResource ShellParamLabelFontSize}"/>
+            <Setter Property="Foreground" Value="{DynamicResource ShellInkBrush}"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+        </Style>
+        <Style x:Key="ShaftUnitLabelStyle" TargetType="{x:Type TextBlock}">
+            <Setter Property="FontSize" Value="{DynamicResource ShellParamLabelFontSize}"/>
+            <Setter Property="Foreground" Value="{DynamicResource ShellMutedBrush}"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="Margin" Value="0,0,2,0"/>
+        </Style>
+        <Style x:Key="ShaftCheckBoxStyle" TargetType="{x:Type CheckBox}">
+            <Setter Property="Foreground" Value="{DynamicResource ShellInkBrush}"/>
+            <Setter Property="FontSize" Value="{DynamicResource ShellParamLabelFontSize}"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="Margin" Value="0,0,6,0"/>
+        </Style>
+        <Style x:Key="ShaftDirectionRadioStyle" TargetType="{x:Type RadioButton}">
+            <Setter Property="Foreground" Value="{DynamicResource ShellInkBrush}"/>
+            <Setter Property="Background" Value="{DynamicResource ShellSurfaceBrush}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource ShellLineBrush}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="FontSize" Value="{DynamicResource ShellParamLabelFontSize}"/>
+            <Setter Property="Padding" Value="4,2"/>
+            <Setter Property="Margin" Value="2,0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="SnapsToDevicePixels" Value="True"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type RadioButton}">
+                        <Border x:Name="Bd"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="3"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center"
+                                              VerticalAlignment="Center"
+                                              TextElement.Foreground="{TemplateBinding Foreground}"
+                                              TextElement.FontSize="{TemplateBinding FontSize}"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bd" Property="BorderBrush" Value="{DynamicResource ShellLineStrongBrush}"/>
+                                <Setter TargetName="Bd" Property="Background" Value="{DynamicResource ShellHoverBrush}"/>
+                            </Trigger>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter Property="Foreground" Value="{DynamicResource ShellAccentBrush}"/>
+                                <Setter TargetName="Bd" Property="BorderBrush" Value="{DynamicResource ShellAccentBrush}"/>
+                                <Setter TargetName="Bd" Property="Background" Value="{DynamicResource ShellAccentSoftBrush}"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter Property="Opacity" Value="0.45"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="ShaftActionButtonStyle" TargetType="{x:Type Button}">
+            <Setter Property="Foreground" Value="{DynamicResource ShellInkBrush}"/>
+            <Setter Property="Background" Value="{DynamicResource ShellSurfaceBrush}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource ShellLineBrush}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="FontSize" Value="{DynamicResource ShellButtonFontSize}"/>
+            <Setter Property="Padding" Value="10,3"/>
+            <Setter Property="MinHeight" Value="{DynamicResource ShellInputMinHeight}"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="SnapsToDevicePixels" Value="True"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type Button}">
+                        <Border x:Name="Bd"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="3">
+                            <ContentPresenter Margin="{TemplateBinding Padding}"
+                                              HorizontalAlignment="Center"
+                                              VerticalAlignment="Center"
+                                              TextElement.Foreground="{TemplateBinding Foreground}"
+                                              TextElement.FontSize="{TemplateBinding FontSize}"
+                                              RecognizesAccessKey="True"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="{DynamicResource ShellHoverBrush}"/>
+                                <Setter TargetName="Bd" Property="BorderBrush" Value="{DynamicResource ShellLineStrongBrush}"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="{DynamicResource ShellPressedBrush}"/>
+                            </Trigger>
+                            <MultiTrigger>
+                                <MultiTrigger.Conditions>
+                                    <Condition Property="IsKeyboardFocused" Value="True"/>
+                                    <Condition Property="local:ShellFocusCue.IsKeyboardNavigation" Value="True"/>
+                                </MultiTrigger.Conditions>
+                                <Setter TargetName="Bd" Property="BorderBrush" Value="{DynamicResource ShellFocusBrush}"/>
+                                <Setter TargetName="Bd" Property="BorderThickness" Value="1.5"/>
+                            </MultiTrigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter Property="Foreground" Value="{DynamicResource ShellDisabledTextBrush}"/>
+                                <Setter Property="Opacity" Value="0.55"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="ShaftGroupBorderStyle" TargetType="{x:Type Border}">
+            <Setter Property="Background" Value="{DynamicResource ShellSoftBrush}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource ShellLineBrush}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="2"/>
+            <Setter Property="Padding" Value="6,3"/>
+            <Setter Property="Margin" Value="0,0,6,4"/>
+        </Style>
+        <Style x:Key="ShaftComboBoxStyle" TargetType="{x:Type ComboBox}"
+               BasedOn="{StaticResource ShellParameterCardComboBoxStyle}">
+            <Setter Property="Foreground" Value="{DynamicResource ShellInkBrush}"/>
+            <Setter Property="Background" Value="{DynamicResource ShellSurfaceBrush}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource ShellLineBrush}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="4,2,4,2"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="FontSize" Value="{DynamicResource ShellComboFontSize}"/>
+            <Setter Property="MinHeight" Value="{DynamicResource ShellInputMinHeight}"/>
+            <Setter Property="Margin" Value="0,0,6,0"/>
+            <Setter Property="MinWidth" Value="220"/>
+            <Setter Property="ItemContainerStyle" Value="{StaticResource ShellParameterCardComboBoxItemStyle}"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type ComboBox}">
+                        <Border x:Name="Bd"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="3"
+                                Padding="{TemplateBinding Padding}"
+                                SnapsToDevicePixels="True">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <ContentPresenter x:Name="ContentSite"
+                                                  Grid.Column="0"
+                                                  Panel.ZIndex="0"
+                                                  Content="{TemplateBinding SelectionBoxItem}"
+                                                  ContentTemplate="{TemplateBinding SelectionBoxItemTemplate}"
+                                                  ContentTemplateSelector="{TemplateBinding ItemTemplateSelector}"
+                                                  ContentStringFormat="{TemplateBinding SelectionBoxItemStringFormat}"
+                                                  VerticalAlignment="Center"
+                                                  HorizontalAlignment="Left"
+                                                  TextElement.Foreground="{TemplateBinding Foreground}"
+                                                  IsHitTestVisible="False"/>
+                                <Path Grid.Column="1"
+                                      Panel.ZIndex="0"
+                                      HorizontalAlignment="Right"
+                                      VerticalAlignment="Center"
+                                      Margin="6,0,2,0"
+                                      Data="M 0,0 L 4,4 L 8,0"
+                                      Stroke="{DynamicResource ShellMutedBrush}"
+                                      StrokeThickness="1.3"
+                                      StrokeStartLineCap="Round"
+                                      StrokeEndLineCap="Round"
+                                      StrokeLineJoin="Round"
+                                      IsHitTestVisible="False"/>
+                                <ToggleButton Grid.Column="0"
+                                              Grid.ColumnSpan="2"
+                                              Panel.ZIndex="1"
+                                              x:Name="DropDownToggle"
+                                              Focusable="False"
+                                              ClickMode="Press"
+                                              Background="Transparent"
+                                              BorderThickness="0"
+                                              IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}">
+                                    <ToggleButton.Template>
+                                        <ControlTemplate TargetType="{x:Type ToggleButton}">
+                                            <Border Background="Transparent"/>
+                                        </ControlTemplate>
+                                    </ToggleButton.Template>
+                                </ToggleButton>
+                                <Popup Grid.Column="0"
+                                       Grid.ColumnSpan="2"
+                                       x:Name="PART_Popup"
+                                       Placement="Bottom"
+                                       IsOpen="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}"
+                                       StaysOpen="False"
+                                       AllowsTransparency="True"
+                                       Focusable="False"
+                                       PopupAnimation="Slide">
+                                    <Border MinWidth="{Binding ActualWidth, RelativeSource={RelativeSource TemplatedParent}}"
+                                            MaxHeight="{TemplateBinding MaxDropDownHeight}"
+                                            Background="{DynamicResource ShellSurfaceBrush}"
+                                            BorderBrush="{DynamicResource ShellLineStrongBrush}"
+                                            BorderThickness="1"
+                                            CornerRadius="6"
+                                            Padding="3"
+                                            SnapsToDevicePixels="True">
+                                        <ScrollViewer VerticalScrollBarVisibility="Auto"
+                                                      HorizontalScrollBarVisibility="Disabled">
+                                            <ItemsPresenter KeyboardNavigation.DirectionalNavigation="Contained"/>
+                                        </ScrollViewer>
+                                    </Border>
+                                </Popup>
+                            </Grid>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bd" Property="BorderBrush" Value="{DynamicResource ShellLineStrongBrush}"/>
+                            </Trigger>
+                            <Trigger Property="IsKeyboardFocusWithin" Value="True">
+                                <Setter TargetName="Bd" Property="BorderBrush" Value="{DynamicResource ShellFocusBrush}"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter Property="Opacity" Value="0.55"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Page.Resources>
+
+    <Grid x:Name="grid" Background="Transparent" HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="5*" MinHeight="220"/>
+            <RowDefinition Height="2*" MinHeight="150"/>
+        </Grid.RowDefinitions>
+
+        <!--部件装配入口：独立 Auto 行，避免压住二维画布；仅调用既有装配方法-->
+        <WrapPanel x:Name="AssemblyToolbar" Grid.Row="0" Orientation="Horizontal" VerticalAlignment="Center" Margin="8,6,8,2">
+            <TextBlock Text="部件装配" Style="{StaticResource ShaftFieldLabelStyle}" Margin="0,0,6,0"/>
+            <Button x:Name="AssemblyBearingButton" Content="左右端支承" Click="AssemblyBearingButton_Click"
+                    Style="{StaticResource ShaftActionButtonStyle}" Margin="0,0,6,0"
+                    ToolTip="管理曲轴左右端支承（按机械位置选型、定位与装配）"
+                    AutomationProperties.Name="左右端支承"/>
+            <Button x:Name="AssemblyGearButton" Content="装配齿轮/摆线轮" Click="AssemblyGearButton_Click"
+                    Style="{StaticResource ShaftActionButtonStyle}" Margin="0,0,6,0"
+                    ToolTip="将已有齿轮或摆线轮装配到当前轴"
+                    AutomationProperties.Name="装配齿轮/摆线轮"/>
+        </WrapPanel>
+
+        <!--画布(Canvas必须加背景，不然无法在空白部分进行操作！)-->
+        <Border x:Name="Pborder" Background="White" BorderBrush="{DynamicResource ShellLineBrush}" BorderThickness="1" CornerRadius="2" Padding="2" Grid.Row="1" Margin="4" ClipToBounds="True">
+            <Canvas x:Name="Pcanvas" Background="White"
+                MouseRightButtonDown="Pcanvas_MouseRightButtonDown" MouseWheel="Pcanvas_MouseWheel"
+                MouseLeftButtonDown="Pcanvas_MouseLeftButtonDown"
+                MouseMove="Canvas_MouseMove"
+                MouseLeftButtonUp="Canvas_MouseLeftButtonUp"
+                RenderTransformOrigin="0.5,0.5"/>
+        </Border>
+        <StackPanel Orientation="Horizontal" Grid.Row="1"
+                    HorizontalAlignment="Right" VerticalAlignment="Top"
+                    Margin="0,8,12,0" Panel.ZIndex="2">
+            <Button Click="FitViewButton_Click" Content="适应视图" Style="{StaticResource ShaftActionButtonStyle}"
+                    Margin="0,0,6,0" ToolTip="按轴与部件范围缩放并居中（含尺寸标注留白）"
+                    AutomationProperties.Name="适应视图"/>
+            <Button Click="ResetButton_Click" Content="复位视图" Style="{StaticResource ShaftActionButtonStyle}"
+                    ToolTip="复位画布视图（重置缩放并居中）"
+                    AutomationProperties.Name="复位画布视图"/>
+        </StackPanel>
+
+        <!--参数区：手动工作区右侧轴段设计面板；窄宽竖排、可滚动且不产生水平截断-->
+        <Grid x:Name="Pparametergrid" Grid.Row="2" Margin="4,2,4,4">
+            <Border Background="{DynamicResource ShellSurfaceBrush}"
+                    BorderBrush="{DynamicResource ShellLineBrush}"
+                    BorderThickness="1" CornerRadius="2" Padding="8,6">
+                <ScrollViewer x:Name="AxisInputScrollViewer"
+                              VerticalScrollBarVisibility="Auto"
+                              HorizontalScrollBarVisibility="Disabled"
+                              Focusable="False">
+                    <StackPanel>
+                        <TextBlock Text="轴段设计"
+                                   TextWrapping="Wrap"
+                                   FontSize="{DynamicResource ShellSectionTitleFontSize}"
+                                   FontWeight="SemiBold"
+                                   Foreground="{DynamicResource ShellTitleBrush}"
+                                   Margin="0,0,0,2"/>
+
+                        <!--当前几何段只读卡：显示真实拆分几何；下方编辑区仅作用原始轴段-->
+                        <Border x:Name="ManualAxisGeometryCard"
+                                Visibility="Collapsed"
+                                Background="{DynamicResource ShellSoftBrush}"
+                                BorderBrush="{DynamicResource ShellLineBrush}"
+                                BorderThickness="1" CornerRadius="2"
+                                Padding="8,5" Margin="0,0,0,6">
+                            <StackPanel>
+                                <TextBlock x:Name="ManualAxisGeometryCardTitle"
+                                           Text="几何段"
+                                           TextWrapping="Wrap"
+                                           FontWeight="SemiBold"
+                                           FontSize="{DynamicResource ShellParamLabelFontSize}"
+                                           Foreground="{DynamicResource ShellInkBrush}"/>
+                                <TextBlock x:Name="ManualAxisGeometryCardDims"
+                                           TextWrapping="Wrap"
+                                           FontSize="{DynamicResource ShellAuxFontSize}"
+                                           Foreground="{DynamicResource ShellInkBrush}"
+                                           Margin="0,2,0,0"/>
+                                <TextBlock x:Name="ManualAxisGeometryCardHint"
+                                           TextWrapping="Wrap"
+                                           FontSize="{DynamicResource ShellAuxFontSize}"
+                                           Foreground="{DynamicResource ShellMutedBrush}"
+                                           Margin="0,2,0,0"/>
+                            </StackPanel>
+                        </Border>
+
+                        <!--编辑目标：明确当前输入框作用于哪个轴段或范围-->
+                        <TextBlock x:Name="ManualAxisEditTargetLabel"
+                                   Text="编辑轴段"
+                                   TextWrapping="Wrap"
+                                   FontSize="{DynamicResource ShellParamLabelFontSize}"
+                                   FontWeight="SemiBold"
+                                   Foreground="{DynamicResource ShellInkBrush}"
+                                   Margin="0,0,0,4"/>
+
+                        <!--常用轴段参数：长度、外径、内径-->
+                        <Grid Margin="0,0,0,2">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" MinWidth="74"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+                            <TextBlock Grid.Row="0" Grid.Column="0" Text="长度(L)" Style="{StaticResource ShaftFieldLabelStyle}" Margin="0,0,6,4"/>
+                            <TextBox Grid.Row="0" Grid.Column="1" x:Name="Plongtextbox" MinWidth="0" HorizontalAlignment="Stretch"
+                                     Style="{StaticResource ShaftFieldTextBoxStyle}" Margin="0,0,4,4"/>
+                            <TextBlock Grid.Row="0" Grid.Column="2" Text="mm" Style="{StaticResource ShaftUnitLabelStyle}" Margin="0,0,0,4"/>
+                            <TextBlock Grid.Row="1" Grid.Column="0" Text="外径(O)" Style="{StaticResource ShaftFieldLabelStyle}" Margin="0,0,6,4"/>
+                            <TextBox Grid.Row="1" Grid.Column="1" x:Name="Poutterdiametertextbox" MinWidth="0" HorizontalAlignment="Stretch"
+                                     Style="{StaticResource ShaftFieldTextBoxStyle}" Margin="0,0,4,4"/>
+                            <TextBlock Grid.Row="1" Grid.Column="2" Text="mm" Style="{StaticResource ShaftUnitLabelStyle}" Margin="0,0,0,4"/>
+                            <TextBlock Grid.Row="2" Grid.Column="0" Text="内径(B)" Style="{StaticResource ShaftFieldLabelStyle}" Margin="0,0,6,0"/>
+                            <TextBox Grid.Row="2" Grid.Column="1" x:Name="Pinterdiametertextbox" MinWidth="0" HorizontalAlignment="Stretch"
+                                     Style="{StaticResource ShaftFieldTextBoxStyle}" Margin="0,0,4,0"/>
+                            <TextBlock Grid.Row="2" Grid.Column="2" Text="mm" Style="{StaticResource ShaftUnitLabelStyle}"/>
+                        </Grid>
+
+                        <!--轴段选择与操作（仅多个原始轴段时显示下拉与标签）-->
+                        <TextBlock x:Name="AxisSectionSelectorLabel" Text="编辑范围" Style="{StaticResource ShaftFieldLabelStyle}" Margin="0,6,0,2"/>
+                        <ComboBox x:Name="AxisSectionSelector" Style="{StaticResource ShaftComboBoxStyle}"
+                                  MinWidth="0" HorizontalAlignment="Stretch" Margin="0,0,0,4"
+                                  SelectionChanged="AxisSectionSelector_SelectionChanged"
+                                  ToolTip="选择要编辑的轴段（显示第几段与长度）"
+                                  AutomationProperties.Name="轴段选择器"/>
+                        <TextBlock x:Name="ManualAxisEditImpactHint"
+                                   Text="修改或删除将影响所选轴段。"
+                                   TextWrapping="Wrap"
+                                   FontSize="{DynamicResource ShellAuxFontSize}"
+                                   Foreground="{DynamicResource ShellMutedBrush}"
+                                   Margin="0,0,0,4"/>
+                        <WrapPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="0,2,0,0">
+                            <Button x:Name="EditAxisSectionButton" Content="修改轴段" Click="EditAxisSectionButton_Click"
+                                    Style="{StaticResource ShaftActionButtonStyle}" IsEnabled="False" Margin="0,0,6,4"
+                                    ToolTip="将当前输入写回所选轴段" AutomationProperties.Name="修改轴段"/>
+                            <Button x:Name="Psurebutton" Content="插入轴段" Click="Psurebutton_Click"
+                                    Style="{StaticResource ShaftActionButtonStyle}" Margin="0,0,6,4"
+                                    ToolTip="按当前参数插入轴段" AutomationProperties.Name="插入轴段"/>
+                            <Button x:Name="DeleteAxisSectionButton" Content="删除轴段" Click="DeleteAxisSectionButton_Click"
+                                    Style="{StaticResource ShaftActionButtonStyle}" IsEnabled="False" Margin="0,0,6,4"
+                                    ToolTip="删除当前选中的轴段（需确认）" AutomationProperties.Name="删除轴段"/>
+                            <Button x:Name="Pfinish" Content="完成当前轴" Click="Pfinish_Click"
+                                    Style="{StaticResource ShaftActionButtonStyle}" VerticalAlignment="Top" Visibility="Collapsed"/>
+                        </WrapPanel>
+
+                        <!--高级轴段参数默认收起；保留全部原字段、事件与解析语义-->
+                        <Expander x:Name="AxisAdvancedExpander" IsExpanded="False"
+                                  Style="{StaticResource ShellParameterExpanderStyle}"
+                                  Margin="0,2,0,0"
+                                  AutomationProperties.Name="高级轴段参数">
+                            <Expander.Header>
+                                <TextBlock Text="高级轴段参数"
+                                           FontSize="{DynamicResource ShellParamLabelFontSize}"
+                                           FontWeight="SemiBold"
+                                           Foreground="{DynamicResource ShellInkBrush}"
+                                           VerticalAlignment="Center"/>
+                            </Expander.Header>
+                            <StackPanel>
+                                <TextBlock Text="内孔、锥形、偏心用于现有几何编辑；当前应力计算仅支持实心直轴（可分段）。"
+                                           TextWrapping="Wrap"
+                                           FontSize="{DynamicResource ShellParamLabelFontSize}"
+                                           Foreground="{DynamicResource ShellMutedBrush}"
+                                           Margin="0,0,0,4"/>
+
+                                <!--锥形孔径-->
+                                <Border Style="{StaticResource ShaftGroupBorderStyle}" Margin="0,0,0,4">
+                                    <StackPanel>
+                                        <CheckBox x:Name="Pinterdiametercheckbox" Content="锥形孔径(T)"
+                                                  Style="{StaticResource ShaftCheckBoxStyle}"
+                                                  Checked="Pinterdiametercheckbox_Checked" Unchecked="Pinterdiametercheckbox_Unchecked"/>
+                                        <WrapPanel Orientation="Horizontal" Margin="0,3,0,0">
+                                            <TextBlock Text="方向(D)" Style="{StaticResource ShaftFieldLabelStyle}" Margin="0,0,4,2"/>
+                                            <RadioButton x:Name="PdirectioninnerL" GroupName="InnerTaperDirection"
+                                                         Style="{StaticResource ShaftDirectionRadioStyle}" IsEnabled="False"
+                                                         ToolTip="大端在左（右端为小端）" AutomationProperties.Name="锥形孔径方向：大端在左">
+                                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                                    <Image Source="/RVReducerDesignApp;component/Resource/Figure/Shaft/1.png"
+                                                           Width="26" Height="10" Stretch="Uniform" Margin="0,0,4,0"/>
+                                                    <TextBlock Text="左" VerticalAlignment="Center"/>
+                                                </StackPanel>
+                                            </RadioButton>
+                                            <RadioButton x:Name="PdirectioninnerR" GroupName="InnerTaperDirection"
+                                                         Style="{StaticResource ShaftDirectionRadioStyle}" IsEnabled="False"
+                                                         ToolTip="大端在右（左端为小端）" AutomationProperties.Name="锥形孔径方向：大端在右">
+                                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                                    <Image Source="/RVReducerDesignApp;component/Resource/Figure/Shaft/2.png"
+                                                           Width="26" Height="10" Stretch="Uniform" Margin="0,0,4,0"/>
+                                                    <TextBlock Text="右" VerticalAlignment="Center"/>
+                                                </StackPanel>
+                                            </RadioButton>
+                                            <TextBlock Text="小端直径" Style="{StaticResource ShaftFieldLabelStyle}" Margin="4,0,4,2"/>
+                                            <TextBox x:Name="Pmininterdiametertextbox" Width="64" Margin="0,0,4,2"
+                                                     Style="{StaticResource ShaftFieldTextBoxStyle}" IsEnabled="False"/>
+                                            <TextBlock Text="mm" Style="{StaticResource ShaftUnitLabelStyle}" Margin="0,0,0,2"/>
+                                        </WrapPanel>
+                                    </StackPanel>
+                                </Border>
+
+                                <!--锥形外径-->
+                                <Border Style="{StaticResource ShaftGroupBorderStyle}" Margin="0,0,0,4">
+                                    <StackPanel>
+                                        <CheckBox x:Name="Pouterdiametercheckbox" Content="锥形外径(T)"
+                                                  Style="{StaticResource ShaftCheckBoxStyle}"
+                                                  Checked="Pouterdiametercheckbox_Checked" Unchecked="Pouterdiametercheckbox_Unchecked"/>
+                                        <WrapPanel Orientation="Horizontal" Margin="0,3,0,0">
+                                            <TextBlock Text="方向(D)" Style="{StaticResource ShaftFieldLabelStyle}" Margin="0,0,4,2"/>
+                                            <RadioButton x:Name="PdirectionouterL" GroupName="OuterTaperDirection"
+                                                         Style="{StaticResource ShaftDirectionRadioStyle}" IsEnabled="False"
+                                                         ToolTip="大端在左（右端为小端）" AutomationProperties.Name="锥形外径方向：大端在左">
+                                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                                    <Image Source="/RVReducerDesignApp;component/Resource/Figure/Shaft/1.png"
+                                                           Width="26" Height="10" Stretch="Uniform" Margin="0,0,4,0"/>
+                                                    <TextBlock Text="左" VerticalAlignment="Center"/>
+                                                </StackPanel>
+                                            </RadioButton>
+                                            <RadioButton x:Name="PdirectionouterR" GroupName="OuterTaperDirection"
+                                                         Style="{StaticResource ShaftDirectionRadioStyle}" IsEnabled="False"
+                                                         ToolTip="大端在右（左端为小端）" AutomationProperties.Name="锥形外径方向：大端在右">
+                                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                                    <Image Source="/RVReducerDesignApp;component/Resource/Figure/Shaft/2.png"
+                                                           Width="26" Height="10" Stretch="Uniform" Margin="0,0,4,0"/>
+                                                    <TextBlock Text="右" VerticalAlignment="Center"/>
+                                                </StackPanel>
+                                            </RadioButton>
+                                            <TextBlock Text="小端直径" Style="{StaticResource ShaftFieldLabelStyle}" Margin="4,0,4,2"/>
+                                            <TextBox x:Name="Pminouterdiametertextbox" Width="64" Margin="0,0,4,2"
+                                                     Style="{StaticResource ShaftFieldTextBoxStyle}" IsEnabled="False"/>
+                                            <TextBlock Text="mm" Style="{StaticResource ShaftUnitLabelStyle}" Margin="0,0,0,2"/>
+                                        </WrapPanel>
+                                    </StackPanel>
+                                </Border>
+
+                                <!--偏心轴-->
+                                <Border Style="{StaticResource ShaftGroupBorderStyle}" Margin="0,0,0,4">
+                                    <StackPanel>
+                                        <CheckBox x:Name="Peccentricshaftcheckbox" Content="偏心轴"
+                                                  Style="{StaticResource ShaftCheckBoxStyle}"
+                                                  Checked="Peccentricshaftcheckbox_Checked" Unchecked="Peccentricshaftcheckbox_Unchecked"/>
+                                        <WrapPanel Orientation="Horizontal" Margin="0,3,0,0">
+                                            <TextBlock Text="偏心距" Style="{StaticResource ShaftFieldLabelStyle}" Margin="0,0,4,2"/>
+                                            <TextBox x:Name="Peccentricdiametertextbox" Width="64" Margin="0,0,4,2"
+                                                     Style="{StaticResource ShaftFieldTextBoxStyle}" IsEnabled="False"/>
+                                            <TextBlock Text="mm" Style="{StaticResource ShaftUnitLabelStyle}" Margin="0,0,4,2"/>
+                                            <TextBlock Text="相位角" Style="{StaticResource ShaftFieldLabelStyle}" Margin="0,0,4,2"/>
+                                            <TextBox x:Name="Pphasetextbox" Width="64" Margin="0,0,4,2"
+                                                     Style="{StaticResource ShaftFieldTextBoxStyle}" IsEnabled="False"/>
+                                            <TextBlock Text="度" Style="{StaticResource ShaftUnitLabelStyle}" Margin="0,0,0,2"/>
+                                        </WrapPanel>
+                                    </StackPanel>
+                                </Border>
+                            </StackPanel>
+                        </Expander>
+
+                        <TextBlock x:Name="AxisInputStatus"
+                                   Text="尺寸单位 mm，角度单位 °。"
+                                   TextWrapping="Wrap" FontSize="{DynamicResource ShellParamLabelFontSize}"
+                                   Foreground="{DynamicResource ShellMutedBrush}" Margin="0,3,0,0"/>
+                    </StackPanel>
+                </ScrollViewer>
+            </Border>
+        </Grid>
+    </Grid>
+</Page>
